@@ -20,7 +20,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout can't clone repositories that use SHA-256 object IDs (this one does),
+      # so fetch the pushed commit with plain git instead.
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth 1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
       - uses: pnpm/action-setup@v4
         with:
           version: 10

@@ -18,12 +18,13 @@ Your progress is saved in that browser on that device. Clearing the browser's da
 
 ## What it does
 
-- **Revision notes:** 81 notes, readable in the app. All 71 Mathematics 4024 syllabus points in syllabus order, plus one note per topic for Physics 5054, Chemistry 5070 and Computer Science 2210. Each has key facts, formulas (marked if they're given in the exam), worked examples, exam tips and common mistakes. You can search them and tick each one off as read.
+- **Revision notes:** 81 notes, readable in the app. All 71 Mathematics 4024 syllabus points in syllabus order, plus one note per topic for Physics 5054, Chemistry 5070 and Computer Science 2210. Each has key facts, formulas (marked if they're given in the exam), worked examples, exam tips and common mistakes. You can search them and tick each one off as read. Every note opens with **Explained simply**, a short plain-English version with everyday comparisons, and **Watch the lesson** links to free YouTube teachers (Corbettmaths, zainematics, Maths Genie, Cognito, FuseSchool, Craig'n'Dave) for that topic.
 - **Topic questions:** questions from your worksheets (Number Hard Practice, Statistics Mock, LCM/HCF, number types, the non-calculator mock) with full worked answers. Reveal the answer, mark yourself, and see your score per worksheet and per topic. **Fix my mistakes** collects the question types you lost marks on.
 - **Today:** your streak, the reviews due, daily study goal, overall mastery, your weakest subject and topic, and recent activity. All of it is calculated from what you actually do.
 - **Review queue:** about 90 questions for Physics 5054, Chemistry 5070, Mathematics 4024 and Computer Science 2210. Rate each answer *Again / Hard / Good / Easy* and it comes back in 10 minutes, 1 day, 4 days or 10 days. Overdue reviews come first, then up to 10 new questions a day. You can filter by subject, topic or difficulty. Keyboard: Space reveals the answer, 1–4 rate it.
 - **Subjects:** mastery for every syllabus topic, a link to practise each one, and your own definitions bank filed by topic.
 - **Language lab:** English 1123 and Urdu B 3248 vocabulary and missing-word questions. Ones you miss come back first. Urdu reads right to left.
+- **My papers:** add exam PDFs your school gave you (question paper and mark scheme), read them in the app and mark yourself page by page. The app reads the [n] marks on each page to set the totals. Files stay in your browser on that device only; they are never uploaded or published.
 - **Past papers:** links to the official Cambridge past-paper pages, with practice items broken down by Bloom's levels.
 - **Preferences:** your name, daily goal and in-app reminders, saved on your device.
 

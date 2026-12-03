@@ -69,3 +69,8 @@ Run `pnpm --filter @workspace/db run push` after pulling schema changes (the pos
 ## Pointers
 
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+
+## Explained simply, videos, My papers
+- `lib/study-core/src/notes/simple.ts`: plain-language explanation and lecture video links for every note (`simpleByNoteId`). Video links are verified topic pages or YouTube search URLs for a named teacher plus topic.
+- `artifacts/study-sprint/src/pages/papers.tsx` (`/papers`, `/papers/:id`): student-supplied exam PDFs stored in IndexedDB (`lib/paper-store.ts`), rendered with pdf.js (`lib/pdf.ts`, loaded lazily). Page marks come from `[n]` brackets; self-marks use the shared `partScores` store with id `paper:<id>` and label `p<page>`.
+- School/Cambridge papers are deliberately not committed while the repository is public.

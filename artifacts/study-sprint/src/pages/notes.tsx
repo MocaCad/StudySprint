@@ -1,8 +1,8 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
-import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Check, CheckCircle2, ChevronDown, ChevronRight, Circle, Lightbulb, ListChecks, PenLine, Search, Sigma } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Check, CheckCircle2, ChevronDown, ChevronRight, Circle, ExternalLink, Lightbulb, ListChecks, PenLine, PlayCircle, Search, Sigma, Smile, Youtube } from 'lucide-react';
 import { Link, useParams, useSearch } from 'wouter';
-import { noteById, notesForSubject, questionsForTopic, subjectById, topicsBySubject, type NoteBlock, type RevisionNote } from '@workspace/study-core';
+import { noteById, notesForSubject, simpleByNoteId, questionsForTopic, subjectById, topicsBySubject, type NoteBlock, type RevisionNote } from '@workspace/study-core';
 import { setNoteRead, useStudyProgress } from '@/lib/study-progress';
 
 export const NOTE_SUBJECTS = ['maths', 'physics', 'chemistry', 'computer-science'] as const;
@@ -95,6 +95,7 @@ function NoteRow({ note, read }: { note: RevisionNote; read: boolean }) {
 export function NotePage() {
   const { noteId = '' } = useParams<{ noteId: string }>();
   const note = noteById.get(noteId);
+  const simple = simpleByNoteId.get(noteId);
   const progress = useStudyProgress();
   useEffect(() => { window.scrollTo({ top: 0 }); }, [noteId]);
   const siblings = useMemo(() => (note ? notesForSubject(note.subjectId) : []), [note]);
@@ -116,7 +117,10 @@ export function NotePage() {
       <p className="mono-font text-[10px] uppercase tracking-[.18em] text-primary">Syllabus {note.ref}</p>
       <h1 className="display-font mt-2 text-3xl leading-tight tracking-[-.02em] md:text-4xl">{note.title}</h1>
       <p className="mt-3 text-muted-foreground">{note.summary}</p>
-      <div className="note-body mt-8 space-y-5">{note.blocks.map((block, i) => <Block key={i} block={block} />)}</div>
+      {simple && <section className="note-box note-simple mt-8" data-testid="section-explained-simply"><div className="note-label"><Smile size={13} /> Explained simply</div><div className="space-y-3 text-[1.02rem] leading-relaxed">{simple.paragraphs.map((para, i) => <p key={i}><Rich text={para} /></p>)}</div></section>}
+      {simple && simple.videos.length > 0 && <section className="mt-5 glass-card p-5" data-testid="section-videos"><p className="mb-3 flex items-center gap-2 text-sm font-semibold"><PlayCircle size={16} className="text-primary" /> Watch the lesson</p><ul className="space-y-2">{simple.videos.map((video, i) => <li key={i}><a href={video.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-lg border border-border px-3 py-2.5 text-sm hover:bg-muted" data-testid={`link-video-${i}`}><Youtube size={16} className="shrink-0 text-red-600" /><span className="min-w-0 flex-1"><span className="block font-semibold">{video.channel}</span><span className="block truncate text-xs text-muted-foreground">{video.kind === 'page' ? video.label : `Search YouTube: ${video.label.slice(video.channel.length + 2)}`}</span></span><ExternalLink size={14} className="shrink-0 text-muted-foreground" /></a></li>)}</ul><p className="mt-3 text-xs text-muted-foreground">Free videos by these teachers. Search links always open their latest videos on this topic.</p></section>}
+      <h2 className="mt-10 text-lg font-semibold">Exam-level notes</h2>
+      <div className="note-body mt-4 space-y-5">{note.blocks.map((block, i) => <Block key={i} block={block} />)}</div>
       <div className="mt-10 glass-card p-5 md:p-6" data-testid="section-note-actions">
         <button onClick={() => setNoteRead(note.id, !isRead)} data-testid="button-mark-read" className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold sm:w-auto ${isRead ? 'border-primary bg-accent text-accent-foreground' : 'border-primary bg-primary text-primary-foreground'}`}>{isRead ? <><CheckCircle2 size={16} /> Read — tap to undo</> : <><Check size={16} /> Mark as read</>}</button>
         {(questionCount > 0 || hasFlashcards) && <div className="mt-5 border-t border-border pt-5"><p className="mb-3 text-sm font-semibold">Now test yourself on {topic.name.toLowerCase()}</p><div className="flex flex-wrap gap-2">

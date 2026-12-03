@@ -1,3 +1,4 @@
+import { PaperViewerPage, PapersPage } from '@/pages/papers';
 import { type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
@@ -34,6 +35,8 @@ function Router() {
           <Route path="/notes" component={NotesIndexPage} />
           <Route path="/notes/:noteId" component={NotePage} />
           <Route path="/questions" component={QuestionsPage} />
+          <Route path="/papers" component={PapersPage} />
+          <Route path="/papers/:paperId" component={PaperViewerPage} />
           <Route path="/settings" component={SettingsPage} />
           <Route component={NotFound} />
         </Switch>

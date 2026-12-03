@@ -1,4 +1,4 @@
-import { BookOpen, BrainCircuit, ChevronRight, CircleUserRound, FileText, LayoutDashboard, Library, PenLine, Settings2, Target, Languages } from 'lucide-react';
+import { BookOpen, BrainCircuit, ChevronRight, CircleUserRound, FileText, FolderLock, LayoutDashboard, Library, PenLine, Settings2, Target, Languages } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { displayName, usePreferences } from '@/lib/preferences';
@@ -12,9 +12,10 @@ const navItems = [
   { href: '/subjects', label: 'Subjects', short: 'Subjects', icon: BookOpen, mobile: false },
   { href: '/language', label: 'Language lab', short: 'Language', icon: Languages, mobile: true },
   { href: '/past-papers', label: 'Past papers', short: 'Papers', icon: FileText, mobile: false },
+  { href: '/papers', label: 'My papers', short: 'My papers', icon: FolderLock, mobile: false },
 ];
 
-const isActive = (href: string, location: string) => (href === '/' ? location === '/' : location.startsWith(href));
+const isActive = (href: string, location: string) => (href === '/' ? location === '/' : location === href || location.startsWith(`${href}/`) || location.startsWith(`${href}?`));
 const slug = (label: string) => label.toLowerCase().replaceAll(' ', '-');
 
 export function StudyShell({ children }: { children: ReactNode }) {
@@ -52,6 +53,7 @@ export function StudyShell({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between gap-3 border-b border-border/70 bg-background/85 px-5 backdrop-blur-md md:px-10">
           <div className="min-w-0"><p className="mono-font truncate text-[9px] uppercase tracking-[.2em] text-muted-foreground">{todayLabel()}</p><p className="mt-1 truncate text-sm text-foreground/75">{prefs.name.trim() ? `Make the next idea stick, ${prefs.name.trim()}.` : 'Make the next idea stick.'}</p></div>
           <div className="flex shrink-0 items-center gap-2">
+            <Link href="/papers" aria-label="My papers" data-testid="button-header-papers" className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground md:hidden"><FolderLock size={17} /></Link>
             <Link href="/settings" aria-label="Preferences" data-testid="button-header-settings" className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground md:hidden"><Settings2 size={16} /></Link>
             <Link href="/questions" data-testid="button-header-review" className="flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition-transform hover:scale-[1.02]"><PenLine size={15} /> Practise</Link>
           </div>

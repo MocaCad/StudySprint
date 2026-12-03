@@ -32,7 +32,9 @@ export interface QuestionSet {
   description: string;
 }
 
-export const questionSets: QuestionSet[] = [
+import { schoolDrillQuestions, schoolDrillSets } from "./school-drills";
+
+const baseQuestionSets: QuestionSet[] = [
   { id: "fix-my-mistakes", subjectId: "maths", title: "Fix my mistakes", description: "The exact question types you lost marks on in your marked numbers practice. Do these first." },
   { id: "number-hard-p1", subjectId: "maths", title: "Number: Hard Practice (Paper 1 style)", description: "Topic 1.1–1.18, no calculator. 16 questions, 89 marks." },
   { id: "statistics-mock", subjectId: "maths", title: "Statistics Mock Test", description: "Topic 9.1–9.7, calculator allowed. 41 marks." },
@@ -46,7 +48,7 @@ const q = (setId: string, topicId: string, number: string, difficulty: QuestionD
   id: `${setId}-${number}`, setId, subjectId: "maths", topicId, number, difficulty, calculator, stem, parts,
 });
 
-export const practiceQuestions: PracticeQuestion[] = [
+const basePracticeQuestions: PracticeQuestion[] = [
   // ───────────────────────────── Fix my mistakes ─────────────────────────────
   q("fix-my-mistakes", "number", "1", "medium", false, "Standard form. On your sheet you left 16 × 10³ and added the powers when adding.", [
     part("a", "Work out (3.2 × 10⁵) × (5 × 10⁻²). Give your answer in standard form.", 2, "1.6 × 10⁴", ["3.2 × 5 = 16 and 10⁵ × 10⁻² = 10³, giving 16 × 10³.", "16 is not between 1 and 10: 16 = 1.6 × 10¹.", "1.6 × 10¹ × 10³ = 1.6 × 10⁴."]),
@@ -288,6 +290,9 @@ export const practiceQuestions: PracticeQuestion[] = [
     part("b", "It is spun 135 times. Find the expected number of 6s.", 2, "30", ["2/9 × 135 = 30."]),
   ]),
 ];
+
+export const questionSets: QuestionSet[] = [...schoolDrillSets.slice(0, 1), ...baseQuestionSets, ...schoolDrillSets.slice(1)];
+export const practiceQuestions: PracticeQuestion[] = [...basePracticeQuestions, ...schoolDrillQuestions];
 
 export const questionsForTopic = (subjectId: string, topicId: string) => practiceQuestions.filter((question) => question.subjectId === subjectId && question.topicId === topicId);
 export const questionsInSet = (setId: string) => practiceQuestions.filter((question) => question.setId === setId);

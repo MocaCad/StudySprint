@@ -14,6 +14,7 @@ import type { PracticeQuestion, QuestionDifficulty, QuestionPart, QuestionSet } 
 
 export const schoolDrillSets: QuestionSet[] = [
   { id: "sets-practice", subjectId: "maths", title: "Sets & set notation practice sheet", description: "Your 0580 sets worksheet, 5 questions, 30 marks, with the mark scheme." },
+  { id: "number-gaps", subjectId: "maths", title: "Number: the missing pieces", description: "Number words, types of number, % of another quantity, profit and loss, discount, deposits, wages, ratio increase and timetables." },
   { id: "paper1-drill", subjectId: "maths", title: "Paper 1 drill (non-calculator)", description: "Original twins of every question type in your 4024 specimen papers, practice paper and 4024/13. New numbers, same skills." },
   { id: "algebra-drill", subjectId: "maths", title: "Algebra revision drill", description: "Twins of your algebra revision task: rearranging, factorising, fractions, simultaneous equations, sequences and lines." },
   { id: "trig-drill", subjectId: "maths", title: "Trigonometry drill (calculator)", description: "Twins of your trigonometry lecture and test: Pythagoras, SOHCAHTOA, sine and cosine rules, 3D." },
@@ -58,6 +59,52 @@ export const schoolDrillQuestions: PracticeQuestion[] = [
     part("b", "Find n(P ∩ Q).", 1, "0", ["The only even prime is 2, which is not in ξ."]),
     part("c", "Find n(Q ∪ R).", 2, "9", ["Q = {10, 12, 14, 16, 18, 20, 22, 24} has 8 elements.", "R adds 25 (16 is already in Q).", "8 + 1 = 9. (The sheet's mark scheme says 8 because it missed 25.)"]),
     part("d", "List the elements of (P ∪ Q ∪ R)′.", 2, "{15, 21}", ["P ∪ Q ∪ R = {10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 22, 23, 24, 25}.", "Left over: 15 and 21. (25 is in R, so the sheet's {15, 21, 25} is wrong.)"]),
+  ]),
+
+  // ───────────────────────────── Number: the missing pieces (original) ─────────────────────────────
+  q("number-gaps", "number", "1", "easy", false, undefined, [
+    part("a", "Write six billion in figures.", 1, "6 000 000 000", ["A billion is a thousand million: 9 zeros."]),
+    part("b", "Write 4 080 500 in words.", 1, "four million, eighty thousand, five hundred", []),
+    part("c", "Write 3.7 million in figures.", 1, "3 700 000", []),
+  ]),
+  q("number-gaps", "number", "2", "medium", false, "Numbers: −4, 0.6̇, √20, 9, 3/8, √81, π", [
+    part("a", "Which are natural numbers?", 1, "9 and √81", ["√81 = 9, so it counts."]),
+    part("b", "Which are integers?", 1, "−4, 9 and √81", []),
+    part("c", "Which are irrational?", 2, "√20 and π", ["0.6̇ = 2/3 is rational. √20 is not a perfect square."]),
+  ]),
+  q("number-gaps", "number", "3", "easy", false, undefined, [
+    part("a", "Express 45 cm as a percentage of 2 m.", 2, "22.5%", ["2 m = 200 cm. 45/200 × 100."]),
+    part("b", "Express 35 minutes as a percentage of 2 hours. Give your answer to 1 decimal place.", 2, "29.2%", ["2 h = 120 min. 35/120 × 100 = 29.16…"]),
+    part("c", "Find 250% of 80.", 1, "200", ["2.5 × 80."]),
+  ]),
+  q("number-gaps", "number", "4", "medium", true, undefined, [
+    part("a", "A shop buys a phone for $240 and sells it for $300. Find the percentage profit.", 2, "25%", ["Profit 60, out of the cost 240."]),
+    part("b", "A car bought for $15 000 is sold for $11 400. Find the percentage loss.", 2, "24%", ["Loss 3600 ÷ 15 000 × 100."]),
+    part("c", "A bike sells for $391 at a 15% profit. Find the cost price.", 2, "$340", ["391 ÷ 1.15."]),
+  ]),
+  q("number-gaps", "number", "5", "medium", true, undefined, [
+    part("a", "A $64 jacket has a 35% discount. Find the sale price.", 2, "$41.60", ["64 × 0.65."]),
+    part("b", "A TV costs $900 cash, or a 20% deposit then 12 payments of $66. How much more does credit cost?", 3, "$72", ["Deposit 180 + 792 = 972. 972 − 900."]),
+  ]),
+  q("number-gaps", "number", "6", "medium", true, undefined, [
+    part("a", "Aisha earns $14 an hour for 38 hours, plus 6 hours' overtime at time and a half. Find her pay.", 3, "$658", ["532 + 6 × 21."]),
+    part("b", "A salesman earns $1500 a month plus 4% commission. He sells $36 000 of goods. Find his monthly pay.", 2, "$2940", ["1500 + 1440."]),
+    part("c", "Bilal's gross pay is $2400. He pays 15% tax. Find his net pay.", 2, "$2040", ["2400 × 0.85."]),
+  ]),
+  q("number-gaps", "number", "7", "easy", false, undefined, [
+    part("a", "Increase 45 in the ratio 5 : 3.", 1, "75", ["45 × 5/3."]),
+    part("b", "Decrease 72 in the ratio 5 : 8.", 1, "45", ["72 × 5/8."]),
+    part("c", "8 pens cost $6.80. Find the cost of 11 pens.", 2, "$9.35", ["One pen $0.85."]),
+    part("d", "6 workers take 15 days to build a wall. How long would 9 workers take?", 2, "10 days", ["90 worker-days ÷ 9."]),
+  ]),
+  q("number-gaps", "number", "8", "easy", false, "Timetable: Bus A leaves City 07 45, Market 08 07, Airport 08 51. Bus B leaves City 09 20, Market 09 42, Airport 10 26.", [
+    part("a", "How long does Bus A take from City to Airport?", 1, "66 minutes (1 h 6 min)", []),
+    part("b", "Sara reaches City station at 8.10 a.m. What time does she reach the Airport on the next bus?", 2, "10 26 (10.26 a.m.)", ["Bus A has gone (07 45), so she takes Bus B."]),
+    part("c", "Write 2.4 hours in hours and minutes.", 1, "2 h 24 min", ["0.4 × 60 = 24."]),
+  ]),
+  q("number-gaps", "number", "9", "easy", false, undefined, [
+    part("a", "At 6 a.m. the temperature is −7 °C. By noon it has risen 12 degrees. Find the noon temperature.", 1, "5 °C", ["−7 + 12."]),
+    part("b", "Work out −6 × 3 + 5 and (−3)² − (−4).", 2, "−13 and 13", ["−18 + 5 = −13. 9 + 4 = 13."]),
   ]),
 
   // ───────────────────────────── Paper 1 drill (original, non-calculator) ─────────────────────────────

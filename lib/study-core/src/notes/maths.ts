@@ -9,13 +9,19 @@ export const mathsNotes: RevisionNote[] = [
   // ───────────────────────────── 1 Number ─────────────────────────────
   m("types-of-number", "number", "1.1", "Types of number, HCF and LCM", "Primes, factors, multiples, prime factorisation, HCF, LCM, rational and irrational numbers, reciprocals.", [
     points([
-      "**Natural numbers**: 1, 2, 3, … **Integers**: …, −2, −1, 0, 1, 2, …",
+      "**Natural numbers**: 1, 2, 3, … (some textbooks, including the Pimentel & Wall IGCSE book, also count 0). **Integers**: …, −2, −1, 0, 1, 2, …",
       "**Prime number**: exactly two factors, 1 and itself. 1 is NOT prime. 2 is the only even prime.",
       "Primes to 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.",
       "**Square numbers**: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225. **Cube numbers**: 1, 8, 27, 64, 125, 1000.",
       "**Rational**: can be written as a fraction a/b of integers (includes terminating and recurring decimals, e.g. 0.3̇ = 1/3). **Irrational**: cannot, e.g. √2, √40, π.",
       "**Reciprocal** of x is 1/x. Reciprocal of 0.4 = 1 ÷ 0.4 = 2.5; reciprocal of 3/5 is 5/3.",
+      "**Real numbers**: every rational and irrational number together. Every natural number is an integer, every integer is rational, every rational is real.",
     ], "Key words"),
+    table(["Number", "Natural", "Integer", "Rational", "Irrational"], [
+      ["7", "✓", "✓", "✓", ""], ["−3", "", "✓", "✓", ""], ["0", "(some books)", "✓", "✓", ""], ["2/9", "", "", "✓", ""], ["0.25", "", "", "✓", ""], ["√49", "✓", "✓", "✓", ""], ["√50", "", "", "", "✓"], ["π", "", "", "", "✓"],
+    ], "Classify by testing each family"),
+    points(["Six billion = 6 000 000 000 (a billion is a thousand million). 2.3 million = 2 300 000.", "10 007 in words: ten thousand and seven. 4 080 500: four million, eighty thousand, five hundred."], "Numbers in words and figures"),
+    mistake("Calling √49 irrational because it has a root sign. Work it out first: √49 = 7, which is rational."),
     example("Write 72 as a product of its prime factors.", ["Divide by primes: 72 ÷ 2 = 36, ÷ 2 = 18, ÷ 2 = 9, ÷ 3 = 3, ÷ 3 = 1.", "Collect them: 2 × 2 × 2 × 3 × 3."], "72 = 2³ × 3²"),
     example("Find the HCF and LCM of 72 and 120.", [
       "72 = 2³ × 3² and 120 = 2³ × 3 × 5.",
@@ -99,6 +105,9 @@ export const mathsNotes: RevisionNote[] = [
     example("Share $360 in the ratio 2 : 3 : 4.", ["Total parts = 9. One part = 360 ÷ 9 = $40.", "2 × 40, 3 × 40, 4 × 40."], "$80, $120, $160"),
     example("A, B and C share money in the ratio 2 : 3 : 5. C gets $120 more than A. Find the total.", ["Difference C − A = 5 − 2 = 3 parts = $120, so 1 part = $40.", "Total = 10 parts = $400."], "$400"),
     example("Map scale 1 : 50 000. Two towns are 6.4 cm apart on the map. Find the real distance in km.", ["6.4 × 50 000 = 320 000 cm.", "÷ 100 → 3200 m, ÷ 1000 → 3.2 km."], "3.2 km"),
+    example("Increase 45 in the ratio 5 : 3.", ["'Increase in the ratio 5 : 3' means new : old = 5 : 3.", "New = 45 × 5/3."], "75"),
+    example("8 pens cost $6.80. Find the cost of 11 pens.", ["Unitary method: 1 pen = 6.80 ÷ 8 = $0.85.", "11 × 0.85."], "$9.35"),
+    example("6 workers take 15 days to build a wall. How long would 9 workers take?", ["Inverse proportion: total work = 6 × 15 = 90 worker-days.", "90 ÷ 9."], "10 days"),
     tip("Map areas scale by the SQUARE of the scale. 1 : 24 000 means 1 cm = 0.24 km, so 1 cm² = 0.0576 km². A 32 cm² lake is 32 × 0.0576 = 1.8432 km²."),
   ]),
   m("rates", "number", "1.12", "Rates and average speed", "Speed, density, pressure, exchange and flow rates.", [
@@ -110,16 +119,30 @@ export const mathsNotes: RevisionNote[] = [
   ]),
   m("percentages", "number", "1.13", "Percentages and interest", "Percentage change, reverse percentages, simple and compound interest.", [
     formula(["Percentage change = change ÷ original × 100", "Simple interest: I = P × r × n ÷ 100", "Compound: amount = P × (1 + r/100)ⁿ", "Depreciation: value = P × (1 − r/100)ⁿ"], { title: "Formulas are NOT given" }),
+    example("Express 45 cm as a percentage of 2 m.", ["Same units first: 2 m = 200 cm.", "45 ÷ 200 × 100."], "22.5%"),
     example("A jacket is reduced by 15%. The sale price is $127.50. Find the original price.", ["Sale price = 85% of the original, so 0.85 × original = 127.50.", "Original = 127.50 ÷ 0.85."], "$150"),
     example("A car worth $12 000 loses 10% of its value each year. Find its value after 2 years.", ["Each year the value is multiplied by 0.9.", "12 000 × 0.9² = 12 000 × 0.81."], "$9720"),
     example("A price rises by 20%, then the new price falls by 20%. Find the overall change.", ["Multiplier: 1.2 × 0.8 = 0.96.", "0.96 means 96% of the original."], "4% decrease"),
     mistake("For compound change, taking 10% of the ORIGINAL every year (giving $9600). The second year's 10% is of $10 800, not $12 000. Use the multiplier."),
     mistake("Reverse percentages: taking 15% off $127.50. The 15% was of the original price, so divide by 0.85."),
   ]),
+  m("finance", "number", "1.13, 1.16", "Profit, loss, discount, deposits and earnings", "Money problems: profit and loss, percentage profit, discounts, deposits and instalments, wages, overtime and commission.", [
+    formula(["Profit = selling price − cost price (a loss if negative)", "Percentage profit = profit ÷ COST price × 100", "Sale price after d% discount = price × (1 − d/100)", "Pay = hours × hourly rate; overtime at 'time and a half' = 1.5 × the normal rate"], { title: "Learn these (not given)" }),
+    example("A shop buys a phone for $240 and sells it for $300. Find the percentage profit.", ["Profit = 300 − 240 = $60.", "60 ÷ 240 × 100 (divide by the COST price)."], "25%"),
+    example("A trader sells a bike for $391 and makes a 15% profit. Find the cost price.", ["Selling price = 115% of cost, so cost × 1.15 = 391.", "391 ÷ 1.15."], "$340"),
+    example("A sofa costs $900 cash. On credit you pay a 20% deposit and then 12 monthly payments of $66. How much more is credit?", ["Deposit = 0.2 × 900 = $180.", "Credit total = 180 + 12 × 66 = 180 + 792 = $972.", "972 − 900."], "$72 more"),
+    example("Aisha earns $14 per hour for 38 hours and time-and-a-half for 6 hours of overtime. Find her weekly pay.", ["Normal: 38 × 14 = $532.", "Overtime rate: 1.5 × 14 = $21; 6 × 21 = $126.", "532 + 126."], "$658"),
+    example("A salesman earns $1500 a month plus 4% commission on sales. In March he sells $36 000 of goods. Find his pay.", ["Commission = 0.04 × 36 000 = $1440.", "1500 + 1440."], "$2940"),
+    points(["**Gross pay** is before deductions; **net pay** (take-home) is after tax and other deductions.", "**Percentages over 100%**: 250% of 80 = 2.5 × 80 = 200. A 150% increase multiplies by 2.5.", "**Best buy**: find the price per unit (or units per $) for each option, then compare."], "Also know"),
+    mistake("Working out percentage profit using the SELLING price. Profit and loss percentages are always out of the cost price unless the question says otherwise."),
+  ]),
   m("calculator-time-money", "number", "1.14–1.16", "Using a calculator, time and money", "Calculator display, 24-hour clock, time zones, currency conversion.", [
     points(["Don't round in the middle of a calculation; round only the final answer.", "Calculator 4.8 in money means $4.80. 3.25 hours means 3 h 15 min (0.25 × 60).", "24-hour clock: 3.15 p.m. = 15 15. 1 year = 365 days."]),
     example("A flight leaves Lahore at 22 40 on Monday and takes 7 h 50 min. The destination is 5 hours behind Lahore. Find the local arrival time.", ["22 40 + 7 h 50 min = 06 30 on Tuesday (Lahore time).", "5 hours behind: 06 30 − 5 h = 01 30."], "01 30 on Tuesday"),
     example("Change 2400 SAR to PKR at 1 SAR = 75 PKR, with 4% commission taken from the PKR.", ["2400 × 75 = 180 000 PKR.", "Keep 96%: 180 000 × 0.96."], "172 800 PKR"),
+    table(["Station", "Bus A", "Bus B"], [["City", "07 45", "09 20"], ["Market", "08 07", "09 42"], ["Airport", "08 51", "10 26"]], "Reading a timetable"),
+    example("Using the timetable, how long does Bus A take from City to Airport? Give your answer in minutes.", ["07 45 → 08 45 is 60 min; 08 45 → 08 51 is 6 min."], "66 minutes"),
+    points(["60 s = 1 min, 60 min = 1 h, 24 h = 1 day, 7 days = 1 week, 365 days = 1 year (Cambridge uses 365).", "To change hours to h and min, multiply only the decimal part by 60: 2.4 h = 2 h 24 min."], "Time units"),
     tip("Time from 10.05 am to 1.02 pm: count up to 1.05 pm (3 h), then take off 3 min → 2 h 57 min."),
   ]),
   m("exponential", "number", "1.17", "Exponential growth and decay", "Repeated multiplication by the same factor.", [

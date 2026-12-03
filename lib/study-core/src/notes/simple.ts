@@ -48,6 +48,7 @@ const entries: Entry[] = [
     "Think of numbers as families. **Integers** are whole numbers (…, −2, −1, 0, 1, 2, …). **Prime** numbers have exactly two factors: 1 and themselves (2, 3, 5, 7, 11…). 1 is NOT prime because it only has one factor.",
     "**Factors** go *into* a number (factors of 12: 1, 2, 3, 4, 6, 12). **Multiples** come *out of* a number's times table (multiples of 12: 12, 24, 36…). Easy way to remember: factors are few, multiples are many.",
     "To find HCF and LCM fast, break both numbers into primes (a factor tree), then draw a Venn diagram. The middle (shared primes) multiplied together = **HCF**. Everything in the whole diagram multiplied = **LCM**.",
+    "Bigger families contain the smaller ones, like boxes inside boxes: natural numbers sit inside the integers, the integers sit inside the **rational** numbers (anything you can write as a fraction, including recurring decimals), and rational plus **irrational** (√2, π: decimals that go on forever with no pattern) make the **real** numbers. Always simplify first: √36 = 6 is rational.",
     "Word-problem clue: \"largest size that fits both\" or \"share equally\" → HCF. \"When will they next happen together\" (buses, lights, bells) → LCM.",
   ]],
   ["maths-sets", mathsVideos("Venn diagrams sets notation"), [
@@ -105,6 +106,13 @@ const entries: Entry[] = [
     "**Compound interest** is the multiplier repeated: amount = start × (multiplier)ⁿ. **Simple interest** is the same amount every year: P × r × t ÷ 100.",
     "**Reverse percentage** (find the original): divide by the multiplier, don't subtract the percentage. A price after a 20% rise is $72 → original = 72 ÷ 1.2 = $60.",
     "Percentage change = change ÷ ORIGINAL × 100.",
+  ]],
+  ["maths-finance", mathsVideos("profit and loss percentage wages overtime"), [
+    "Think like a shopkeeper. **Cost price** is what you paid, **selling price** is what you got. The difference is your profit (or loss).",
+    "Percentage profit always compares the profit with what you **paid** (the cost price): profit ÷ cost × 100. Bought for $50, sold for $60 → $10 profit → 10/50 = 20%.",
+    "Going backwards (find the cost price from the selling price) is a reverse percentage: a 20% profit means selling price = cost × 1.2, so cost = selling ÷ 1.2.",
+    "Wages: hours × rate. \"Time and a half\" means the overtime rate is 1.5 times the normal rate. Commission is a percentage of what you sell, added to your basic pay.",
+    "Buying on credit: add the deposit and all the instalments, then compare with the cash price. The extra is what credit costs you.",
   ]],
   ["maths-calculator-time-money", mathsVideos("time calculations money conversions"), [
     "Time is not decimal! 1.5 hours = 1 h 30 min, not 1 h 50 min. To convert 0.35 h to minutes, multiply by 60 (21 min).",

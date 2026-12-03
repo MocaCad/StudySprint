@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, ArrowRight, BarChart3, BookMarked, Check, CheckCircle2, ChevronRight, CircleHelp, Clock3, ExternalLink, FileText, Flame, Languages, Moon, Plus, RotateCcw, Target, Timer, Trash2, TrendingUp, UserRound, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BarChart3, BookMarked, Download, Upload, Check, CheckCircle2, ChevronRight, CircleHelp, Clock3, ExternalLink, FileText, Flame, Languages, Moon, Plus, RotateCcw, Target, Timer, Trash2, TrendingUp, UserRound, X } from 'lucide-react';
 import { Link, useParams, useSearch } from 'wouter';
 import {
   getGetReviewCardsQueryKey,
@@ -31,6 +31,9 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { savePreferences, usePreferences, type DailyGoal } from '@/lib/preferences';
 import { secondsSince, userTimeZone } from '@/lib/time';
+import { counts as localCounts, exportBackup, importBackup, isStorageWorking } from '@/local-api';
+
+const STANDALONE = import.meta.env.VITE_STANDALONE === 'true';
 
 const bloomLevels = [
   ['Remember', 'Recall the precise definition, fact, or equation.'],
@@ -409,5 +412,45 @@ export function SettingsPage() {
     <button onClick={save} disabled={!dirty && status !== 'idle'} data-testid="button-save-preferences" className="inline-flex items-center gap-2 border border-primary bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-60"><Check size={16} /> {status === 'idle' || dirty ? 'Save preferences' : `Saved · ${goal} minutes`}</button>
     {status === 'saved' && !dirty && <p className="text-xs text-muted-foreground" data-testid="status-preferences-saved">Saved on this device.</p>}
     {status === 'session-only' && <p className="text-xs text-muted-foreground" data-testid="status-preferences-session">This browser blocked storage, so these settings last until you close the tab.</p>}
+    {STANDALONE && <BackupSection />}
   </div></div>;
+}
+
+/** Standalone (no server) builds keep progress in this browser only, so offer a backup file. */
+function BackupSection() {
+  const queryClient = useQueryClient();
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [message, setMessage] = useState('');
+  const totals = localCounts();
+  const download = () => {
+    const blob = new Blob([exportBackup()], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `study-sprint-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    setMessage('Backup downloaded. Keep it somewhere safe, e.g. Google Drive.');
+  };
+  const restore = async (file: File | undefined) => {
+    if (!file) return;
+    if (!window.confirm('Replace all progress on this device with the backup?')) return;
+    try {
+      importBackup(await file.text());
+      await queryClient.invalidateQueries();
+      setMessage('Backup restored.');
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'That file could not be read.');
+    }
+  };
+  return <section className="border border-border bg-card p-6 md:p-8" data-testid="card-backup"><div className="flex items-start gap-4"><Download size={18} className="mt-1 text-muted-foreground" /><div className="flex-1">
+    <h2 className="text-xl font-semibold">Your progress</h2>
+    <p className="mt-1 text-sm text-muted-foreground">Progress is saved in this browser on this device ({plural(totals.reviews, 'review')}, {plural(totals.languageAnswers, 'language answer')}, {plural(totals.definitions, 'definition')}). Clearing browser data deletes it, so download a backup now and then. You can also use a backup to move your progress to another device.</p>
+    {!isStorageWorking() && <p className="mt-3 text-xs text-destructive">This browser is blocking storage (private mode?), so progress will be lost when you close the tab.</p>}
+    <div className="mt-6 flex flex-wrap gap-2">
+      <button onClick={download} className="glass-button" data-testid="button-backup-download"><Download size={15} /> Download backup</button>
+      <button onClick={() => fileInput.current?.click()} className="glass-button" data-testid="button-backup-restore"><Upload size={15} /> Restore from backup</button>
+      <input ref={fileInput} type="file" accept="application/json,.json" className="hidden" onChange={(e) => { restore(e.target.files?.[0]); e.target.value = ''; }} data-testid="input-backup-file" />
+    </div>
+    {message && <p className="mt-3 text-xs text-muted-foreground" data-testid="status-backup">{message}</p>}
+  </div></div></section>;
 }

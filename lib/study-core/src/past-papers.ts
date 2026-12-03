@@ -1,7 +1,7 @@
 import { subjectById } from "./catalog";
 
 type BloomLevel = "remember" | "understand" | "apply" | "analyze" | "evaluate" | "create";
-interface PracticeQuestion {
+export interface PracticeQuestion {
   id: string; paperId: string; number: string; topic: string; marks: number;
   questionText: string; markSchemeDemand: string;
   bloomSteps: Array<{ level: BloomLevel; label: string; demand: string; prompt: string }>;

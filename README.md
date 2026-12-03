@@ -6,13 +6,15 @@ StudySprint is an O-level revision coach for Cambridge students. It schedules sp
 
 ## Get the app
 
-StudySprint is a web app you can install on a phone or tablet, with an icon on your home screen and its own full-screen window:
+**Open it: https://mocacad.github.io/StudySprint/**
 
-1. Open the app's link in your browser.
+It runs entirely in your browser: no account, no server, and it works offline once it's loaded. To install it with an icon on your home screen:
+
+1. Open the link above in your browser.
 2. Open the browser menu (⋮) and tap **Install app** or **Add to home screen**. On iPhone/iPad, use Safari's Share button → **Add to Home Screen**.
 3. Open StudySprint from your home screen.
 
-Your progress is saved on the server, so it's the same on every device you use.
+Your progress is saved in that browser on that device. Clearing the browser's data deletes it, so use **Preferences → Download backup** now and then. The same backup file moves your progress to another device (**Restore from backup**).
 
 ## What it does
 
@@ -32,13 +34,25 @@ pnpm workspace · Node.js 24 · TypeScript 5.9 · React + Vite + Tailwind · Exp
 | Folder | What's in it |
 | --- | --- |
 | `artifacts/study-sprint` | The web app |
-| `artifacts/api-server` | The API (`src/data` holds the questions, `src/lib/progress.ts` the mastery and streak logic) |
+| `artifacts/api-server` | The API server (loads and saves data, then calls `lib/study-core`) |
+| `lib/study-core` | Questions, syllabus topics, mastery/streak logic and every API operation, shared by server and browser |
 | `lib/api-spec/openapi.yaml` | The API definition everything is generated from |
 | `lib/db` | Database tables |
 
+## Two ways to run it
+
+| | GitHub Pages version | Server version (Replit) |
+| --- | --- | --- |
+| Needs | Nothing, just the link | Node.js server + PostgreSQL |
+| Progress saved | In the browser, on one device | In the database, shared across devices |
+| Works offline | Yes | No |
+| Built with | `pnpm --filter @workspace/study-sprint run build:standalone` | `pnpm run build` |
+
+Both use the same questions and logic from `lib/study-core`. In the GitHub Pages build, `src/local-api` answers the app's `/api` requests inside the browser instead of sending them to a server. Every push to `main` republishes the GitHub Pages version (`.github/workflows/pages.yml`).
+
 ## Running it
 
-On Replit, import this repository and press **Run**. To run it elsewhere you need Node.js 24, pnpm and a PostgreSQL database:
+To run the server version on Replit, import this repository and press **Run**. To run it elsewhere you need Node.js 24, pnpm and a PostgreSQL database:
 
 ```bash
 pnpm install

@@ -1,7 +1,43 @@
-import type { LanguageAttempt, ReviewEvent, ReviewProgress } from "@workspace/db";
-import { subjects, topicsBySubject } from "../data/catalog";
-import { cards, type CardContent } from "../data/cards";
-import { languageItems } from "../data/language";
+import { subjects, topicsBySubject } from "./catalog";
+import { cards, type CardContent } from "./cards";
+import { languageItems } from "./language";
+
+/** Storage-agnostic row shapes. The server's Drizzle rows and the browser's local store both satisfy these. */
+export interface ReviewProgress {
+  cardId: string;
+  rating: string;
+  repetitions: number;
+  easeFactor: number;
+  nextReviewAt: Date;
+  reviewedAt: Date;
+}
+export interface ReviewEvent {
+  id: number;
+  cardId: string;
+  subjectId: string;
+  topicId: string;
+  rating: string;
+  secondsSpent: number;
+  createdAt: Date;
+}
+export interface LanguageAttempt {
+  id: number;
+  itemId: string;
+  subjectId: string;
+  topicId: string;
+  mode: string;
+  correct: boolean;
+  secondsSpent: number;
+  createdAt: Date;
+}
+export interface StudentDefinition {
+  id: number;
+  subjectId: string;
+  topicId: string;
+  term: string;
+  definition: string;
+  createdAt: Date;
+}
 
 export const NEW_CARDS_PER_DAY = 10;
 /** Time on one card/item beyond this is treated as the tab being left open. */

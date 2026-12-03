@@ -13,13 +13,25 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   });
 }
 
-createRoot(document.getElementById('root')!, {
-  // Keeps caught errors off reportError(), which would raise the dev overlay.
-  onCaughtError: (error, errorInfo) => {
-    console.error(error, errorInfo.componentStack);
-  },
-}).render(
-  <ErrorBoundary>
-    <App />
-  </ErrorBoundary>,
-);
+function render() {
+  createRoot(document.getElementById('root')!, {
+    // Keeps caught errors off reportError(), which would raise the dev overlay.
+    onCaughtError: (error, errorInfo) => {
+      console.error(error, errorInfo.componentStack);
+    },
+  }).render(
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>,
+  );
+}
+
+// Standalone build (GitHub Pages): answer /api requests in the browser instead of a server.
+if (import.meta.env.VITE_STANDALONE === 'true') {
+  import('./local-api').then(({ installLocalApi }) => {
+    installLocalApi();
+    render();
+  });
+} else {
+  render();
+}

@@ -27,20 +27,22 @@ Study Sprint is an O-level revision coach with spaced concept reviews, weak-topi
 - `artifacts/study-sprint/src/components/study-shell.tsx` — responsive navigation shell.
 - `artifacts/study-sprint/src/lib/preferences.ts` — name, daily goal and reminders, stored in localStorage.
 - `lib/api-spec/openapi.yaml` — source of truth for study, subject, topic, review, language and past-paper APIs.
-- `artifacts/api-server/src/routes/study.ts` — HTTP handlers.
-- `artifacts/api-server/src/lib/progress.ts` — mastery, daily queue, streak, study-time and label logic.
-- `artifacts/api-server/src/data/` — content: `catalog.ts` (subjects/topics), `cards.ts` (concept questions), `language.ts` (English/Urdu items), `past-papers.ts`.
+- `artifacts/api-server/src/routes/study.ts` — HTTP handlers (database I/O only).
+- `lib/study-core/src/` — shared by server and browser: `service.ts` (every API operation as a pure function), `progress.ts` (mastery, daily queue, streak, study-time, labels), content in `catalog.ts`, `cards.ts`, `language.ts`, `past-papers.ts`.
+- `artifacts/study-sprint/src/local-api/` — standalone mode: answers `/api` in the browser using `study-core`, stores progress in localStorage, backup/restore.
+- `.github/workflows/pages.yml` — publishes the standalone build to GitHub Pages (https://mocacad.github.io/StudySprint/) on every push to main.
 - `lib/db/src/schema/` — `reviewProgress` (current schedule per card), `studyEvents` (review_events, language_attempts history), `studentDefinition`.
 
 ## Architecture decisions
 
-- Content lives in code (`src/data`); everything the learner does is persisted in PostgreSQL. Mastery, streaks and study time are computed from that history, never stored as fixed numbers.
+- Content lives in code (`lib/study-core`); everything the learner does is persisted in PostgreSQL. Mastery, streaks and study time are computed from that history, never stored as fixed numbers.
 - Spaced review intervals are set by the rating: Again (10 minutes), Hard (1 day), Good (4 days), Easy (10 days).
 - Daily queue = overdue reviews first, then up to 10 new cards per day (easy → hard, alternating subjects). Opening a single topic serves all of its cards.
 - Card mastery: Again 20, Hard 50, Good 80, Easy 95, +3 per extra successful repetition, ×0.85 if more than 7 days overdue. Topic = mean of its cards; subject = mean of topics that have content.
 - The client sends its IANA time zone (`tz`) so "today", streaks and labels match the learner's clock. Time per item is capped at 10 minutes.
 - Source honesty: only questions checked against an official Cambridge mark scheme get `sourceVerified: true` and paper details. Everything else is labelled as original practice. Past-paper "questions" are practice items in the paper's style, numbered P1, P2…
 - Concept subjects and language subjects share the catalog but use different practice flows.
+- Two deployments from one codebase: the server version (Replit, PostgreSQL) and a standalone static build (`VITE_STANDALONE=true`, `build:standalone`) for GitHub Pages where `src/local-api` patches `window.fetch` for `/api/*`. Keep new API logic in `lib/study-core/src/service.ts` so both stay in sync, and add a route for it in `local-api/index.ts`.
 
 ## Product
 

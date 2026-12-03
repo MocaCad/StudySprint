@@ -4,6 +4,16 @@ The App that makes you remember the classes you forgot long ago..
 
 StudySprint is an O-level revision coach for Cambridge students. It schedules spaced reviews of concept questions, finds your weakest topics, and gives you vocabulary and missing-word practice for English and Urdu.
 
+## Get the app
+
+StudySprint is a web app you can install on a phone or tablet, with an icon on your home screen and its own full-screen window:
+
+1. Open the app's link in your browser.
+2. Open the browser menu (⋮) and tap **Install app** or **Add to home screen**. On iPhone/iPad, use Safari's Share button → **Add to Home Screen**.
+3. Open StudySprint from your home screen.
+
+Your progress is saved on the server, so it's the same on every device you use.
+
 ## What it does
 
 - **Today:** your streak, the reviews due, daily study goal, overall mastery, your weakest subject and topic, and recent activity. All of it is calculated from what you actually do.

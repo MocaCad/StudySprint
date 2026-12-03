@@ -1,3 +1,5 @@
 <svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+<rect width="180" height="180" rx="36" fill="#09090B"/>
+<rect x="45" y="45" width="90" height="90" fill="#F4F4F5"/>
+<rect x="76" y="76" width="28" height="28" fill="#09090B"/>
 </svg>

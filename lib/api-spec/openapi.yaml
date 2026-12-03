@@ -1,0 +1,508 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: study
+    description: Revision dashboard and spaced review operations
+  - name: subjects
+    description: O-level subject and topic catalog
+  - name: language
+    description: Vocabulary and missing-word practice
+  - name: past-papers
+    description: Official past-paper access and question demand analysis
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /study/overview:
+    get:
+      operationId: getStudyOverview
+      tags: [study]
+      summary: Get the learner's revision overview
+      parameters:
+        - name: tz
+          in: query
+          required: false
+          description: IANA time zone used for "today", streaks and labels (e.g. Asia/Karachi)
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Revision overview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudyOverview"
+  /study/cards:
+    get:
+      operationId: getReviewCards
+      tags: [study]
+      summary: Get the due concept-review queue
+      parameters:
+        - name: subjectId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: topicId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: tz
+          in: query
+          required: false
+          description: IANA time zone used to count today's new-card allowance
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Review cards
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ReviewCard"
+  /study/reviews:
+    post:
+      operationId: submitReview
+      tags: [study]
+      summary: Record a spaced review result
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewInput"
+      responses:
+        "200":
+          description: Updated review schedule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReviewResult"
+  /subjects:
+    get:
+      operationId: getSubjects
+      tags: [subjects]
+      summary: List supported O-level subjects
+      responses:
+        "200":
+          description: Subjects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Subject"
+  /subjects/{subjectId}/topics:
+    get:
+      operationId: getSubjectTopics
+      tags: [subjects]
+      summary: List syllabus topics for a subject
+      parameters:
+        - name: subjectId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Subject topics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Topic"
+  /subjects/{subjectId}/definitions:
+    get:
+      operationId: getSubjectDefinitions
+      tags: [subjects]
+      summary: List learner definitions for a subject
+      parameters:
+        - name: subjectId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Learner definitions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Definition"
+    post:
+      operationId: createSubjectDefinition
+      tags: [subjects]
+      summary: Add a learner definition
+      parameters:
+        - name: subjectId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DefinitionInput"
+      responses:
+        "201":
+          description: Created definition
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Definition"
+  /subjects/{subjectId}/definitions/{definitionId}:
+    delete:
+      operationId: deleteSubjectDefinition
+      tags: [subjects]
+      summary: Delete a learner definition
+      parameters:
+        - name: subjectId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: definitionId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Definition deleted
+  /language/{subjectId}/vocabulary:
+    get:
+      operationId: getVocabularyPractice
+      tags: [language]
+      summary: Get a vocabulary practice item
+      parameters:
+        - name: subjectId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Language practice item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LanguagePracticeItem"
+  /language/{subjectId}/missing-word:
+    get:
+      operationId: getMissingWordPractice
+      tags: [language]
+      summary: Get a missing-word practice item
+      parameters:
+        - name: subjectId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Language practice item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LanguagePracticeItem"
+  /language/{subjectId}/practice/check:
+    post:
+      operationId: checkLanguageAnswer
+      tags: [language]
+      summary: Check a language practice answer
+      parameters:
+        - name: subjectId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LanguageAnswerInput"
+      responses:
+        "200":
+          description: Answer feedback
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LanguageAnswerResult"
+  /past-papers:
+    get:
+      operationId: getPastPapers
+      tags: [past-papers]
+      summary: List official past-paper resources
+      parameters:
+        - name: subjectId
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Past papers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PastPaper"
+  /past-papers/{paperId}/questions:
+    get:
+      operationId: getPastPaperQuestions
+      tags: [past-papers]
+      summary: Get question demand and Bloom breakdown for a paper
+      parameters:
+        - name: paperId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Question demand analysis
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PastPaperQuestion"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    Subject:
+      type: object
+      required: [id, code, name, category, accent, mastery, topicCount]
+      properties:
+        id: { type: string }
+        code: { type: string }
+        name: { type: string }
+        category:
+          type: string
+          enum: [conceptual, language]
+        accent: { type: string }
+        mastery: { type: integer, minimum: 0, maximum: 100 }
+        topicCount: { type: integer, minimum: 0 }
+    Topic:
+      type: object
+      required: [id, subjectId, name, mastery, status, dueCount, revisedCount, notDoneCount, needsReviewCount]
+      properties:
+        id: { type: string }
+        subjectId: { type: string }
+        name: { type: string }
+        mastery: { type: integer, minimum: 0, maximum: 100 }
+        status:
+          type: string
+          enum: [strong, improving, needs-attention, not-started]
+        dueCount: { type: integer, minimum: 0 }
+        revisedCount: { type: integer, minimum: 0 }
+        notDoneCount: { type: integer, minimum: 0 }
+        needsReviewCount: { type: integer, minimum: 0 }
+    ReviewCard:
+      type: object
+      required: [id, subjectId, subjectName, subjectCode, topicId, topicName, prompt, answer, dueLabel, isNew, difficulty, questionMode, accent, sourceVerified, sourceLabel, markSchemeDemand]
+      properties:
+        id: { type: string }
+        subjectId: { type: string }
+        subjectName: { type: string }
+        subjectCode: { type: string }
+        topicId: { type: string }
+        topicName: { type: string }
+        prompt: { type: string }
+        answer: { type: string }
+        dueLabel: { type: string }
+        isNew: { type: boolean }
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        questionMode:
+          type: string
+          enum: [conceptual, problem-solving]
+        accent: { type: string }
+        sourceVerified: { type: boolean }
+        sourceLabel: { type: string }
+        sourcePaperId: { type: string }
+        sourcePaperLabel: { type: string }
+        sourceYear: { type: integer }
+        sourceMonth: { type: string }
+        sourceQuestionNumber: { type: string }
+        markSchemeUrl: { type: string, format: uri }
+        markSchemeDemand: { type: string }
+        desmosExpression: { type: string }
+    StudyOverview:
+      type: object
+      required: [streak, dueToday, completedToday, minutesToday, weeklyMinutes, overallMastery, focusSubjectId, focusSubjectName, focusSubjectCode, focusSubjectMastery, focusTopicName, nextReviewLabel, recentActivity]
+      properties:
+        streak: { type: integer, minimum: 0 }
+        dueToday: { type: integer, minimum: 0 }
+        completedToday: { type: integer, minimum: 0 }
+        minutesToday: { type: integer, minimum: 0 }
+        weeklyMinutes: { type: integer, minimum: 0 }
+        overallMastery: { type: integer, minimum: 0, maximum: 100 }
+        focusSubjectId: { type: string }
+        focusSubjectName: { type: string }
+        focusSubjectCode: { type: string }
+        focusSubjectMastery: { type: integer, minimum: 0, maximum: 100 }
+        focusTopicName: { type: string }
+        nextReviewLabel: { type: string }
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/Activity"
+    Activity:
+      type: object
+      required: [id, label, meta, timeLabel, kind]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        meta: { type: string }
+        timeLabel: { type: string }
+        kind:
+          type: string
+          enum: [review, mastery, language]
+    ReviewInput:
+      type: object
+      required: [cardId, rating]
+      properties:
+        cardId: { type: string }
+        rating:
+          type: string
+          enum: [again, hard, good, easy]
+        secondsSpent: { type: integer, minimum: 0, maximum: 3600 }
+    ReviewResult:
+      type: object
+      required: [correct, nextIntervalLabel, message]
+      properties:
+        correct: { type: boolean }
+        nextIntervalLabel: { type: string }
+        message: { type: string }
+    LanguagePracticeItem:
+      type: object
+      required: [id, subjectId, mode, title, prompt, options, answer, explanation, sequence, totalCount]
+      properties:
+        id: { type: string }
+        subjectId: { type: string }
+        mode:
+          type: string
+          enum: [vocabulary, missing-word]
+        title: { type: string }
+        prompt: { type: string }
+        options:
+          type: array
+          items: { type: string }
+        answer: { type: string }
+        explanation: { type: string }
+        sequence: { type: integer, minimum: 0 }
+        totalCount: { type: integer, minimum: 1 }
+    LanguageAnswerInput:
+      type: object
+      required: [itemId, answer]
+      properties:
+        itemId: { type: string }
+        answer: { type: string }
+        secondsSpent: { type: integer, minimum: 0, maximum: 3600 }
+    LanguageAnswerResult:
+      type: object
+      required: [correct, answer, explanation, nextItem]
+      properties:
+        correct: { type: boolean }
+        answer: { type: string }
+        explanation: { type: string }
+        nextItem:
+          $ref: "#/components/schemas/LanguagePracticeItem"
+    Definition:
+      type: object
+      required: [id, subjectId, topicId, term, definition, createdAt]
+      properties:
+        id: { type: integer }
+        subjectId: { type: string }
+        topicId: { type: string }
+        term: { type: string }
+        definition: { type: string }
+        createdAt: { type: string, format: date-time }
+    DefinitionInput:
+      type: object
+      required: [topicId, term, definition]
+      properties:
+        topicId: { type: string }
+        term: { type: string }
+        definition: { type: string }
+    PastPaper:
+      type: object
+      required: [id, subjectId, subjectCode, subjectName, session, year, paperLabel, paperUrl, markSchemeUrl, sourceLabel, questionCount, demandSummary]
+      properties:
+        id: { type: string }
+        subjectId: { type: string }
+        subjectCode: { type: string }
+        subjectName: { type: string }
+        session: { type: string }
+        year: { type: integer }
+        paperLabel: { type: string }
+        paperUrl: { type: string, format: uri }
+        markSchemeUrl: { type: string, format: uri }
+        sourceLabel: { type: string }
+        questionCount: { type: integer, minimum: 0 }
+        demandSummary: { type: string }
+    BloomStep:
+      type: object
+      required: [level, label, demand, prompt]
+      properties:
+        level:
+          type: string
+          enum: [remember, understand, apply, analyze, evaluate, create]
+        label: { type: string }
+        demand: { type: string }
+        prompt: { type: string }
+    PastPaperQuestion:
+      type: object
+      required: [id, paperId, number, topic, marks, questionText, markSchemeDemand, bloomSteps]
+      properties:
+        id: { type: string }
+        paperId: { type: string }
+        number: { type: string }
+        topic: { type: string }
+        marks: { type: integer, minimum: 1 }
+        questionText: { type: string }
+        markSchemeDemand: { type: string }
+        bloomSteps:
+          type: array
+          minItems: 6
+          maxItems: 6
+          items:
+            $ref: "#/components/schemas/BloomStep"
+

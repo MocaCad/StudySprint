@@ -1,0 +1,1 @@
+- [Study Sprint API contracts](study-sprint-api-contracts.md) — separate mode endpoints avoid Orval Params collisions; generated Headers helpers need dom.iterable.

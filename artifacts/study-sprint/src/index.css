@@ -79,42 +79,43 @@
   --elevate-1: rgba(0, 0, 0, 0.03);
   --elevate-2: rgba(0, 0, 0, 0.08);
 
-  --background: 0 0% 98%;
-  --foreground: 0 0% 8%;
-  --border: 0 0% 84%;
+  /* Light theme (default): clean study-site look with a teal brand colour */
+  --background: 210 25% 97%;
+  --foreground: 215 30% 14%;
+  --border: 214 20% 87%;
   --card: 0 0% 100%;
-  --card-foreground: 0 0% 8%;
-  --card-border: 0 0% 84%;
-  --sidebar: 0 0% 96%;
-  --sidebar-foreground: 0 0% 8%;
-  --sidebar-border: 0 0% 82%;
-  --sidebar-primary: 0 0% 8%;
-  --sidebar-primary-foreground: 0 0% 98%;
-  --sidebar-accent: 0 0% 90%;
-  --sidebar-accent-foreground: 0 0% 8%;
-  --sidebar-ring: 0 0% 8%;
+  --card-foreground: 215 30% 14%;
+  --card-border: 214 20% 87%;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 215 30% 14%;
+  --sidebar-border: 214 20% 89%;
+  --sidebar-primary: 174 72% 28%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 174 45% 94%;
+  --sidebar-accent-foreground: 174 72% 22%;
+  --sidebar-ring: 174 72% 28%;
   --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 8%;
-  --popover-border: 0 0% 84%;
-  --primary: 0 0% 8%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 0 0% 92%;
-  --secondary-foreground: 0 0% 8%;
-  --muted: 0 0% 93%;
-  --muted-foreground: 0 0% 42%;
-  --accent: 0 0% 78%;
-  --accent-foreground: 0 0% 8%;
-  --destructive: 0 0% 25%;
-  --destructive-foreground: 0 0% 98%;
-  --input: 0 0% 78%;
-  --ring: 0 0% 8%;
-  --chart-1: 0 0% 8%;
-  --chart-2: 0 0% 30%;
-  --chart-3: 0 0% 50%;
-  --chart-4: 0 0% 68%;
-  --chart-5: 0 0% 84%;
+  --popover-foreground: 215 30% 14%;
+  --popover-border: 214 20% 87%;
+  --primary: 174 72% 28%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 25% 94%;
+  --secondary-foreground: 215 30% 14%;
+  --muted: 210 25% 94%;
+  --muted-foreground: 215 14% 42%;
+  --accent: 174 45% 92%;
+  --accent-foreground: 174 72% 22%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 214 20% 82%;
+  --ring: 174 72% 28%;
+  --chart-1: 174 72% 28%;
+  --chart-2: 199 80% 40%;
+  --chart-3: 38 92% 50%;
+  --chart-4: 262 60% 55%;
+  --chart-5: 0 72% 50%;
   --app-font-sans: 'DM Sans', sans-serif;
-  --app-font-serif: 'DM Sans', sans-serif;
+  --app-font-serif: 'Fraunces', serif;
   --app-font-mono: 'DM Mono', monospace;
   --radius: 0.5rem; /* 8px */
   --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0); /*replace with H S L */
@@ -420,3 +421,33 @@
 .glass-button:disabled { opacity: .45; cursor: not-allowed; }
 .glass-chip { border: 1px solid hsl(var(--border)); border-radius: 999px; padding: .4rem .7rem; font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; }
 .dark body { background: radial-gradient(circle at 15% 0%, hsl(230 35% 17%), transparent 32%), radial-gradient(circle at 85% 20%, hsl(260 28% 16%), transparent 28%), hsl(var(--background)); }
+
+/* Light theme: lighter shadows than the dark glass look */
+:root:not(.dark) .glass-card { box-shadow: 0 1px 2px hsl(215 30% 14% / .06), 0 8px 24px hsl(215 30% 14% / .05); backdrop-filter: none; background: hsl(var(--card)); }
+:root:not(.dark) .glass-subcard { background: hsl(var(--muted) / .6); }
+
+/* Revision notes */
+.note-body { font-size: 1rem; line-height: 1.75; }
+.note-box { border-radius: .9rem; border: 1px solid hsl(var(--border)); padding: 1rem 1.15rem; }
+.note-label { font-family: var(--app-font-mono); font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-bottom: .45rem; display: flex; align-items: center; gap: .4rem; }
+.note-formula { background: hsl(var(--accent) / .55); border-color: hsl(var(--primary) / .25); }
+.note-formula .note-label { color: hsl(var(--primary)); }
+.note-formula li { font-family: var(--app-font-mono); font-size: .92rem; }
+.note-example { background: hsl(var(--card)); border-left: 4px solid hsl(199 80% 40%); }
+.note-example .note-label { color: hsl(199 80% 36%); }
+.note-tip { background: hsl(142 60% 45% / .09); border-color: hsl(142 60% 40% / .3); }
+.note-tip .note-label { color: hsl(142 60% 30%); }
+.note-mistake { background: hsl(0 80% 55% / .07); border-color: hsl(0 72% 50% / .28); }
+.note-mistake .note-label { color: hsl(0 65% 42%); }
+.dark .note-tip .note-label { color: hsl(142 60% 65%); }
+.dark .note-mistake .note-label { color: hsl(0 80% 72%); }
+.dark .note-example .note-label { color: hsl(199 80% 68%); }
+.note-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.note-table th { text-align: left; font-weight: 600; background: hsl(var(--muted)); }
+.note-table th, .note-table td { border: 1px solid hsl(var(--border)); padding: .5rem .7rem; vertical-align: top; }
+.difficulty-easy { color: hsl(142 60% 32%); background: hsl(142 60% 45% / .12); }
+.difficulty-medium { color: hsl(32 90% 36%); background: hsl(38 92% 50% / .15); }
+.difficulty-hard { color: hsl(0 65% 44%); background: hsl(0 80% 55% / .12); }
+.dark .difficulty-easy { color: hsl(142 60% 65%); }
+.dark .difficulty-medium { color: hsl(38 92% 65%); }
+.dark .difficulty-hard { color: hsl(0 80% 72%); }

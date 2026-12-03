@@ -81,8 +81,12 @@ const attemptsFor = (subjectId: string, mode: LanguageMode) => data.attempts.fil
 
 export const isStorageWorking = () => storageWorks;
 
+const STUDY_PROGRESS_KEY = 'study-sprint:study-progress:v1';
+
 export function exportBackup(): string {
-  return JSON.stringify({ format: FORMAT, version: 1, exportedAt: new Date().toISOString(), ...data }, null, 2);
+  let studyProgress: unknown = null;
+  try { studyProgress = JSON.parse(window.localStorage.getItem(STUDY_PROGRESS_KEY) ?? 'null'); } catch { studyProgress = null; }
+  return JSON.stringify({ format: FORMAT, version: 1, exportedAt: new Date().toISOString(), ...data, studyProgress }, null, 2);
 }
 
 /** Replaces all local progress with a backup file's contents. Throws if the file isn't a Study Sprint backup. */
@@ -91,6 +95,10 @@ export function importBackup(text: string) {
   if (parsed.format !== FORMAT) throw new Error('That file is not a Study Sprint backup.');
   data = parse(text);
   save();
+  const extra = (parsed as { studyProgress?: unknown }).studyProgress;
+  if (extra && typeof extra === 'object') {
+    try { window.localStorage.setItem(STUDY_PROGRESS_KEY, JSON.stringify(extra)); } catch { /* storage blocked */ }
+  }
 }
 
 export function counts() {

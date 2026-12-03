@@ -1,7 +1,7 @@
 import { subjectById } from "./catalog";
 
 type BloomLevel = "remember" | "understand" | "apply" | "analyze" | "evaluate" | "create";
-export interface PracticeQuestion {
+export interface PaperPracticeQuestion {
   id: string; paperId: string; number: string; topic: string; marks: number;
   questionText: string; markSchemeDemand: string;
   bloomSteps: Array<{ level: BloomLevel; label: string; demand: string; prompt: string }>;
@@ -29,7 +29,7 @@ export const pastPapers = [
   { id: "computer-science-2024-june-21", subjectId: "computer-science", subjectCode: "2210", subjectName: "Computer Science", session: "June 2024", year: 2024, paperLabel: "Paper 1 · Theory", paperUrl: link("computer-science"), markSchemeUrl: link("computer-science"), sourceLabel: "Official Cambridge links · practice items in this paper's style", questionCount: 3, demandSummary: "Name the correct concept, explain the trade-off, and apply it to the scenario." },
 ];
 
-export const pastPaperQuestions: Record<string, ReadonlyArray<PracticeQuestion>> = {
+export const pastPaperQuestions: Record<string, ReadonlyArray<PaperPracticeQuestion>> = {
   "physics-2024-june-21": [
     { id: "physics-q1", paperId: "physics-2024-june-21", number: "P1", topic: "Motion & forces", marks: 4, questionText: "Explain why a seat belt reduces injury when a car stops suddenly.", markSchemeDemand: "Name inertia, explain the increase in stopping time, and link the longer time to a smaller force.", bloomSteps: bloomSteps("motion and forces", "Explain why a seat belt reduces injury when a car stops suddenly.", "Use cause-and-effect language. The mark scheme is looking for a complete explanation, not just the word inertia.") },
     { id: "physics-q2", paperId: "physics-2024-june-21", number: "P2", topic: "Electricity", marks: 5, questionText: "Calculate the resistance of a component from the potential difference and current.", markSchemeDemand: "Select R = V / I, substitute values clearly, and give the correct unit: ohms.", bloomSteps: bloomSteps("electricity", "Calculate the resistance of a component from the potential difference and current.", "The method mark comes from the formula and substitution; the accuracy mark depends on the final unit.") },

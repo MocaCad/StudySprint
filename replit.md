@@ -30,6 +30,7 @@ Study Sprint is an O-level revision coach with spaced concept reviews, weak-topi
 - `artifacts/api-server/src/routes/study.ts` — HTTP handlers (database I/O only).
 - `lib/study-core/src/` — shared by server and browser: `service.ts` (every API operation as a pure function), `progress.ts` (mastery, daily queue, streak, study-time, labels), content in `catalog.ts`, `cards.ts`, `language.ts`, `past-papers.ts`.
 - `artifacts/study-sprint/src/local-api/` — standalone mode: answers `/api` in the browser using `study-core`, stores progress in localStorage, backup/restore.
+- `lib/study-core/src/notes/` — revision notes (maths per 4024 syllabus point; one per topic for physics, chemistry, CS). `src/questions.ts` — worksheet questions with worked answers; add new worksheets as a `QuestionSet` plus questions. Notes read and question self-marks are stored client-side (`artifacts/study-sprint/src/lib/study-progress.ts`).
 - `.github/workflows/pages.yml` — publishes the standalone build to GitHub Pages (https://mocacad.github.io/StudySprint/) on every push to main.
 - `lib/db/src/schema/` — `reviewProgress` (current schedule per card), `studyEvents` (review_events, language_attempts history), `studentDefinition`.
 

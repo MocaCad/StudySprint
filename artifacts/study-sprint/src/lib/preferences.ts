@@ -2,14 +2,17 @@ import { useSyncExternalStore } from 'react';
 
 export type DailyGoal = 15 | 25 | 40;
 
+export type Theme = 'light' | 'dark';
+
 export interface StudyPreferences {
   name: string;
   dailyGoal: DailyGoal;
   reminders: boolean;
+  theme: Theme;
 }
 
 const KEY = 'study-sprint:preferences';
-const DEFAULTS: StudyPreferences = { name: '', dailyGoal: 25, reminders: true };
+const DEFAULTS: StudyPreferences = { name: '', dailyGoal: 25, reminders: true, theme: 'light' };
 const listeners = new Set<() => void>();
 
 function read(): StudyPreferences {
@@ -21,6 +24,7 @@ function read(): StudyPreferences {
       name: typeof parsed.name === 'string' ? parsed.name.slice(0, 40) : DEFAULTS.name,
       dailyGoal: parsed.dailyGoal === 15 || parsed.dailyGoal === 40 ? parsed.dailyGoal : 25,
       reminders: typeof parsed.reminders === 'boolean' ? parsed.reminders : DEFAULTS.reminders,
+      theme: parsed.theme === 'dark' ? 'dark' : 'light',
     };
   } catch {
     return DEFAULTS;
@@ -29,8 +33,16 @@ function read(): StudyPreferences {
 
 let current: StudyPreferences = typeof window === 'undefined' ? DEFAULTS : read();
 
+export function applyTheme(theme: Theme) {
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#09090b' : '#f5f7fa');
+}
+
+export const currentPreferences = () => current;
+
 export function savePreferences(next: StudyPreferences): boolean {
   current = next;
+  applyTheme(next.theme);
   listeners.forEach((listener) => listener());
   try {
     window.localStorage.setItem(KEY, JSON.stringify(next));

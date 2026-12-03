@@ -18,6 +18,8 @@ Your progress is saved in that browser on that device. Clearing the browser's da
 
 ## What it does
 
+- **Revision notes:** 81 notes, readable in the app. All 71 Mathematics 4024 syllabus points in syllabus order, plus one note per topic for Physics 5054, Chemistry 5070 and Computer Science 2210. Each has key facts, formulas (marked if they're given in the exam), worked examples, exam tips and common mistakes. You can search them and tick each one off as read.
+- **Topic questions:** questions from your worksheets (Number Hard Practice, Statistics Mock, LCM/HCF, number types, the non-calculator mock) with full worked answers. Reveal the answer, mark yourself, and see your score per worksheet and per topic. **Fix my mistakes** collects the question types you lost marks on.
 - **Today:** your streak, the reviews due, daily study goal, overall mastery, your weakest subject and topic, and recent activity. All of it is calculated from what you actually do.
 - **Review queue:** about 90 questions for Physics 5054, Chemistry 5070, Mathematics 4024 and Computer Science 2210. Rate each answer *Again / Hard / Good / Easy* and it comes back in 10 minutes, 1 day, 4 days or 10 days. Overdue reviews come first, then up to 10 new questions a day. You can filter by subject, topic or difficulty. Keyboard: Space reveals the answer, 1–4 rate it.
 - **Subjects:** mastery for every syllabus topic, a link to practise each one, and your own definitions bank filed by topic.
@@ -35,7 +37,7 @@ pnpm workspace · Node.js 24 · TypeScript 5.9 · React + Vite + Tailwind · Exp
 | --- | --- |
 | `artifacts/study-sprint` | The web app |
 | `artifacts/api-server` | The API server (loads and saves data, then calls `lib/study-core`) |
-| `lib/study-core` | Questions, syllabus topics, mastery/streak logic and every API operation, shared by server and browser |
+| `lib/study-core` | Revision notes (`src/notes`), worksheet questions (`src/questions.ts`), flashcards, syllabus topics, mastery/streak logic and every API operation, shared by server and browser |
 | `lib/api-spec/openapi.yaml` | The API definition everything is generated from |
 | `lib/db` | Database tables |
 

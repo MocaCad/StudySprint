@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, ArrowRight, BarChart3, BookMarked, Download, Upload, Check, CheckCircle2, ChevronRight, CircleHelp, Clock3, ExternalLink, FileText, Flame, Languages, Moon, Plus, RotateCcw, Target, Timer, Trash2, TrendingUp, UserRound, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BarChart3, BookMarked, Download, Library, PenLine, Sun, Upload, Check, CheckCircle2, ChevronRight, CircleHelp, Clock3, ExternalLink, FileText, Flame, Languages, Moon, Plus, RotateCcw, Target, Timer, Trash2, TrendingUp, UserRound, X } from 'lucide-react';
 import { Link, useParams, useSearch } from 'wouter';
 import {
   getGetReviewCardsQueryKey,
@@ -29,7 +29,9 @@ import {
   type Topic,
 } from '@workspace/api-client-react';
 import { useToast } from '@/hooks/use-toast';
-import { savePreferences, usePreferences, type DailyGoal } from '@/lib/preferences';
+import { savePreferences, usePreferences, type DailyGoal, type Theme } from '@/lib/preferences';
+import { partKey, reloadStudyProgress, useStudyProgress } from '@/lib/study-progress';
+import { notesForSubject, questionsInSet, revisionNotes, totalMarks } from '@workspace/study-core';
 import { secondsSince, userTimeZone } from '@/lib/time';
 import { counts as localCounts, exportBackup, importBackup, isStorageWorking } from '@/local-api';
 
@@ -126,6 +128,7 @@ export function Dashboard() {
       <Metric label="Study time" value={`${data.weeklyMinutes} min`} detail="Last 7 days" icon={Clock3} />
       <Metric label="Overall mastery" value={`${data.overallMastery}%`} detail="Across all six subjects" icon={TrendingUp} />
     </section>
+    <ExamPrep />
     <section className="grid gap-6 lg:grid-cols-[1.2fr_.8fr]">
       <div className="border border-primary bg-primary p-7 text-primary-foreground md:p-9" data-testid="card-todays-review">
         <div className="flex items-center justify-between"><span className="mono-font text-[10px] uppercase tracking-[.2em] text-primary-foreground/60">{data.dueToday ? 'Due now' : 'Queue clear'}</span><span className="font-mono text-xs">{completion}% complete</span></div>
@@ -315,7 +318,7 @@ export function SubjectDetailPage() {
         return <div key={topic.id} className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-border/70 px-5 py-5 last:border-0 md:grid-cols-[1fr_150px_120px]" data-testid={`row-topic-${topic.id}`}>
           <div className="min-w-0"><p className="text-sm font-semibold">{topic.name}</p><div className="mt-2 flex items-center gap-3"><Meter value={topic.mastery} /><span className="font-mono text-[10px] text-muted-foreground">{topic.mastery}%</span></div>{hasContent ? <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted-foreground"><span>Revised: {topic.revisedCount}</span><span>Not done: {topic.notDoneCount}</span><span>Needs review: {topic.needsReviewCount}</span><span className="md:hidden">· {STATUS_LABEL[topic.status]}</span></div> : <p className="mt-3 text-[10px] text-muted-foreground">No practice questions yet — use past papers and your own definitions.</p>}</div>
           <span className="hidden w-fit border border-border px-2.5 py-1 text-[10px] font-semibold md:block">{STATUS_LABEL[topic.status]}</span>
-          <div className="text-right">{hasContent ? <Link href={practiceHref(topic)} data-testid={`link-practise-${topic.id}`} className="inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-4">{topic.dueCount ? `${topic.dueCount} to do` : 'Revisit'} <ChevronRight size={13} /></Link> : <span className="font-mono text-xs text-muted-foreground">—</span>}</div>
+          <div className="flex flex-col items-end gap-1.5 text-right">{notesForSubject(subject.id).some((n) => n.topicId === topic.id) && <Link href={`/notes/${notesForSubject(subject.id).find((n) => n.topicId === topic.id)!.id}`} className="inline-flex items-center gap-1 text-xs font-semibold text-primary" data-testid={`link-notes-${topic.id}`}><Library size={12} /> Notes</Link>}{hasContent ? <Link href={practiceHref(topic)} data-testid={`link-practise-${topic.id}`} className="inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-4">{topic.dueCount ? `${topic.dueCount} to do` : 'Revisit'} <ChevronRight size={13} /></Link> : <span className="font-mono text-xs text-muted-foreground">—</span>}</div>
         </div>;
       })}
     </div>
@@ -401,14 +404,16 @@ export function SettingsPage() {
   const [name, setName] = useState(prefs.name);
   const [goal, setGoal] = useState<DailyGoal>(prefs.dailyGoal);
   const [reminders, setReminders] = useState(prefs.reminders);
+  const [theme, setTheme] = useState<Theme>(prefs.theme);
   const [status, setStatus] = useState<'idle' | 'saved' | 'session-only'>('idle');
-  const dirty = name !== prefs.name || goal !== prefs.dailyGoal || reminders !== prefs.reminders;
-  const save = () => setStatus(savePreferences({ name: name.trim().slice(0, 40), dailyGoal: goal, reminders }) ? 'saved' : 'session-only');
+  const dirty = name !== prefs.name || goal !== prefs.dailyGoal || reminders !== prefs.reminders || theme !== prefs.theme;
+  const save = () => setStatus(savePreferences({ name: name.trim().slice(0, 40), dailyGoal: goal, reminders, theme }) ? 'saved' : 'session-only');
   const touch = () => setStatus('idle');
   return <div className="page-in max-w-3xl"><PageTitle eyebrow="Preferences" title="Shape the sprint." note="Set a pace you can return to. Consistency beats heroic sessions. These settings are stored on this device." /><div className="space-y-5">
     <section className="border border-border bg-card p-6 md:p-8" data-testid="card-name"><div className="flex items-start gap-4"><UserRound size={18} className="mt-1 text-muted-foreground" /><div className="flex-1"><h2 className="text-xl font-semibold">Your name</h2><p className="mt-1 text-sm text-muted-foreground">Shown in the header and sidebar.</p><input value={name} onChange={(e) => { setName(e.target.value); touch(); }} maxLength={40} placeholder="Learner" className="glass-input mt-6" data-testid="input-name" /></div></div></section>
     <section className="border border-border bg-card p-6 md:p-8" data-testid="card-daily-goal"><div className="flex items-start gap-4"><Timer size={18} className="mt-1 text-muted-foreground" /><div className="flex-1"><h2 className="text-xl font-semibold">Daily study goal</h2><p className="mt-1 text-sm text-muted-foreground">Tracked on the Today page from the time you spend on each question.</p><div className="mt-6 grid grid-cols-3 gap-2">{([15, 25, 40] as const).map((value) => <button key={value} onClick={() => { setGoal(value); touch(); }} data-testid={`button-goal-${value}`} className={`border py-3 text-sm font-semibold ${goal === value ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card'}`}>{value} min</button>)}</div></div></div></section>
     <section className="border border-border bg-card p-6 md:p-8" data-testid="card-reminders"><div className="flex items-start gap-4"><Moon size={18} className="mt-1 text-muted-foreground" /><div className="flex-1"><h2 className="text-xl font-semibold">Gentle reminders</h2><p className="mt-1 text-sm text-muted-foreground">A nudge when you open Study Sprint and reviews are waiting.</p><button onClick={() => { setReminders(!reminders); touch(); }} data-testid="button-toggle-reminders" aria-pressed={reminders} className={`mt-6 flex w-full items-center justify-between border px-4 py-3 text-left ${reminders ? 'border-primary bg-muted' : 'border-border'}`}><span className="text-sm font-semibold">{reminders ? 'Reminders are on' : 'Reminders are off'}</span><span className={`relative h-6 w-11 ${reminders ? 'bg-primary' : 'bg-muted'}`}><span className={`absolute top-1 h-4 w-4 bg-card transition-transform ${reminders ? 'translate-x-6' : 'translate-x-1'}`} /></span></button></div></div></section>
+    <section className="border border-border bg-card p-6 md:p-8" data-testid="card-theme"><div className="flex items-start gap-4"><Sun size={18} className="mt-1 text-muted-foreground" /><div className="flex-1"><h2 className="text-xl font-semibold">Appearance</h2><p className="mt-1 text-sm text-muted-foreground">Light is easier for long reading sessions; dark is gentler at night.</p><div className="mt-6 grid grid-cols-2 gap-2">{(['light', 'dark'] as const).map((value) => <button key={value} onClick={() => { setTheme(value); touch(); }} data-testid={`button-theme-${value}`} className={`border py-3 text-sm font-semibold capitalize ${theme === value ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card'}`}>{value}</button>)}</div></div></div></section>
     <button onClick={save} disabled={!dirty && status !== 'idle'} data-testid="button-save-preferences" className="inline-flex items-center gap-2 border border-primary bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-60"><Check size={16} /> {status === 'idle' || dirty ? 'Save preferences' : `Saved · ${goal} minutes`}</button>
     {status === 'saved' && !dirty && <p className="text-xs text-muted-foreground" data-testid="status-preferences-saved">Saved on this device.</p>}
     {status === 'session-only' && <p className="text-xs text-muted-foreground" data-testid="status-preferences-session">This browser blocked storage, so these settings last until you close the tab.</p>}
@@ -436,6 +441,7 @@ function BackupSection() {
     if (!window.confirm('Replace all progress on this device with the backup?')) return;
     try {
       importBackup(await file.text());
+      reloadStudyProgress();
       await queryClient.invalidateQueries();
       setMessage('Backup restored.');
     } catch (error) {
@@ -453,4 +459,19 @@ function BackupSection() {
     </div>
     {message && <p className="mt-3 text-xs text-muted-foreground" data-testid="status-backup">{message}</p>}
   </div></div></section>;
+}
+
+/** Exam-prep shortcuts: notes read and worksheet scores, both stored on this device. */
+function ExamPrep() {
+  const progress = useStudyProgress();
+  const notesRead = revisionNotes.filter((note) => progress.notesRead[note.id]).length;
+  const mistakes = questionsInSet('fix-my-mistakes');
+  const mistakeMarks = mistakes.reduce((sum, question) => sum + totalMarks(question), 0);
+  const mistakeScored = mistakes.reduce((sum, question) => sum + question.parts.reduce((s, p) => s + (progress.partScores[partKey(question.id, p.label)] ?? 0), 0), 0);
+  const attemptedParts = Object.keys(progress.partScores).length;
+  return <section className="mb-6 grid gap-4 md:grid-cols-3" data-testid="section-exam-prep">
+    <Link href="/questions?set=fix-my-mistakes" className="glass-card p-5 ring-1 ring-primary hover:bg-accent/40" data-testid="card-fix-mistakes"><div className="flex items-center justify-between"><span className="rounded-full bg-primary px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">Start here</span><PenLine size={16} className="text-primary" /></div><h2 className="mt-4 text-lg font-semibold">Fix my mistakes</h2><p className="mt-1 text-xs leading-5 text-muted-foreground">Standard form, compound depreciation, surds and speed: the question types you dropped marks on.</p><p className="mt-3 text-xs font-semibold">{mistakeScored}/{mistakeMarks} marks</p></Link>
+    <Link href="/notes" className="glass-card p-5 hover:bg-accent/40" data-testid="card-notes-shortcut"><div className="flex items-center justify-between"><span className="mono-font text-[10px] uppercase tracking-[.16em] text-muted-foreground">Revision notes</span><Library size={16} className="text-primary" /></div><h2 className="mt-4 text-lg font-semibold">{notesRead} of {revisionNotes.length} notes read</h2><p className="mt-1 text-xs leading-5 text-muted-foreground">Every Maths 4024 syllabus point, plus Physics, Chemistry and Computer Science.</p><div className="mt-3"><Meter value={(notesRead / revisionNotes.length) * 100} /></div></Link>
+    <Link href="/questions" className="glass-card p-5 hover:bg-accent/40" data-testid="card-questions-shortcut"><div className="flex items-center justify-between"><span className="mono-font text-[10px] uppercase tracking-[.16em] text-muted-foreground">Topic questions</span><PenLine size={16} className="text-primary" /></div><h2 className="mt-4 text-lg font-semibold">Your worksheets</h2><p className="mt-1 text-xs leading-5 text-muted-foreground">Number, LCM/HCF, statistics and your mock, with worked answers. {attemptedParts ? `${attemptedParts} parts marked so far.` : 'Nothing marked yet.'}</p></Link>
+  </section>;
 }

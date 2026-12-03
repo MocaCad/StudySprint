@@ -7,6 +7,8 @@ import NotFound from '@/pages/not-found';
 import { StudyShell } from '@/components/study-shell';
 import { Dashboard, LanguagePage, ReminderNudge, ReviewPage, SettingsPage, SubjectDetailPage, SubjectsPage } from '@/pages/study-pages';
 import { PastPapersPage } from '@/pages/past-papers';
+import { NotePage, NotesIndexPage } from '@/pages/notes';
+import { QuestionsPage } from '@/pages/questions';
 import {
   Route,
   Switch,
@@ -29,6 +31,9 @@ function Router() {
           <Route path="/subjects/:subjectId" component={SubjectDetailPage} />
           <Route path="/language" component={LanguagePage} />
           <Route path="/past-papers" component={PastPapersPage} />
+          <Route path="/notes" component={NotesIndexPage} />
+          <Route path="/notes/:noteId" component={NotePage} />
+          <Route path="/questions" component={QuestionsPage} />
           <Route path="/settings" component={SettingsPage} />
           <Route component={NotFound} />
         </Switch>

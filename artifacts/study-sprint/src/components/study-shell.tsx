@@ -1,15 +1,17 @@
-import { BookOpen, BrainCircuit, ChevronRight, CircleUserRound, FileText, LayoutDashboard, Settings2, Target, Languages } from 'lucide-react';
+import { BookOpen, BrainCircuit, ChevronRight, CircleUserRound, FileText, LayoutDashboard, Library, PenLine, Settings2, Target, Languages } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { displayName, usePreferences } from '@/lib/preferences';
 import { todayLabel } from '@/lib/time';
 
 const navItems = [
-  { href: '/', label: 'Today', short: 'Today', icon: LayoutDashboard },
-  { href: '/review', label: 'Review queue', short: 'Review', icon: BrainCircuit },
-  { href: '/subjects', label: 'Subjects', short: 'Subjects', icon: BookOpen },
-  { href: '/language', label: 'Language lab', short: 'Language', icon: Languages },
-  { href: '/past-papers', label: 'Past papers', short: 'Papers', icon: FileText },
+  { href: '/', label: 'Today', short: 'Today', icon: LayoutDashboard, mobile: true },
+  { href: '/notes', label: 'Revision notes', short: 'Notes', icon: Library, mobile: true },
+  { href: '/questions', label: 'Topic questions', short: 'Questions', icon: PenLine, mobile: true },
+  { href: '/review', label: 'Flashcards', short: 'Flashcards', icon: BrainCircuit, mobile: true },
+  { href: '/subjects', label: 'Subjects', short: 'Subjects', icon: BookOpen, mobile: false },
+  { href: '/language', label: 'Language lab', short: 'Language', icon: Languages, mobile: true },
+  { href: '/past-papers', label: 'Past papers', short: 'Papers', icon: FileText, mobile: false },
 ];
 
 const isActive = (href: string, location: string) => (href === '/' ? location === '/' : location.startsWith(href));
@@ -36,7 +38,7 @@ export function StudyShell({ children }: { children: ReactNode }) {
         <div className="mt-auto">
           <div className="mb-4 border border-sidebar-border bg-sidebar-accent/45 p-4">
             <div className="mb-3 flex items-center gap-2 text-sidebar-primary"><Target size={15} /><span className="mono-font text-[9px] uppercase tracking-[.16em]">Sprint note</span></div>
-            <p className="text-[13px] leading-5 text-sidebar-foreground/75">Small sessions compound. Return to the hard bits before they fade.</p>
+            <p className="text-[13px] leading-5 text-sidebar-foreground/75">Read the note, do the questions, mark honestly, then fix what you missed.</p>
           </div>
           <Link href="/settings" data-testid="link-settings" className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm ${location === '/settings' ? 'bg-sidebar-accent text-sidebar-foreground' : 'text-sidebar-foreground/60 hover:text-sidebar-foreground'}`}><Settings2 size={17} /><span>Preferences</span></Link>
           <Link href="/settings" className="mt-4 flex items-center gap-3 border-t border-sidebar-border pt-4" data-testid="link-profile">
@@ -51,12 +53,12 @@ export function StudyShell({ children }: { children: ReactNode }) {
           <div className="min-w-0"><p className="mono-font truncate text-[9px] uppercase tracking-[.2em] text-muted-foreground">{todayLabel()}</p><p className="mt-1 truncate text-sm text-foreground/75">{prefs.name.trim() ? `Make the next idea stick, ${prefs.name.trim()}.` : 'Make the next idea stick.'}</p></div>
           <div className="flex shrink-0 items-center gap-2">
             <Link href="/settings" aria-label="Preferences" data-testid="button-header-settings" className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground md:hidden"><Settings2 size={16} /></Link>
-            <Link href="/review" data-testid="button-header-review" className="flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition-transform hover:scale-[1.02]"><BrainCircuit size={15} /> Start review</Link>
+            <Link href="/questions" data-testid="button-header-review" className="flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition-transform hover:scale-[1.02]"><PenLine size={15} /> Practise</Link>
           </div>
         </header>
         <main className="mx-auto max-w-[1240px] px-5 pb-28 pt-8 md:px-10 md:py-10">{children}</main>
         <nav className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-border bg-card/95 px-2 pb-[max(.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-md md:hidden">
-          {navItems.map(({ href, label, short, icon: Icon }) => <Link key={href} href={href} data-testid={`link-mobile-${slug(label)}`} className={`flex min-w-[56px] flex-col items-center gap-1 rounded-lg py-1 text-[10px] ${isActive(href, location) ? 'text-primary' : 'text-muted-foreground'}`}><Icon size={18} /><span>{short}</span></Link>)}
+          {navItems.filter((item) => item.mobile).map(({ href, label, short, icon: Icon }) => <Link key={href} href={href} data-testid={`link-mobile-${slug(label)}`} className={`flex min-w-[52px] flex-col items-center gap-1 rounded-lg py-1 text-[10px] ${isActive(href, location) ? 'text-primary' : 'text-muted-foreground'}`}><Icon size={18} /><span>{short}</span></Link>)}
         </nav>
       </div>
     </div>

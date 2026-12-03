@@ -1,11 +1,12 @@
 import { createRoot } from 'react-dom/client';
 
 import App from './App';
+import { applyTheme, currentPreferences } from './lib/preferences';
 import { ErrorBoundary } from '@/components/error-boundary';
 
 import './index.css';
 
-document.documentElement.classList.add('dark');
+applyTheme(currentPreferences().theme);
 // Offline shell for installing as an app. Skipped in development so it never fights Vite's hot reload.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {

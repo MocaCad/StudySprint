@@ -4,6 +4,7 @@ import App from './App';
 import { applyTheme, currentPreferences } from './lib/preferences';
 import { ErrorBoundary } from '@/components/error-boundary';
 
+import 'katex/dist/katex.min.css';
 import './index.css';
 
 applyTheme(currentPreferences().theme);

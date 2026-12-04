@@ -57,7 +57,7 @@ export function PapersPage() {
 
   return <div className="page-in space-y-6">
     <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-      <div><p className="mono-font text-[10px] uppercase tracking-[.18em] text-primary">Your school papers</p><h1 className="display-font mt-2 text-3xl tracking-[-.02em] md:text-4xl">My papers</h1><p className="mt-2 max-w-2xl text-muted-foreground">Add the exam papers your school gave you and work through them here. Mark yourself page by page and keep your score.</p></div>
+      <div><p className="mono-font text-[10px] uppercase tracking-[.18em] text-primary">Private to this device</p><h1 className="display-font mt-2 text-3xl tracking-[-.02em] md:text-4xl">My papers</h1><p className="mt-2 max-w-2xl text-muted-foreground">Add exam papers as PDFs and work through them here. Mark yourself page by page and keep your score. Nothing is uploaded.</p></div>
       <div><input ref={input} type="file" accept="application/pdf,.pdf" multiple hidden onChange={(e) => void addFiles(e.target.files)} data-testid="input-paper-file" /><button className="glass-button" disabled={!supported || Boolean(busy)} onClick={() => input.current?.click()} data-testid="button-add-paper">{busy ? <Loader2 size={15} className="animate-spin" /> : <Upload size={15} />} Add paper (PDF)</button></div>
     </header>
     <div className="flex items-start gap-3 rounded-xl border border-border bg-muted/50 p-4 text-sm"><Lock size={16} className="mt-0.5 shrink-0 text-primary" /><p>Papers you add are saved <b>only on this device</b>, inside this browser. They are not uploaded and not part of the public website. Add them again on another device if you need them there.</p></div>

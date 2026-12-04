@@ -5,6 +5,7 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
+import { DesmosPage } from '@/components/desmos';
 import { StudyShell } from '@/components/study-shell';
 import { Dashboard, LanguagePage, ReminderNudge, ReviewPage, SettingsPage, SubjectDetailPage, SubjectsPage } from '@/pages/study-pages';
 import { PastPapersPage } from '@/pages/past-papers';
@@ -37,6 +38,7 @@ function Router() {
           <Route path="/questions" component={QuestionsPage} />
           <Route path="/papers" component={PapersPage} />
           <Route path="/papers/:paperId" component={PaperViewerPage} />
+          <Route path="/desmos" component={DesmosPage} />
           <Route path="/settings" component={SettingsPage} />
           <Route component={NotFound} />
         </Switch>

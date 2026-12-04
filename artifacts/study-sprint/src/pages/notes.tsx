@@ -1,5 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import katex from 'katex';
+import { plainToLatex } from '@/lib/math';
 import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Check, CheckCircle2, ChevronDown, ChevronRight, Circle, ExternalLink, Languages, Lightbulb, ListChecks, PenLine, PlayCircle, Search, Sigma, Smile, X, Youtube } from 'lucide-react';
 import { Link, useParams, useSearch } from 'wouter';
 import { lectureEmbeds, noteById, notesForSubject, simpleByNoteId, questionsForTopic, subjectById, topicsBySubject, type NoteBlock, type RevisionNote } from '@workspace/study-core';
@@ -29,22 +31,42 @@ function WithUrdu({ text }: { text: string }) {
   return <>{text.split(URDU_RUN).map((part, i) => i % 2 ? <bdi key={i} lang="ur" className="urdu-text">{part}</bdi> : <Fragment key={i}>{part}</Fragment>)}</>;
 }
 
-/** Renders **bold** inside note text, and isolates any Urdu text. */
+const mathCache = new Map<string, string>();
+/** Typesets a ⟦…⟧ maths span with KaTeX (see lib/math.ts for the notation). */
+export function MathSpan({ src }: { src: string }) {
+  let html = mathCache.get(src);
+  if (html === undefined) {
+    try { html = katex.renderToString(plainToLatex(src), { throwOnError: false, strict: false }); } catch { html = ''; }
+    mathCache.set(src, html);
+  }
+  return html ? <span className="math" dangerouslySetInnerHTML={{ __html: html }} /> : <>{src}</>;
+}
+
+/** Text with ⟦maths⟧ spans and Urdu runs. */
+function Inline({ text }: { text: string }) {
+  if (!text.includes('⟦')) return <WithUrdu text={text} />;
+  return <>{text.split(/(⟦[^⟧]*⟧)/g).map((part, i) => part.startsWith('⟦') && part.endsWith('⟧') ? <MathSpan key={i} src={part.slice(1, -1)} /> : <WithUrdu key={i} text={part} />)}</>;
+}
+
+/** Renders **bold**, ⟦maths⟧ and Urdu inside note and question text. */
 export function Rich({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return <>{parts.map((part, index) => part.startsWith('**') && part.endsWith('**') ? <strong key={index}><WithUrdu text={part.slice(2, -2)} /></strong> : <WithUrdu key={index} text={part} />)}</>;
+  return <>{parts.map((part, index) => part.startsWith('**') && part.endsWith('**') ? <strong key={index}><Inline text={part.slice(2, -2)} /></strong> : <Inline key={index} text={part} />)}</>;
 }
+
+/** Plain-text version of content (maths marks removed), for search and previews. */
+export const plainText = (value: string) => value.replace(/[⟦⟧]/g, '').replace(/\*\*/g, '');
 
 function Block({ block }: { block: NoteBlock }) {
   switch (block.kind) {
     case 'text':
       return <p><Rich text={block.text} /></p>;
     case 'points':
-      return <div>{block.title && <h3 className="mb-2 text-base font-semibold">{block.title}</h3>}<ul className="ml-5 list-disc space-y-1.5">{block.items.map((item, i) => <li key={i}><Rich text={item} /></li>)}</ul></div>;
+      return <div>{block.title && <h3 className="mb-2 text-base font-semibold"><Rich text={block.title} /></h3>}<ul className="ml-5 list-disc space-y-1.5">{block.items.map((item, i) => <li key={i}><Rich text={item} /></li>)}</ul></div>;
     case 'formula':
       return <div className="note-box note-formula"><div className="note-label"><Sigma size={13} /> {block.title ?? 'Key formulas'}{block.given && <span className="ml-auto rounded-full border border-current px-2 py-0.5 text-[9px]">Given in exam</span>}</div><ul className="space-y-1">{block.items.map((item, i) => <li key={i}><Rich text={item} /></li>)}</ul></div>;
     case 'example':
-      return <div className="note-box note-example"><div className="note-label"><PenLine size={13} /> {block.title ?? 'Worked example'}</div><p className="font-medium"><Rich text={block.question} /></p><ol className="ml-5 mt-3 list-decimal space-y-1 text-[0.95rem] text-muted-foreground">{block.steps.map((step, i) => <li key={i}><Rich text={step} /></li>)}</ol><p className="mt-3 font-semibold">Answer: <bdi><Rich text={block.answer} /></bdi></p></div>;
+      return <div className="note-box note-example"><div className="note-label"><PenLine size={13} /> {block.title ? <Rich text={block.title} /> : 'Worked example'}</div><p className="font-medium"><Rich text={block.question} /></p><ol className="ml-5 mt-3 list-decimal space-y-1 text-[0.95rem] text-muted-foreground">{block.steps.map((step, i) => <li key={i}><Rich text={step} /></li>)}</ol><p className="mt-3 font-semibold">Answer: <bdi><Rich text={block.answer} /></bdi></p></div>;
     case 'tip':
       return <div className="note-box note-tip"><div className="note-label"><Lightbulb size={13} /> Exam tip</div><p><Rich text={block.text} /></p></div>;
     case 'mistake':
@@ -74,7 +96,7 @@ function SubjectTabs({ active, hrefFor }: { active: string; hrefFor: (id: string
 }
 
 /** Lower-case, strip ** markers, and fold away Urdu/Arabic diacritics so searches are forgiving. */
-const normalise = (value: string) => value.toLowerCase().replace(/\*\*/g, '').replace(/[\u064B-\u065F\u0670]/g, '');
+const normalise = (value: string) => plainText(value).toLowerCase().replace(/[\u064B-\u065F\u0670]/g, '');
 const noteText = (note: RevisionNote) => normalise(`${note.title} ${note.summary} ${note.ref} ${note.blocks.map(blockText).join(' ')}`);
 
 interface SearchHit { note: RevisionNote; score: number; snippet?: string }
@@ -91,7 +113,7 @@ function searchNotes(notes: RevisionNote[], term: string): SearchHit[] {
     const score = tokens.reduce((sum, token) => sum + (title.includes(token) ? 10 : summary.includes(token) ? 4 : 1), 0);
     let snippet: string | undefined;
     if (!tokens.some((token) => title.includes(token) || summary.includes(token))) {
-      const raw = note.blocks.map(blockText).join(' · ').replace(/\*\*/g, '');
+      const raw = plainText(note.blocks.map(blockText).join(' · '));
       const at = normalise(raw).indexOf(tokens[0]);
       if (at >= 0) snippet = `${at > 50 ? '…' : ''}${raw.slice(Math.max(0, at - 50), at + 90).trim()}…`;
     }
@@ -157,7 +179,7 @@ function NoteRow({ note, read, snippet, subjectLabel }: { note: RevisionNote; re
   return <Link href={`/notes/${note.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-muted/60" data-testid={`link-note-${note.id}`}>
     {read ? <CheckCircle2 size={17} className="shrink-0 text-primary" /> : <Circle size={17} className="shrink-0 text-muted-foreground/50" />}
     <span className="w-14 shrink-0 font-mono text-[11px] leading-tight text-muted-foreground sm:w-20">{note.ref}</span>
-    <span className="min-w-0 flex-1"><span className="block text-sm font-medium">{subjectLabel && <span className="mr-2 rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">{subjectLabel}</span>}{note.title}</span><span className="block truncate text-xs text-muted-foreground"><WithUrdu text={snippet ?? note.summary} /></span></span>
+    <span className="min-w-0 flex-1"><span className="block text-sm font-medium">{subjectLabel && <span className="mr-2 rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">{subjectLabel}</span>}{note.title}</span><span className="block truncate text-xs text-muted-foreground"><Inline text={snippet ?? note.summary} /></span></span>
     <ChevronRight size={16} className="shrink-0 text-muted-foreground" />
   </Link>;
 }
@@ -182,13 +204,13 @@ export function NotePage() {
   const hasFlashcards = subject.category === 'conceptual';
   const isLanguage = subject.category === 'language';
 
-  return <div className="page-in grid gap-8 lg:grid-cols-[250px_1fr]">
-    <aside className="hidden lg:block"><div className="sticky top-24"><Link href={`/notes?subject=${subject.id}`} className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-foreground"><ArrowLeft size={14} /> {subject.name} notes</Link><p className="mono-font mb-2 text-[10px] uppercase tracking-[.16em] text-muted-foreground">{topic.name}</p><nav className="space-y-0.5">{inTopic.map((n) => <Link key={n.id} href={`/notes/${n.id}`} className={`flex items-start gap-2 rounded-lg px-3 py-2 text-sm ${n.id === note.id ? 'bg-accent font-semibold text-accent-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}>{progress.notesRead[n.id] ? <Check size={14} className="mt-1 shrink-0 text-primary" /> : <span className="mt-1 w-3.5 shrink-0" />}<span><span className="font-mono text-[10px]">{n.ref}</span> {n.title}</span></Link>)}</nav></div></aside>
+  return <div className="note-layout page-in grid gap-8 lg:grid-cols-[250px_1fr]">
+    <aside className="note-nav hidden lg:block"><div className="sticky top-24"><Link href={`/notes?subject=${subject.id}`} className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-foreground"><ArrowLeft size={14} /> {subject.name} notes</Link><p className="mono-font mb-2 text-[10px] uppercase tracking-[.16em] text-muted-foreground">{topic.name}</p><nav className="space-y-0.5">{inTopic.map((n) => <Link key={n.id} href={`/notes/${n.id}`} className={`flex items-start gap-2 rounded-lg px-3 py-2 text-sm ${n.id === note.id ? 'bg-accent font-semibold text-accent-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}>{progress.notesRead[n.id] ? <Check size={14} className="mt-1 shrink-0 text-primary" /> : <span className="mt-1 w-3.5 shrink-0" />}<span><span className="font-mono text-[10px]">{n.ref}</span> {n.title}</span></Link>)}</nav></div></aside>
     <article className="min-w-0 max-w-3xl" data-testid={`article-note-${note.id}`}>
       <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground"><Link href="/notes" className="hover:text-foreground">Revision notes</Link><ChevronRight size={12} /><Link href={`/notes?subject=${subject.id}`} className="hover:text-foreground">{subject.name} {subject.code}</Link><ChevronRight size={12} /><span>{topic.name}</span></nav>
       <p className="mono-font text-[10px] uppercase tracking-[.18em] text-primary">{isLanguage ? 'In the exam' : 'Syllabus'} {note.ref}</p>
       <h1 className="display-font mt-2 text-3xl leading-tight tracking-[-.02em] md:text-4xl">{note.title}</h1>
-      <p className="mt-3 text-muted-foreground">{note.summary}</p>
+      <p className="mt-3 text-muted-foreground"><Rich text={note.summary} /></p>
       {simple && <section className="note-box note-simple mt-8" data-testid="section-explained-simply"><div className="note-label"><Smile size={13} /> Explained simply</div><div className="space-y-3 text-[1.02rem] leading-relaxed">{simple.paragraphs.map((para, i) => <p key={i}><Rich text={para} /></p>)}</div></section>}
       {(embeds.length > 0 || (simple && simple.videos.length > 0)) && <section className="mt-5 glass-card p-5" data-testid="section-videos">
         <p className="mb-3 flex items-center gap-2 text-sm font-semibold"><PlayCircle size={16} className="text-primary" /> Watch the lesson</p>

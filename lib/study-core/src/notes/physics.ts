@@ -8,7 +8,7 @@ export const physicsNotes: RevisionNote[] = [
   p("physics-motion", "motion", "1.1–1.2", "Measurement, speed, velocity and acceleration", "Measuring instruments, scalars and vectors, speed and velocity, acceleration, and motion graphs.", [
     table(["Quantity", "Instrument", "Tip"], [["Length (cm–m)", "metre rule / tape", "read at eye level to avoid parallax"], ["Small length (mm)", "micrometer screw gauge", "check the zero error"], ["Volume of liquid", "measuring cylinder", "read the bottom of the meniscus"], ["Volume of irregular solid", "displacement can or cylinder", "volume = rise in water level"], ["Time", "stopwatch / digital timer", "time 20 swings of a pendulum and divide by 20"]], "Measuring"),
     points(["**Scalars** have size only: distance, speed, time, mass, energy, temperature.", "**Vectors** have size and direction: displacement, velocity, acceleration, force, weight, momentum.", "Two perpendicular vectors combine by Pythagoras: 3 N east + 4 N north = 5 N at tan⁻¹(4/3) = 53° from east (or by a scale drawing)."], "Scalars and vectors"),
-    formula(["speed = distance ÷ time (v = s/t)", "average speed = total distance ÷ total time", "acceleration = change in velocity ÷ time (a = Δv/Δt)", "g = 9.8 m/s² (free fall near Earth)"], { title: "Equations to learn" }),
+    formula(["⟦speed = distance/time⟧, ⟦v = s/t⟧", "⟦average speed = (total distance)/(total time)⟧", "⟦acceleration = (change in velocity)/time⟧, ⟦a = Δv/Δt⟧", "⟦g = 9.8⟧ m/s² (free fall near Earth)"], { title: "Equations to learn" }),
     table(["Graph", "Gradient means", "Area means", "Flat line means"], [["distance–time", "speed", "—", "stationary"], ["speed–time", "acceleration", "distance travelled", "constant speed"]], "Reading motion graphs"),
     example("A car speeds up from 5 m/s to 25 m/s in 8 s. Find its acceleration.", ["Δv = 25 − 5 = 20 m/s.", "a = 20 ÷ 8."], "2.5 m/s²"),
     example("A runner covers 400 m in 50 s, then 400 m in 70 s. Find the average speed.", ["Total distance 800 m, total time 120 s.", "800 ÷ 120."], "6.67 m/s"),
@@ -18,7 +18,7 @@ export const physicsNotes: RevisionNote[] = [
   ]),
   p("physics-mass-weight-density", "motion", "1.3–1.4", "Mass, weight and density", "The difference between mass and weight, gravitational field strength, and measuring density.", [
     points(["**Mass** (kg) is the amount of matter in an object and its resistance to changes in motion (inertia). It is the same everywhere.", "**Weight** (N) is the gravitational force on the object. It changes from planet to planet.", "Mass is measured with a balance; weight with a force meter (newton meter)."]),
-    formula(["W = mg (g = 9.8 N/kg on Earth)", "density ρ = m ÷ V (kg/m³ or g/cm³)"]),
+    formula(["⟦W = mg⟧ (⟦g = 9.8⟧ N/kg on Earth)", "density ⟦ρ = m/V⟧ (kg/m³ or g/cm³)"]),
     table(["Object", "How to find volume", "Then"], [["Regular solid", "measure sides; V = l × w × h", "weigh on a balance; ρ = m/V"], ["Irregular solid that sinks", "lower into water; volume = rise in level (displacement)", "ρ = m/V"], ["Liquid", "measuring cylinder", "mass = (cylinder + liquid) − empty cylinder"]], "Measuring density"),
     example("A 60 kg astronaut goes to the Moon where g = 1.6 N/kg. Find her mass and weight there.", ["Mass does not change: 60 kg.", "W = 60 × 1.6."], "60 kg; 96 N"),
     example("A stone of mass 54 g raises the water in a cylinder from 40 cm³ to 60 cm³. Find its density.", ["V = 60 − 40 = 20 cm³.", "54 ÷ 20."], "2.7 g/cm³"),
@@ -27,7 +27,7 @@ export const physicsNotes: RevisionNote[] = [
   ]),
   p("physics-forces", "motion", "1.5.1–1.5.3", "Forces, friction and springs", "Resultant force, Newton's laws, free-body diagrams, drag and terminal velocity, stopping distance, Hooke's law.", [
     points(["A **resultant force** changes an object's speed or direction. Forces along one line add (same direction) or subtract (opposite).", "**Newton's first law**: if the resultant force is zero, an object stays still or keeps moving at constant velocity.", "**Newton's second law**: F = ma.", "**Newton's third law**: if A pushes B, B pushes A with an equal and opposite force of the same type, acting on a different object."], "Laws of motion"),
-    formula(["resultant force F = ma", "spring constant k = F ÷ x (x = extension)"]),
+    formula(["resultant force ⟦F = ma⟧", "spring constant ⟦k = F/x⟧ (⟦x⟧ = extension)"]),
     points(["**Friction** opposes motion between surfaces and causes heating. **Drag** (air resistance) grows as speed increases.", "A falling skydiver: weight > drag, so she accelerates; drag rises until it equals weight; resultant force = 0 → **terminal velocity**. Opening the parachute increases drag, so she slows to a new, lower terminal velocity.", "**Stopping distance** = thinking distance + braking distance. Thinking distance rises with speed, tiredness, alcohol and distractions. Braking distance rises with speed, wet/icy roads, worn tyres and brakes, and a heavier vehicle."], "Friction and motion"),
     points(["Up to the **limit of proportionality**, extension is directly proportional to load: a straight line through the origin on a load–extension graph.", "Beyond it, the graph curves and the spring may not return to its original length."], "Springs"),
     example("A 1500 kg car has a driving force of 4000 N and drag of 1000 N. Find its acceleration.", ["Resultant = 4000 − 1000 = 3000 N.", "a = 3000 ÷ 1500."], "2 m/s²"),
@@ -35,7 +35,7 @@ export const physicsNotes: RevisionNote[] = [
     mistake("Using the stretched length instead of the extension in k = F/x. Extension = new length − original length."),
   ]),
   p("physics-moments", "motion", "1.5.4–1.5.6", "Circular motion, moments and centre of gravity", "Turning effects, the principle of moments, centre of gravity, stability and circular motion.", [
-    formula(["moment = force × perpendicular distance from the pivot (N m)"]),
+    formula(["⟦moment = force × perpendicular distance from the pivot⟧ (N m)"]),
     points(["**Principle of moments**: for an object in equilibrium, total clockwise moment = total anticlockwise moment about any point.", "For **equilibrium** there must also be no resultant force.", "To verify it: balance a metre rule on a pivot, hang masses at different distances, and check that Σ(F × d) is the same on both sides."], "Moments"),
     points(["The **centre of gravity** is the point where all the weight seems to act.", "Find it for a flat card: hang it from a pin, draw a vertical line with a plumb line, repeat from another hole; it's where the lines cross.", "An object is **more stable** with a wide base and a low centre of gravity. It topples when its centre of gravity moves outside its base."], "Centre of gravity"),
     points(["An object moving in a circle needs a force towards the centre.", "That force must be bigger if the speed is bigger, the radius is smaller, or the mass is bigger. (You don't need F = mv²/r.)"], "Circular motion"),
@@ -43,7 +43,7 @@ export const physicsNotes: RevisionNote[] = [
     tip("Always measure distances from the pivot, perpendicular to the force. Convert masses to weights (× 9.8) first."),
   ]),
   p("physics-momentum", "motion", "1.6", "Momentum and impulse", "Momentum, impulse, force as rate of change of momentum, and conservation of momentum.", [
-    formula(["momentum p = mv (kg m/s)", "impulse = FΔt = Δ(mv)", "F = Δp ÷ Δt"]),
+    formula(["momentum ⟦p = mv⟧ (kg m/s)", "⟦impulse = FΔt = Δ(mv)⟧", "⟦F = Δp/Δt⟧"]),
     points(["Momentum is a vector, so direction matters: take one direction as positive.", "**Conservation of momentum**: in a collision or explosion, total momentum before = total momentum after (if no external force).", "Crumple zones, airbags, seat belts and soft mats increase the stopping time, so for the same change in momentum the force is smaller."]),
     example("A 2 kg trolley at 3 m/s hits a stationary 1 kg trolley and they stick together. Find their speed.", ["Momentum before = 2 × 3 + 0 = 6 kg m/s.", "After: (2 + 1) × v = 6."], "2 m/s"),
     example("A 0.15 kg ball hits a wall at 20 m/s and rebounds at 10 m/s. Contact time 0.05 s. Find the average force.", ["Take towards the wall as positive: Δp = 0.15 × (−10) − 0.15 × 20 = −4.5 kg m/s.", "F = 4.5 ÷ 0.05."], "90 N"),
@@ -52,14 +52,14 @@ export const physicsNotes: RevisionNote[] = [
   p("physics-energy", "motion", "1.7", "Energy, work, power and energy resources", "Energy stores and transfers, kinetic and potential energy, work, efficiency, power, and electricity generation.", [
     table(["Store", "Example"], [["kinetic", "a moving car"], ["gravitational potential", "a raised book"], ["chemical", "fuel, food, batteries"], ["elastic (strain)", "a stretched spring"], ["nuclear", "uranium nuclei"], ["electrostatic", "charged objects"], ["internal (thermal)", "a hot drink"]], "Energy stores"),
     points(["Energy is transferred by forces (mechanical work), electric currents, heating and waves (light, sound).", "**Conservation of energy**: energy cannot be created or destroyed, only transferred. Wasted energy usually ends as thermal energy in the surroundings."]),
-    formula(["Eₖ = ½mv²", "ΔEₚ = mgΔh", "work done W = Fd = energy transferred", "power P = W ÷ t = ΔE ÷ t", "efficiency = useful output ÷ total input × 100%"]),
+    formula(["⟦Eₖ = ½mv²⟧", "⟦ΔEₚ = mgΔh⟧", "work done ⟦W = Fd⟧ = energy transferred", "power ⟦P = W/t = ΔE/t⟧", "⟦efficiency = (useful output)/(total input) × 100%⟧"]),
     table(["Resource", "Renewable?", "For", "Against"], [["Fossil fuels", "no", "reliable, cheap, high power", "CO₂, pollution, will run out"], ["Nuclear (fission)", "no", "no CO₂, huge energy from little fuel", "radioactive waste, expensive, accident risk"], ["Wind", "yes", "no fuel or CO₂", "unreliable, noisy, visual impact"], ["Hydroelectric", "yes", "reliable, quick to start", "floods land, affects habitats"], ["Solar cells", "yes", "no fuel, good for remote places", "only by day, low output per m²"], ["Geothermal", "yes", "reliable", "only in volcanic areas"], ["Tides / waves", "yes", "predictable tides", "few suitable sites, harms habitats"]], "Energy resources"),
     points(["Most power stations (fossil, nuclear, geothermal) heat water in a **boiler** to make steam, which turns a **turbine** connected to a **generator**.", "Wind, hydro, tides and waves turn the turbine directly. Solar cells make electricity without any turbine.", "The Sun is the original source of most resources (fossil fuels, wind, waves, hydro, biomass); not of nuclear, geothermal or tidal."]),
     example("A 50 kg girl climbs 6.0 m of stairs in 12 s. Find her useful power. (g = 9.8 N/kg)", ["Energy = mgh = 50 × 9.8 × 6.0 = 2940 J.", "P = 2940 ÷ 12."], "245 W"),
     example("A 0.50 kg ball is dropped from 3.2 m. Find its speed just before landing (ignore air resistance).", ["mgh = ½mv² → v = √(2gh) = √(2 × 9.8 × 3.2)."], "7.9 m/s"),
   ]),
   p("physics-pressure", "motion", "1.8", "Pressure", "Pressure on surfaces, pressure in liquids and atmospheric pressure.", [
-    formula(["pressure p = F ÷ A (Pa = N/m²)", "pressure change in a liquid Δp = ρgΔh"]),
+    formula(["pressure ⟦p = F/A⟧ (Pa = N/m²)", "pressure change in a liquid ⟦Δp = ρgΔh⟧"]),
     points(["The same force on a smaller area gives a bigger pressure: knives and nails are sharp; snowshoes and tractor tyres are wide.", "Pressure in a fluid acts equally in all directions and at right angles to surfaces.", "Liquid pressure increases with depth and with the liquid's density, which is why dams are thicker at the bottom.", "A **liquid barometer**: atmospheric pressure holds up a column of mercury about 760 mm high."]),
     example("A 600 N crate rests on a base 0.40 m × 0.50 m. Find the pressure.", ["A = 0.20 m².", "600 ÷ 0.20."], "3000 Pa"),
     example("Find the extra pressure 12 m under sea water of density 1030 kg/m³.", ["Δp = 1030 × 9.8 × 12."], "1.21 × 10⁵ Pa"),
@@ -70,13 +70,13 @@ export const physicsNotes: RevisionNote[] = [
   p("physics-thermal", "thermal", "2.1", "The kinetic particle model of matter", "States of matter, particle arrangement and motion, temperature, gas pressure and pV = constant.", [
     table(["", "Solid", "Liquid", "Gas"], [["Arrangement", "regular, packed close", "irregular, close", "random, far apart"], ["Motion", "vibrate about fixed positions", "move past each other", "move fast in all directions"], ["Shape / volume", "fixed shape and volume", "fixed volume, takes container's shape", "fills the container"], ["Compressible?", "no", "hardly", "yes"]]),
     points(["Changes of state: melting, boiling (or evaporation), condensation, freezing (solidification).", "Higher temperature means particles have more kinetic energy. At **absolute zero (−273 °C)** particles have the least possible kinetic energy.", "Gas pressure comes from particles hitting the container walls. Heating → faster particles → more frequent, harder collisions → higher pressure (fixed volume).", "Squashing a gas (smaller volume, same temperature) → particles hit the walls more often → higher pressure.", "Brownian motion: smoke particles jiggle randomly because they are hit by fast-moving, invisible air molecules."]),
-    formula(["p₁V₁ = p₂V₂ (fixed mass of gas at constant temperature)", "T (K) = θ (°C) + 273"]),
+    formula(["⟦p₁V₁ = p₂V₂⟧ (fixed mass of gas at constant temperature)", "⟦T = θ + 273⟧ (T in kelvin, θ in °C)"]),
     example("A gas at 120 kPa occupies 300 cm³. It is compressed slowly to 200 cm³. Find the new pressure.", ["120 × 300 = p × 200.", "p = 36 000 ÷ 200."], "180 kPa"),
     tip("On a pressure–volume graph for pV = constant, the curve gets closer to both axes but never touches them; doubling p halves V."),
   ]),
   p("physics-thermal-properties", "thermal", "2.2", "Thermal expansion, specific heat capacity and changes of state", "Expansion, liquid-in-glass thermometers, specific heat capacity, melting, boiling, evaporation and latent heat.", [
     points(["When heated, particles vibrate or move more and take up more space, so materials **expand**. Gases expand most, then liquids, then solids.", "Uses and problems: liquid-in-glass thermometers, bimetallic strips; gaps in railway lines and bridges, sagging power cables in summer."], "Thermal expansion"),
-    formula(["specific heat capacity c = ΔE ÷ (mΔθ), so ΔE = mcΔθ", "energy to change state E = mL (latent heat)"]),
+    formula(["specific heat capacity ⟦c = ΔE/(mΔθ)⟧, so ⟦ΔE = mcΔθ⟧", "energy to change state ⟦E = mL⟧ (latent heat)"]),
     points(["**Specific heat capacity** is the energy needed to raise 1 kg of a substance by 1 °C. Water's is high (4200 J/(kg °C)).", "Experiment: heat a known mass with an electric heater; energy = power × time (or from a joulemeter); measure the temperature rise; c = E/(mΔθ). Insulate the block to reduce heat loss.", "While melting or boiling, the temperature stays constant: the energy breaks bonds between particles instead of raising their kinetic energy (this is **latent heat**).", "Water melts at 0 °C and boils at 100 °C at standard pressure."]),
     table(["", "Boiling", "Evaporation"], [["Where", "throughout the liquid (bubbles)", "only at the surface"], ["Temperature", "only at the boiling point", "at any temperature"], ["Speeded up by", "more heating", "higher temperature, larger surface area, moving air"]], "Boiling v evaporation"),
     points(["Evaporation cools: the fastest particles escape, so the average kinetic energy (temperature) of those left falls. Sweating cools you this way."]),
@@ -93,7 +93,7 @@ export const physicsNotes: RevisionNote[] = [
   // ───────────────────────────── 3 Waves ─────────────────────────────
   p("physics-waves", "waves", "3.1", "General properties of waves", "Wave terms, v = fλ, transverse and longitudinal waves, reflection, refraction and diffraction.", [
     points(["Waves transfer **energy** without transferring matter.", "**Amplitude**: maximum displacement from rest. **Wavelength (λ)**: distance between two crests. **Frequency (f)**: waves per second (Hz). **Wavefront**: a line joining matching points (e.g. crests)."]),
-    formula(["wave speed v = fλ", "period T = 1/f"]),
+    formula(["wave speed ⟦v = fλ⟧", "period ⟦T = 1/f⟧"]),
     table(["Type", "Vibration", "Examples"], [["Transverse", "at 90° to the direction of travel", "all EM waves (light), water ripples, S-waves"], ["Longitudinal", "parallel to the direction of travel (compressions and rarefactions)", "sound, P-waves"]]),
     points(["**Reflection**: angle of incidence = angle of reflection; speed, wavelength and frequency unchanged.", "**Refraction**: waves change speed entering a new medium, so their wavelength and direction change. Frequency never changes. In a ripple tank, waves slow in shallow water.", "**Diffraction**: waves spread out through a gap or round an edge. Most spreading when the gap is about the same size as the wavelength; a wide gap gives little spreading."], "Wave behaviour"),
     example("A wave has frequency 25 Hz and wavelength 0.40 m. Find its speed.", ["v = 25 × 0.40."], "10 m/s"),
@@ -101,7 +101,7 @@ export const physicsNotes: RevisionNote[] = [
   ]),
   p("physics-light", "waves", "3.2.1–3.2.2", "Reflection, refraction and total internal reflection", "Law of reflection, plane mirror images, refractive index, critical angle and optical fibres.", [
     points(["Law of reflection: angle of incidence = angle of reflection, both measured from the **normal**.", "A plane mirror image is the same size, upright, virtual and as far behind the mirror as the object is in front (laterally inverted)."], "Reflection"),
-    formula(["refractive index n = sin i ÷ sin r", "n = 1 ÷ sin c (c = critical angle)", "n = speed of light in air ÷ speed in material"]),
+    formula(["refractive index ⟦n = sin i/sin r⟧", "⟦n = 1/sin c⟧ (⟦c⟧ = critical angle)", "⟦n = (speed of light in air)/(speed in material)⟧"]),
     points(["Into a denser medium (air → glass) light slows and bends **towards** the normal; out of it, it speeds up and bends **away**.", "At the **critical angle** the refracted ray travels along the boundary (angle of refraction 90°).", "**Total internal reflection** happens when light goes from a denser to a less dense medium AND the angle of incidence is bigger than the critical angle.", "**Optical fibres** carry light by repeated total internal reflection: used for telephone and internet (more data, less loss, no electrical interference) and endoscopes."], "Refraction"),
     example("Light enters glass at 50° and refracts at 30°. Find n and the critical angle.", ["n = sin 50° ÷ sin 30° = 0.766 ÷ 0.5 = 1.53.", "sin c = 1/1.53 → c = 40.8°."], "n = 1.53, c = 41°"),
     interactive("refraction", "Refraction and total internal reflection"),
@@ -111,7 +111,7 @@ export const physicsNotes: RevisionNote[] = [
     points(["A **converging** (convex) lens brings parallel rays together at the **principal focus F**. The **focal length** is the distance from the lens to F.", "A **diverging** (concave) lens spreads parallel rays out so they seem to come from F."]),
     table(["Ray", "Goes…"], [["parallel to the axis", "through F on the far side"], ["through the centre of the lens", "straight on, undeviated"], ["through F on the near side", "out parallel to the axis"]], "Rays for ray diagrams"),
     table(["Object position", "Image", "Use"], [["beyond 2F", "real, inverted, smaller, between F and 2F", "camera, eye"], ["at 2F", "real, inverted, same size, at 2F", "—"], ["between F and 2F", "real, inverted, bigger, beyond 2F", "projector"], ["closer than F", "virtual, upright, bigger, same side", "magnifying glass"]], "Images from a converging lens"),
-    formula(["linear magnification = image length ÷ object length"]),
+    formula(["⟦linear magnification = (image length)/(object length)⟧"]),
     points(["A **real** image can be shown on a screen (rays actually meet); a **virtual** one can't (rays only seem to meet).", "**Short sight** (myopia): image forms in front of the retina; corrected with a diverging lens.", "**Long sight** (hypermetropia): image forms behind the retina; corrected with a converging lens.", "**Dispersion**: a prism splits white light into red, orange, yellow, green, blue, indigo, violet. Violet has the highest frequency (shortest wavelength) and is refracted most."]),
     tip("In ray diagrams, draw rays with a ruler and arrows, and use dashed lines for virtual rays behind the lens."),
   ]),
@@ -123,7 +123,7 @@ export const physicsNotes: RevisionNote[] = [
   ]),
   p("physics-sound", "waves", "3.4", "Sound and ultrasound", "How sound travels, pitch and loudness, echoes, speed of sound and ultrasound.", [
     points(["Sound is made by vibrating objects and travels as a **longitudinal** wave of compressions (high pressure) and rarefactions (low pressure).", "Sound needs a medium; it **cannot travel through a vacuum** (bell-jar experiment).", "Human hearing: **20 Hz to 20 000 Hz**. Sound above 20 kHz is **ultrasound**.", "Louder = bigger amplitude. Higher pitch = higher frequency. Different instruments have different waveform shapes (quality / timbre).", "Speed of sound in air is about 330–350 m/s; faster in liquids and fastest in solids."]),
-    formula(["speed = distance ÷ time; for an echo, distance travelled = 2 × distance to the reflector"]),
+    formula(["⟦speed = distance/time⟧; for an echo, ⟦distance travelled = 2 × distance to the reflector⟧"]),
     points(["Measuring the speed of sound: stand far from a wall, clap, and time the echo (or two people 200 m apart: one fires a starting pistol, the other times from flash to bang).", "Ultrasound uses: scanning unborn babies, cleaning delicate objects, and sonar to find sea depth or shoals of fish."]),
     example("A ship's sonar pulse returns after 0.80 s. Sound travels at 1500 m/s in sea water. Find the depth.", ["Total distance = 1500 × 0.80 = 1200 m (down and back).", "Depth = 1200 ÷ 2."], "600 m"),
     mistake("For an echo, forgetting to halve the distance. The sound goes there and back."),
@@ -136,13 +136,13 @@ export const physicsNotes: RevisionNote[] = [
   ]),
   p("physics-electrical-quantities", "electrical-quantities", "4.2.1–4.2.3", "Charge, current, e.m.f. and p.d.", "Electrostatic charge, electric fields, conductors and insulators, current, e.m.f. and potential difference.", [
     points(["Rubbing two insulators transfers **electrons**: the one gaining electrons becomes negative, the other positive. Like charges repel, unlike attract.", "Charge is measured in **coulombs (C)**.", "**Conductors** (metals) have free electrons that can move; **insulators** (plastic, rubber) don't.", "Electric field lines point from + to −: outward from a positive point charge, straight and evenly spaced between two parallel plates."], "Electric charge"),
-    formula(["current I = Q ÷ t (A = C/s)", "e.m.f. E = W ÷ Q", "p.d. V = W ÷ Q (V = J/C)"]),
+    formula(["current ⟦I = Q/t⟧ (1 A = 1 C/s)", "e.m.f. ⟦E = W/Q⟧", "p.d. ⟦V = W/Q⟧ (1 V = 1 J/C)"]),
     points(["Current in metals is a flow of **electrons** (negative to positive). **Conventional current** is drawn from + to −.", "**d.c.** flows one way (cells); **a.c.** keeps reversing (mains).", "**e.m.f.** is the energy given to each coulomb by the source; **p.d.** is the energy each coulomb transfers in a component.", "Ammeters go in **series** (low resistance); voltmeters in **parallel** (high resistance).", "Cells in series: e.m.f.s add. Identical cells in parallel: the e.m.f. of one cell (but they last longer)."], "Current, e.m.f. and p.d."),
     example("A current of 0.25 A flows for 4 minutes. Find the charge.", ["t = 240 s.", "Q = 0.25 × 240."], "60 C"),
     example("A lamp transfers 180 J when 15 C passes through it. Find the p.d.", ["V = 180 ÷ 15."], "12 V"),
   ]),
   p("physics-resistance", "electrical-quantities", "4.2.4", "Resistance and I–V graphs", "R = V/I, Ohm's law, factors affecting resistance, and the I–V graphs of a resistor, lamp and diode.", [
-    formula(["R = V ÷ I (ohm, Ω)", "R ∝ length; R ∝ 1/cross-sectional area"]),
+    formula(["⟦R = V/I⟧ (ohm, Ω)", "⟦R ∝ length⟧; ⟦R ∝ 1/(cross-sectional area)⟧"]),
     points(["Measure R with an ammeter in series and a voltmeter across the component; vary the current with a variable resistor and plot I against V.", "**Ohm's law**: current is directly proportional to p.d. for a metal at constant temperature.", "A longer wire has more resistance; a thicker wire has less (doubling the diameter quarters the resistance)."]),
     table(["Component", "I–V graph", "Why"], [["Fixed resistor", "straight line through origin", "constant resistance (ohmic)"], ["Filament lamp", "curve that flattens", "filament heats up, so resistance increases"], ["Diode", "current only in one direction, after a small forward p.d.", "very high resistance in reverse"]]),
     example("A wire of resistance 6.0 Ω is replaced by one of the same metal, twice as long and twice the diameter. Find its resistance.", ["Double length → × 2.", "Double diameter → area × 4 → ÷ 4.", "6.0 × 2 ÷ 4."], "3.0 Ω"),
@@ -150,7 +150,7 @@ export const physicsNotes: RevisionNote[] = [
   ]),
   p("physics-electric-circuits", "electric-circuits", "4.3", "Series and parallel circuits", "Circuit symbols, current and p.d. rules, combined resistance, potential dividers, thermistors and LDRs.", [
     table(["", "Series", "Parallel"], [["Current", "same everywhere", "splits; branch currents add up to the supply current"], ["p.d.", "shared; p.d.s add up to the supply e.m.f.", "same across each branch"], ["Total resistance", "R = R₁ + R₂ + …", "less than the smallest branch: 1/R = 1/R₁ + 1/R₂"], ["One lamp breaks", "all go off", "the others stay on"]]),
-    formula(["series R = R₁ + R₂", "parallel 1/R = 1/R₁ + 1/R₂ (two resistors: R = R₁R₂ ÷ (R₁ + R₂))", "potential divider: V₁/V₂ = R₁/R₂"]),
+    formula(["series ⟦R = R₁ + R₂⟧", "parallel ⟦1/R = 1/R₁ + 1/R₂⟧ (two resistors: ⟦R = R₁R₂/(R₁ + R₂)⟧)", "potential divider: ⟦V₁/V₂ = R₁/R₂⟧"]),
     diagram({ kind: "circuit", series: [{ t: "battery", label: "6 V" }, { t: "resistor", label: "R₁" }, { t: "thermistor", label: "thermistor" }] }, "A potential divider with a thermistor"),
     points(["**NTC thermistor**: resistance falls as temperature rises (temperature sensor).", "**LDR**: resistance falls as light gets brighter (light sensor).", "In a potential divider, the bigger resistor gets the bigger share of the p.d. So if the thermistor heats up, its resistance and its share of the p.d. both fall.", "A **variable potential divider** (potentiometer) gives an output p.d. you can adjust from 0 V to the full supply."]),
     example("A 9.0 V battery is connected to 2.0 Ω and 4.0 Ω in series. Find the current and the p.d. across each.", ["R = 6.0 Ω; I = 9.0 ÷ 6.0 = 1.5 A.", "V₁ = 1.5 × 2.0 = 3.0 V; V₂ = 1.5 × 4.0 = 6.0 V (adds to 9.0 V ✓)."], "1.5 A; 3.0 V and 6.0 V"),
@@ -158,7 +158,7 @@ export const physicsNotes: RevisionNote[] = [
     interactive("circuit-explorer", "Series or parallel? Watch the current"),
   ]),
   p("physics-practical-electricity", "electric-circuits", "4.4, 4.6", "Practical electricity, safety and the oscilloscope", "Electrical power and energy, kilowatt-hours, wiring, fuses, earthing, double insulation and oscilloscopes.", [
-    formula(["power P = IV", "energy E = IVt = Pt", "cost = energy (kWh) × price per kWh"]),
+    formula(["power ⟦P = IV⟧", "energy ⟦E = IVt = Pt⟧", "cost = energy (kWh) × price per kWh"]),
     points(["1 **kilowatt-hour** = energy used by a 1 kW appliance in 1 hour = 3.6 × 10⁶ J.", "House lamps are in **parallel** so each gets the full mains p.d. and can be switched on and off separately."]),
     table(["Wire", "Colour", "Job"], [["Live", "brown", "carries the a.c. at high p.d."], ["Neutral", "blue", "completes the circuit (near 0 V)"], ["Earth", "green and yellow", "safety: connects a metal case to earth"]], "Mains wiring"),
     points(["Hazards: damaged insulation, overheated cables, damp conditions, overloaded sockets.", "A **fuse** melts and breaks the circuit if the current is too high. Choose a rating just above the normal current (common: 3 A, 5 A, 13 A).", "A **trip switch** (circuit breaker) does the same job but can be reset.", "**Earthing**: if the live wire touches a metal case, a large current flows to earth, blowing the fuse, so the case is never left live.", "**Double insulation**: an all-plastic case can't become live, so no earth wire is needed.", "Fuses and switches go in the **live** wire so the appliance is disconnected from the high p.d. when they open."]),
@@ -177,7 +177,7 @@ export const physicsNotes: RevisionNote[] = [
   ]),
   p("physics-transformers", "electromagnetic-effects", "4.5.6", "Transformers and power transmission", "How transformers work, the turns-ratio equation and why electricity is transmitted at high voltage.", [
     points(["A transformer has two coils on a **soft-iron core**. a.c. in the primary makes a changing magnetic field in the core, which induces an alternating e.m.f. in the secondary.", "It only works with **a.c.**: a steady d.c. field doesn't change, so nothing is induced.", "**Step-up**: more turns on the secondary, higher output p.d. **Step-down**: fewer secondary turns."]),
-    formula(["Vₚ ÷ Vₛ = Nₚ ÷ Nₛ", "for 100% efficiency: VₚIₚ = VₛIₛ", "power lost in cables = I²R"]),
+    formula(["⟦Vₚ/Vₛ = Nₚ/Nₛ⟧", "for 100% efficiency: ⟦VₚIₚ = VₛIₛ⟧", "power lost in cables ⟦= I²R⟧"]),
     points(["Power stations step the voltage **up** for transmission: the same power at a higher voltage needs a smaller current, so far less energy is wasted heating the cables (loss = I²R). It is stepped **down** near homes for safety."]),
     example("A transformer steps 230 V down to 12 V. The primary has 1150 turns. How many turns on the secondary?", ["Nₛ = Nₚ × Vₛ ÷ Vₚ = 1150 × 12 ÷ 230."], "60 turns"),
     mistake("Thinking a transformer increases power. If the p.d. goes up, the current goes down; power out can't exceed power in."),
@@ -207,7 +207,7 @@ export const physicsNotes: RevisionNote[] = [
   // ───────────────────────────── 6 Space physics ─────────────────────────────
   p("physics-space-physics", "space-physics", "6.1", "The Earth and the Solar System", "Days, years, seasons, the Moon, the planets, gravity and orbital speed.", [
     points(["Earth spins on its tilted axis once every 24 hours: **day and night**.", "Earth orbits the Sun in about 365 days, in a nearly circular ellipse. The **tilt** gives the seasons (each hemisphere leans towards the Sun in its summer).", "The Moon orbits Earth about once a **month**; its phases come from how much of its sunlit half we see.", "Sunlight takes about **500 s** (8 minutes) to reach Earth."]),
-    formula(["average orbital speed v = 2πr ÷ T"]),
+    formula(["average orbital speed ⟦v = 2πr/T⟧"]),
     points(["Planets in order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune (rocky inner four, gas giants outer four). Also dwarf planets (Pluto), asteroids, comets and moons.", "The Sun holds most of the Solar System's mass; its gravity keeps everything in orbit.", "Gravitational field strength at a planet's surface depends on its mass (and radius) and gets weaker further away.", "Planets further from the Sun have weaker gravity on them, move more slowly and take longer to orbit. Comets speed up near the Sun on their elongated orbits."]),
     example("The Moon orbits at 3.84 × 10⁸ m from Earth every 27.3 days. Find its orbital speed.", ["T = 27.3 × 24 × 3600 = 2.36 × 10⁶ s.", "v = 2π × 3.84 × 10⁸ ÷ 2.36 × 10⁶."], "1020 m/s (about 1 km/s)"),
   ]),

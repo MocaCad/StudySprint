@@ -71,6 +71,8 @@ Run `pnpm --filter @workspace/db run push` after pulling schema changes (the pos
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
 
 ## Explained simply, videos, My papers
+- Maths markup: content strings wrap maths in `⟦ … ⟧` using plain notation (`a/b`, `√(…)`, `x²`, `sin A`); `artifacts/study-sprint/src/lib/math.ts` converts it to LaTeX and `Rich` (pages/notes.tsx) renders it with KaTeX. Mark maths this way in any new content.
+- `artifacts/study-sprint/src/components/desmos.tsx`: Desmos panel (sidebar button, mobile header button) and the `/desmos` page; iframes of desmos.com/calculator and /scientific, kept mounted once opened.
 - `lib/study-core/src/notes/simple.ts` (+ `simple-sciences.ts`, `simple-languages.ts`, helpers in `video-links.ts`): plain-language explanation and lecture video links for every note (`simpleByNoteId`). Every note id must have an entry. Video links are verified topic pages or YouTube search URLs for a named teacher plus topic.
 - `artifacts/study-sprint/src/pages/papers.tsx` (`/papers`, `/papers/:id`): student-supplied exam PDFs stored in IndexedDB (`lib/paper-store.ts`), rendered with pdf.js (`lib/pdf.ts`, loaded lazily). Page marks come from `[n]` brackets; self-marks use the shared `partScores` store with id `paper:<id>` and label `p<page>`.
 - School/Cambridge papers are deliberately not committed while the repository is public.

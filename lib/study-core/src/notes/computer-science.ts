@@ -24,7 +24,7 @@ export const computerScienceNotes: RevisionNote[] = [
   ]),
   cs("cs-storage-compression", "data-representation", "1.3", "Data storage units, file sizes and compression", "Units from bit to EiB, calculating image and sound file sizes, and lossy versus lossless compression.", [
     table(["Unit", "Size"], [["nibble", "4 bits"], ["byte", "8 bits"], ["kibibyte (KiB)", "1024 bytes"], ["mebibyte (MiB)", "1024 KiB"], ["gibibyte (GiB)", "1024 MiB"], ["tebibyte (TiB)", "1024 GiB"], ["pebibyte (PiB)", "1024 TiB"], ["exbibyte (EiB)", "1024 PiB"]]),
-    formula(["image size (bits) = width × height × colour depth", "sound size (bits) = sample rate × sample resolution × length in seconds", "bytes = bits ÷ 8; KiB = bytes ÷ 1024; MiB = KiB ÷ 1024"]),
+    formula(["⟦image size = width × height × colour depth⟧ (in bits)", "⟦sound size = sample rate × sample resolution × length in seconds⟧ (in bits)", "⟦bytes = bits/8⟧, ⟦KiB = bytes/1024⟧, ⟦MiB = KiB/1024⟧"]),
     example("An 800 × 600 image uses 24-bit colour. Find its size in MiB.", ["800 × 600 × 24 = 11 520 000 bits = 1 440 000 bytes.", "÷ 1024 = 1406.25 KiB; ÷ 1024."], "about 1.37 MiB"),
     example("A 30-second clip is sampled at 44 100 Hz with 16-bit resolution. Find its size in MiB.", ["44 100 × 16 × 30 = 21 168 000 bits = 2 646 000 bytes.", "÷ 1024 ÷ 1024."], "about 2.52 MiB"),
     table(["", "Lossy", "Lossless"], [["What happens", "some data is **permanently removed**", "no data lost; original rebuilt exactly"], ["Examples", "reduce resolution or colour depth; remove sounds people can't hear (MP3, JPEG)", "run-length encoding (RLE)"], ["Use for", "photos, music, video streaming", "text, program files, spreadsheets"]]),

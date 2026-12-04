@@ -35,7 +35,7 @@ export function PastPapersPage() {
       <p className="mt-5 max-w-xl text-sm leading-6 text-muted-foreground">Open the official Cambridge papers, then work through practice items written in each paper's style as a sequence of thinking moves — not just a mark total.</p>
     </header>
 
-    <Link href="/papers" className="glass-card mb-8 flex items-center gap-4 p-5 hover:ring-1 hover:ring-primary" data-testid="link-my-papers"><FolderLock size={22} className="shrink-0 text-primary" /><span className="min-w-0"><span className="block font-semibold">Got papers from school? Open them in My papers</span><span className="block text-sm text-muted-foreground">Add the PDFs, read them full-screen, flip to the mark scheme and mark yourself page by page. Kept only on your device.</span></span></Link>
+    <Link href="/papers" className="glass-card mb-8 flex items-center gap-4 p-5 hover:ring-1 hover:ring-primary" data-testid="link-my-papers"><FolderLock size={22} className="shrink-0 text-primary" /><span className="min-w-0"><span className="block font-semibold">Have exam papers as PDFs? Open them in My papers</span><span className="block text-sm text-muted-foreground">Add the PDFs, read them full-screen, flip to the mark scheme and mark yourself page by page. Kept only on your device.</span></span></Link>
 
     <div className="mb-8 flex flex-wrap gap-2" data-testid="past-paper-subject-filter">
       <button onClick={() => { setSubjectId(''); setSelectedId(''); }} className={`border px-3 py-2 text-xs font-semibold ${!subjectId ? 'bg-primary text-primary-foreground' : 'bg-card text-muted-foreground'}`} data-testid="button-filter-all-papers">All subjects</button>

@@ -72,6 +72,7 @@ const expansionSection = full("Expansions and factorisation", 9857);
 
 export const lectureEmbeds: Record<string, EmbedVideo[]> = {
   "maths-types-of-number": [arithmetic],
+  "maths-hcf-lcm-types": [arithmetic],
   "maths-sets": [v.setsListing, v.setsShade2, v.setsShade3],
   "maths-powers-roots": [arithmetic],
   "maths-fractions-decimals": [arithmetic],

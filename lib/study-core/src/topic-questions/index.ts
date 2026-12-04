@@ -1,7 +1,7 @@
 import { chemistryTopicQuestions, chemistryTopicSet } from "./chemistry";
 import { csTopicQuestions, csTopicSet } from "./computer-science";
-import { mathsTopicQuestions, mathsTopicSet } from "./maths";
+import { hcfTypesQuestions, hcfTypesSet, mathsTopicQuestions, mathsTopicSet } from "./maths";
 import { physicsTopicQuestions, physicsTopicSet } from "./physics";
 
-export const topicPracticeSets = [mathsTopicSet, physicsTopicSet, chemistryTopicSet, csTopicSet];
-export const topicPracticeQuestions = [...mathsTopicQuestions, ...physicsTopicQuestions, ...chemistryTopicQuestions, ...csTopicQuestions];
+export const topicPracticeSets = [hcfTypesSet, mathsTopicSet, physicsTopicSet, chemistryTopicSet, csTopicSet];
+export const topicPracticeQuestions = [...hcfTypesQuestions, ...mathsTopicQuestions, ...physicsTopicQuestions, ...chemistryTopicQuestions, ...csTopicQuestions];

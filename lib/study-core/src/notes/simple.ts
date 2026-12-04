@@ -51,6 +51,13 @@ const entries: Entry[] = [
     "Bigger families contain the smaller ones, like boxes inside boxes: natural numbers sit inside the integers, the integers sit inside the **rational** numbers (anything you can write as a fraction, including recurring decimals), and rational plus **irrational** (√2, π: decimals that go on forever with no pattern) make the **real** numbers. Always simplify first: √36 = 6 is rational.",
     "Word-problem clue: \"largest size that fits both\" or \"share equally\" → HCF. \"When will they next happen together\" (buses, lights, bells) → LCM.",
   ]],
+  ["maths-hcf-lcm-types", mathsVideos("HCF LCM prime factors perfect square"), [
+    "Think of prime factors as LEGO bricks: every whole number is built from them. 168 is built from 2, 2, 2, 3 and 7.",
+    "**HCF** = the bricks two numbers SHARE. **LCM** = all the bricks you need to build either number (shared ones only once). Put them in a Venn diagram: the middle is the HCF, the whole thing is the LCM.",
+    "‘168n is a multiple of 140’: put 168n over 140, cross off bricks that appear on top and bottom, and n must supply whatever is still on the bottom.",
+    "‘Perfect square’: every brick needs a twin. ‘Perfect cube’: every brick needs to be in a set of three. Find the lonely bricks and give them partners.",
+    "HCF or LCM given and you need N: the HCF tells you N's shared bricks; the LCM tells you the highest number of each brick that must appear in A or N.",
+  ]],
   ["maths-sets", mathsVideos("Venn diagrams sets notation"), [
     "Set-builder notation is a rule instead of a list: {x : x is even, x < 10} reads ‘all x such that x is even and less than 10’, which is {2, 4, 6, 8}. The colon means ‘such that’. {(x, y) : y = 2x + 1} is every point on a line.",
     "A **set** is just a bag of things with a name, like A = {2, 4, 6}. **ξ** (the universal set) is the whole room — everything we are allowed to talk about.",

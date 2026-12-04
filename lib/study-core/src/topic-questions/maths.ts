@@ -167,3 +167,33 @@ export const mathsTopicQuestions = [
     part("b", "A boy is chosen at random. Find the probability that he wears glasses.", 1, "3/10", ["9 out of the 30 boys."]),
   ], { calculator: false, diagram: { kind: "table", head: ["", "Glasses", "No glasses", "Total"], rows: [["Boys", "9", "21", "30"], ["Girls", "12", "18", "30"], ["Total", "21", "39", "60"]] } }),
 ];
+
+// ───────────── HCF and LCM question types (practice for the class-notes note) ─────────────
+export const hcfTypesSet: QuestionSet = { id: "hcf-lcm-types", subjectId: "maths", title: "HCF & LCM: the six question types", description: "One question for each type in your HCF/LCM class notes, with new numbers. Non-calculator." };
+const h = maker("hcf-lcm-types", "maths");
+
+export const hcfTypesQuestions = [
+  h("number", "1", "easy", undefined, [
+    part("a", "Write 252 and 180 as products of prime factors.", 2, "252 = 2² × 3² × 7; 180 = 2² × 3² × 5", []),
+    part("b", "Find the HCF of 252 and 180.", 1, "36", ["Shared: 2² × 3²."]),
+    part("c", "Find the LCM of 252 and 180.", 1, "1260", ["Everything: 2² × 3² × 5 × 7.", "Check: 36 × 1260 = 45 360 = 252 × 180."]),
+  ], { calculator: false }),
+  h("number", "2", "medium", undefined, [
+    part("", "Find the smallest integer n such that 90n is a multiple of 84.", 2, "n = 14", ["(2 × 3 × 3 × 5 × n) ÷ (2 × 2 × 3 × 7).", "Cancel one 2 and one 3. Left on the bottom: 2 × 7.", "Check: 90 × 14 = 1260 = 84 × 15."]),
+  ], { calculator: false }),
+  h("number", "3", "medium", undefined, [
+    part("", "Find the smallest integer k such that 120k is a perfect square.", 2, "k = 30", ["120 = (2 × 2) × 2 × 3 × 5.", "Lonely primes: 2, 3, 5.", "Check: 120 × 30 = 3600 = 60²."]),
+  ], { calculator: false }),
+  h("number", "4", "hard", undefined, [
+    part("", "Find the smallest integer k such that 90k is a perfect cube.", 2, "k = 300", ["90 = 2 × 3 × 3 × 5.", "Each prime needs to make a triplet: 2 needs two more 2s, 3 needs one more 3, 5 needs two more 5s.", "k = 2² × 3 × 5² = 300. Check: 90 × 300 = 27 000 = 30³."]),
+  ], { calculator: false }),
+  h("number", "5", "hard", "The HCF of 120 and N is 24. N is less than 120.", [
+    part("", "Find the greatest possible value of N.", 2, "N = 96", ["120 = 2³ × 3 × 5, and N must contain 24 = 2³ × 3.", "120 has only three 2s, so extra 2s in N are safe: 48 and 96 both still give HCF 24.", "Do not add a 5 (that would make the HCF 120). The largest multiple of 24 below 120 is 96, and HCF(120, 96) = 24."]),
+  ], { calculator: false }),
+  h("number", "6", "hard", "The LCM of A = 2³ × 3 × 5² and N is 2³ × 3² × 5² × 11.", [
+    part("", "Find the smallest possible value of N.", 2, "N = 99", ["A already gives 2³ and 5², so N needs no 2s or 5s.", "N must give 3² (A has only one 3) and 11.", "N = 3² × 11 = 99."]),
+  ], { calculator: false }),
+  h("number", "7", "easy", "Two bells ring together at 9:00 a.m. One rings every 12 minutes and the other every 18 minutes.", [
+    part("", "When do they next ring together?", 2, "9:36 a.m.", ["LCM of 12 and 18 = 36 minutes."]),
+  ], { calculator: false }),
+];

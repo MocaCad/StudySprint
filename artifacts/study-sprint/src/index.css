@@ -445,6 +445,10 @@
 .dark .note-simple .note-label { color: hsl(205 85% 70%); }
 .dark .note-mistake .note-label { color: hsl(0 80% 72%); }
 .dark .note-example .note-label { color: hsl(199 80% 68%); }
+.note-interactive { background: hsl(265 70% 55% / .06); border-color: hsl(265 60% 50% / .3); }
+.note-interactive .note-label { color: hsl(265 55% 42%); }
+.dark .note-interactive .note-label { color: hsl(265 70% 75%); }
+.question-diagram svg text { fill: hsl(var(--foreground)); }
 .note-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .note-table th { text-align: left; font-weight: 600; background: hsl(var(--muted)); }
 .note-table th, .note-table td { border: 1px solid hsl(var(--border)); padding: .5rem .7rem; vertical-align: top; }

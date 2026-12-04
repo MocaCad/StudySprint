@@ -52,6 +52,7 @@ const entries: Entry[] = [
     "Word-problem clue: \"largest size that fits both\" or \"share equally\" → HCF. \"When will they next happen together\" (buses, lights, bells) → LCM.",
   ]],
   ["maths-sets", mathsVideos("Venn diagrams sets notation"), [
+    "Set-builder notation is a rule instead of a list: {x : x is even, x < 10} reads ‘all x such that x is even and less than 10’, which is {2, 4, 6, 8}. The colon means ‘such that’. {(x, y) : y = 2x + 1} is every point on a line.",
     "A **set** is just a bag of things with a name, like A = {2, 4, 6}. **ξ** (the universal set) is the whole room — everything we are allowed to talk about.",
     "**A ∩ B** (looks like an arch, \"and\") = only things in BOTH bags. **A ∪ B** (looks like a cup, \"or\") = things in either bag or both. **A′** = everything in the room that is NOT in A.",
     "For Venn diagram questions, always fill the **middle first**, then the rest of each circle, then the outside. If a question gives totals, subtract the middle from each circle total before writing the number in.",
@@ -271,6 +272,11 @@ const entries: Entry[] = [
     "Tree diagrams: **multiply along the branches** (A then B), **add the end results** (this way OR that way).",
     "\"Without replacement\": the second branch changes because one item is gone — the total goes down by 1.",
     "\"At least one\" is easiest as 1 − P(none).",
+  ]],
+  ["maths-classifying-data", mathsVideos("types of data two-way tables"), [
+    "Data comes in three flavours. **Words** (favourite sport) are qualitative. Numbers you **count** (goals, siblings) are discrete: they jump 1, 2, 3. Numbers you **measure** (height, time) are continuous: 1.62 m, 1.625 m… any value is possible.",
+    "A two-way table is a grid that sorts people by two things at once, like boys/girls and walk/bus/car. Every row and column must add up to its total, so if one number is missing, subtract to find it.",
+    "When you compare two groups, always say two things: which one is bigger on average, and which one is more spread out (or more consistent). Then say it in the words of the question.",
   ]],
   ["maths-data-averages", mathsVideos("mean from frequency table averages"), [
     "Mean = total ÷ how many. Median = the middle when lined up. Mode = the most common. Range = biggest − smallest (spread).",

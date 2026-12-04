@@ -1,4 +1,4 @@
-import { example, formula, mistake, points, table, text, tip, type RevisionNote } from "./types";
+import { diagram, example, formula, interactive, mistake, points, table, text, tip, type RevisionNote } from "./types";
 
 /** Cambridge O Level Mathematics (Syllabus D) 4024, 2025–2027. One note per syllabus subtopic (some closely linked ones combined). */
 const m = (id: string, topicId: string, ref: string, title: string, summary: string, blocks: RevisionNote["blocks"]): RevisionNote => ({
@@ -39,6 +39,17 @@ export const mathsNotes: RevisionNote[] = [
       ["∅", "the empty set"], ["ℰ", "the universal set"], ["A ⊆ B", "A is a subset of B"], ["A ⊈ B", "A is not a subset of B"],
       ["A ∪ B", "union: in A or B (or both)"], ["A ∩ B", "intersection: in both A and B"],
     ], "Notation used in the exam"),
+    table(["Set-builder notation", "Read it as", "Members"], [
+      ["{x : x is a natural number}", "the set of all x such that x is a natural number", "1, 2, 3, …"],
+      ["{x : 2 ⩽ x < 6, x is an integer}", "all integers x from 2 up to (not including) 6", "2, 3, 4, 5"],
+      ["{x : a ⩽ x ⩽ b}", "every number between a and b, ends included", "an interval on the number line"],
+      ["{(x, y) : y = 2x + 1}", "all points (x, y) that lie on the line y = 2x + 1", "(0, 1), (1, 3), (−2, −3), …"],
+      ["{a, b, c, …}", "a list of members", "a, b, c and the rest of the pattern"],
+    ], "Set-builder notation: describing a set by a rule"),
+    points(["The colon ‘:’ (some books use ‘|’) means ‘such that’. The rule after it decides who gets in.", "Read the conditions carefully: ⩽ includes the end value, < does not; ‘integer’ means whole numbers only.", "A point set like {(x, y) : y = mx + c} is a LINE. If A and B are two lines, A ∩ B is the point where they cross; if they are parallel, A ∩ B = ∅."], "Using set-builder notation"),
+    example("ℰ = {x : x is an integer, 1 ⩽ x ⩽ 20}, P = {x : x is prime}, Q = {x : x² < 30}. List P ∩ Q.", ["Q means x² < 30, so x = 1, 2, 3, 4, 5 (6² = 36 is too big).", "P = {2, 3, 5, 7, 11, 13, 17, 19}.", "In both: 2, 3, 5."], "{2, 3, 5}"),
+    example("A = {(x, y) : y = 2x + 1} and B = {(x, y) : y = 7 − x}. Find A ∩ B.", ["Both rules hold at the same point: 2x + 1 = 7 − x.", "3x = 6, x = 2, y = 5."], "A ∩ B = {(2, 5)}"),
+    interactive("venn-explorer", "Shade any set expression"),
     example("120 students: 61 pass maths, 27 pass both, 19 pass neither. Find n(E), the number who pass English.", [
       "Fill the Venn diagram from the **middle** outwards: both = 27.",
       "Maths only = 61 − 27 = 34. Outside = 19.",
@@ -198,17 +209,22 @@ export const mathsNotes: RevisionNote[] = [
     mistake("Forgetting to reverse the sign: −2x > 6 gives x < −3."),
   ]),
   m("sequences", "algebra", "2.7", "Sequences", "Term-to-term rules and nth terms of linear, quadratic, cubic and exponential sequences.", [
-    points(["Linear: constant difference d → nth term = dn + (first term − d).", "Quadratic: second difference constant → start with (second difference ÷ 2)n².", "Exponential: constant multiplier r → nth term = a × rⁿ⁻¹.", "Recognise: n², n³, 2ⁿ and combinations such as n² + 1."]),
+    points(["**Tₙ** (subscript notation) means the nth term of sequence T: T₁ is the first term, T₅ the fifth. If Tₙ = 3n² − 1, then T₄ = 3 × 16 − 1 = 47.", "Linear: constant difference d → nth term = dn + (first term − d).", "Quadratic: second difference constant → start with (second difference ÷ 2)n².", "Exponential: constant multiplier r → nth term = a × rⁿ⁻¹.", "Recognise: n², n³, 2ⁿ and combinations such as n² + 1."]),
     example("Find the nth term of 7, 11, 15, 19, …", ["d = 4, so 4n + ?", "First term 7 = 4 + 3."], "4n + 3"),
+    example("Find the nth term of 2, 9, 28, 65, 126, …", ["Compare with the cubes 1, 8, 27, 64, 125.", "Each term is one more than a cube."], "n³ + 1"),
+    example("Sequence A has nth term 2ⁿ and sequence B is 3, 5, 9, 17, 33, … Find the nth term of B.", ["2ⁿ gives 2, 4, 8, 16, 32.", "B is one more each time: compare sequences term by term."], "2ⁿ + 1"),
     example("Find the nth term of 3, 9, 19, 33, …", ["Differences 6, 10, 14 → second difference 4 → 2n².", "2n² = 2, 8, 18, 32; the sequence minus 2n² = 1, 1, 1, 1."], "2n² + 1"),
   ]),
   m("proportion", "algebra", "2.8", "Direct and inverse proportion", "y ∝ x, y ∝ x², y ∝ 1/x, and finding the constant k.", [
-    formula(["y ∝ x → y = kx", "y ∝ x² → y = kx²", "y ∝ √x → y = k√x", "y ∝ 1/x → y = k/x", "y ∝ 1/x² → y = k/x²"]),
+    formula(["y ∝ x → y = kx", "y ∝ x² → y = kx²", "y ∝ x³ → y = kx³", "y ∝ √x → y = k√x", "y ∝ ∛x → y = k∛x", "y ∝ 1/x → y = k/x", "y ∝ 1/x² → y = k/x²", "y ∝ 1/√x → y = k/√x"]),
+    points(["The symbol **∝** means ‘is proportional to’. Swap it for ‘= k ×’.", "‘Inversely’ means divide: y ∝ 1/(something)."]),
+    example("p is proportional to the cube root of q. p = 12 when q = 27. Find p when q = 125.", ["p = k∛q → 12 = k × 3 → k = 4.", "p = 4 × ∛125 = 4 × 5."], "p = 20"),
     example("y is inversely proportional to x². When x = 2, y = 5. Find y when x = 5.", ["y = k/x² → 5 = k/4 → k = 20.", "y = 20/25."], "y = 0.8"),
     tip("Always: write the equation with k, find k, rewrite the equation, then use it. Each step earns a mark."),
   ]),
   m("practical-graphs", "algebra", "2.9", "Graphs in practical situations", "Travel graphs, conversion graphs, speed–time graphs, acceleration and distance.", [
     points(["Distance–time: gradient = speed. Horizontal line = stopped.", "Speed–time: gradient = acceleration (negative = deceleration).", "Distance travelled = area under a speed–time graph (split into triangles, rectangles and trapezia)."]),
+    interactive("motion-graph", "Build a speed–time graph"),
     example("A tram accelerates from rest to 12 m/s in 20 s, travels at 12 m/s for 60 s, then decelerates to rest in 30 s. Find the distance and the average speed.", ["The area is a trapezium: parallel sides 60 s and 110 s, height 12.", "Area = ½(60 + 110) × 12 = 1020 m.", "Average speed = 1020 ÷ 110."], "1020 m; 9.27 m/s (3 s.f.)"),
   ]),
   m("graphs-of-functions", "algebra", "2.10–2.11", "Graphs of functions and sketching curves", "Tables of values, solving equations graphically, tangents, curve shapes and asymptotes.", [
@@ -217,10 +233,11 @@ export const mathsNotes: RevisionNote[] = [
       ["y = ax³ + …", "S-shaped cubic"], ["y = a/x", "two branches; asymptotes x = 0 and y = 0"], ["y = a × bˣ", "exponential; asymptote y = 0"],
     ], "Curves to recognise"),
     points(["To solve f(x) = g(x) graphically, draw y = g(x) on the same grid and read off x at the intersections.", "Gradient of a curve at a point: draw a tangent and find rise ÷ run.", "Turning point of a quadratic: complete the square, (x − p)² + q has its turning point at (p, q)."]),
+    interactive("quadratic-explorer", "Explore y = ax² + bx + c"),
     tip("Plot points with small crosses and join them with a smooth curve, not straight segments. Check any point that looks out of line."),
   ]),
   m("functions", "algebra", "2.12", "Functions", "Function notation, inverse functions, composite functions.", [
-    points(["fg(x) means do g FIRST, then f: fg(x) = f(g(x)).", "Inverse f⁻¹: write y = f(x), swap x and y, rearrange for y.", "f⁻¹f(x) = x (they undo each other)."]),
+    points(["The **domain** is the set of inputs you are allowed to put in; the **range** is the set of outputs that come out. For f(x) = x² with domain {−2, −1, 0, 1, 2}, the range is {0, 1, 4}.", "A **mapping diagram** shows each input with an arrow to its output. A function sends every input to exactly ONE output.", "Some inputs are not allowed: f(x) = 1/(x − 3) has no value at x = 3, so 3 is not in the domain.", "fg(x) means do g FIRST, then f: fg(x) = f(g(x)).", "Inverse f⁻¹: write y = f(x), swap x and y, rearrange for y.", "f⁻¹f(x) = x (they undo each other)."]),
     example("f(x) = 1 + 4x and g(x) = x². Find gf(3), fg(x) and f⁻¹(x).", ["gf(3): f(3) = 13, then g(13) = 169.", "fg(x) = f(x²) = 1 + 4x².", "Inverse: x = 1 + 4y → y = (x − 1)/4."], "gf(3) = 169; fg(x) = 1 + 4x²; f⁻¹(x) = (x − 1)/4"),
     mistake("Doing the functions in the wrong order. In gf(3) you apply f first, because it is nearest to the 3."),
   ]),
@@ -228,6 +245,7 @@ export const mathsNotes: RevisionNote[] = [
   // ───────────────────────────── 3 Coordinate geometry ─────────────────────────────
   m("coordinates-lines", "coordinate-geometry", "3.1–3.3", "Coordinates, straight-line graphs and gradient", "Plotting lines and calculating gradients.", [
     formula(["gradient m = (y₂ − y₁) / (x₂ − x₁)"]),
+    interactive("line-explorer", "Change m and c and watch the line"),
     points(["Uphill left to right = positive gradient; downhill = negative.", "To draw 3x + 2y = 5, find two or three points (e.g. x = 1 → y = 1)."]),
   ]),
   m("length-midpoint", "coordinate-geometry", "3.4", "Length and midpoint", "Distance between two points and the midpoint of a line segment.", [
@@ -247,7 +265,7 @@ export const mathsNotes: RevisionNote[] = [
     points(["Acute < 90°, obtuse 90°–180°, reflex 180°–360°.", "Quadrilaterals: square, rectangle, rhombus (4 equal sides), parallelogram, kite, trapezium (one pair of parallel sides).", "Polygons: pentagon 5, hexagon 6, octagon 8, decagon 10.", "Circle: chord (line across the circle), tangent (touches once), arc, sector (‘pizza slice’), segment (cut off by a chord).", "Congruent = identical in shape and size. Similar = same shape, different size."]),
   ]),
   m("constructions-scale", "geometry", "4.2–4.3", "Constructions, nets, scale drawings and bearings", "Constructing triangles, nets, scale drawings and three-figure bearings.", [
-    points(["Construct a triangle from three sides with ruler and compasses, and LEAVE the arcs showing.", "Bearings: measured from north, clockwise, written with 3 figures (e.g. 045°).", "Back bearing: add or subtract 180°. Bearing of B from A is 025° → bearing of A from B is 205°."]),
+    points(["Construct a triangle from three sides with ruler and compasses, and LEAVE the arcs showing.", "Bearings: measured from north, clockwise, written with 3 figures (e.g. 045°).", "Back bearing: add or subtract 180°. Bearing of B from A is 025° → bearing of A from B is 205°.", "Compass words: due east = 090°, due south = 180°, due west = 270°. ‘D is due east of C’ means the bearing of D from C is 090°."]),
     example("On a scale drawing 1 cm represents 4 km. P and Q are 7 cm apart. Find the real distance.", ["7 × 4."], "28 km"),
   ]),
   m("similarity", "geometry", "4.4", "Similarity", "Lengths, areas and volumes of similar shapes.", [
@@ -257,6 +275,11 @@ export const mathsNotes: RevisionNote[] = [
   ]),
   m("symmetry", "geometry", "4.5", "Symmetry", "Line symmetry, rotational symmetry and symmetry of solids.", [
     points(["Order of rotational symmetry = how many times the shape fits onto itself in one full turn.", "A regular n-sided polygon has n lines of symmetry and rotational symmetry of order n.", "Letters: Z and S have rotational order 2 and no lines; E and B have one line; X and H have two lines and order 2."]),
+    table(["Solid", "Planes of symmetry", "Axis of rotational symmetry"], [
+      ["Cuboid (not a cube)", "3", "3 axes, each order 2"], ["Cube", "9", "13 axes"], ["Prism on a regular n-gon", "n + 1", "1 axis of order n (plus others)"],
+      ["Square-based pyramid", "4", "1 axis of order 4"], ["Cylinder", "infinitely many (plus 1 across the middle)", "1 axis of infinite order"], ["Cone", "infinitely many", "1 axis of infinite order"],
+    ], "Symmetry of solids"),
+    points(["A **plane of symmetry** slices a solid into two mirror-image halves.", "An **axis of symmetry** is a line the solid can rotate around and look the same; its order is how many times in one turn."]),
   ]),
   m("angles", "geometry", "4.6", "Angles and polygons", "Angle facts, parallel lines and polygon angles, with reasons.", [
     table(["Fact", "Reason to write"], [
@@ -265,6 +288,7 @@ export const mathsNotes: RevisionNote[] = [
       ["F shape", "corresponding angles are equal"], ["Z shape", "alternate angles are equal"], ["C/U shape", "co-interior angles add to 180°"],
     ]),
     formula(["Sum of exterior angles of any polygon = 360°", "Interior angle sum = (n − 2) × 180°", "Regular polygon: exterior = 360°/n, interior = 180° − exterior"]),
+    interactive("parallel-angles", "Turn the crossing line"),
     example("Find one interior angle of a regular hexagon.", ["Exterior = 360 ÷ 6 = 60°.", "Interior = 180 − 60."], "120°"),
     tip("Use three-letter notation (angle ABC) and the exact reason wording. ‘Z angles’ won't earn the mark; ‘alternate angles’ will."),
   ]),
@@ -278,10 +302,12 @@ export const mathsNotes: RevisionNote[] = [
       ["Alternate segment theorem", "angle between tangent and chord = angle in the opposite segment"],
       ["Tangents from an external point are equal", "kite shape with two tangents"],
       ["Perpendicular from centre bisects a chord", "radius at 90° to a chord cuts it in half"],
-      ["Equal chords are equidistant from the centre", ""],
+      ["Equal chords are equidistant from the centre", "two chords the same length sit the same distance from O"],
+      ["The perpendicular bisector of a chord passes through the centre", "useful for finding the centre of a circle"],
     ]),
     example("Angle AOB at the centre is 60°. C and D lie on the major arc. Find angle ACB and angle ADB.", ["Angle at circumference = half the angle at the centre: 30°.", "ACB and ADB stand on the same arc AB, so they are equal (angles in the same segment)."], "both 30°"),
     example("ABCD is a cyclic quadrilateral with angle ABC = 104°. Find angle ADC.", ["Opposite angles add to 180°."], "76°"),
+    interactive("circle-theorem", "Drag the point: the angle never changes"),
     tip("Look for the centre O first. If an angle stands on a diameter it's 90°, and two radii make an isosceles triangle. Then write each theorem as your reason."),
   ]),
 
@@ -297,6 +323,7 @@ export const mathsNotes: RevisionNote[] = [
   m("circles-arcs-sectors", "mensuration", "5.3", "Circles, arcs and sectors", "Circumference, area, arc length and sector area.", [
     formula(["C = 2πr", "A = πr²", "arc length = (θ/360) × 2πr", "sector area = (θ/360) × πr²"]),
     example("A sector has radius 9 cm and angle 80°. Find its arc length and area in terms of π.", ["Arc = 80/360 × 18π = 4π.", "Area = 80/360 × 81π = 18π."], "4π cm, 18π cm²"),
+    interactive("sector-explorer", "Change the angle and radius"),
     tip("The perimeter of a sector = arc + 2 radii. Don't forget the two straight edges."),
   ]),
   m("surface-volume", "mensuration", "5.4", "Surface area and volume", "Prisms, cylinders, pyramids, cones and spheres.", [
@@ -314,6 +341,7 @@ export const mathsNotes: RevisionNote[] = [
   m("pythagoras-sohcahtoa", "trigonometry", "6.1–6.2", "Pythagoras and right-angled trigonometry", "a² + b² = c², SOH CAH TOA, elevation, depression and bearings.", [
     formula(["a² + b² = c² (c is the hypotenuse)", "sin θ = opp/hyp, cos θ = adj/hyp, tan θ = opp/adj"], { title: "Must be learned" }),
     example("The hypotenuse is 13 cm and one angle is 35°. Find the side opposite 35°.", ["opp = 13 × sin 35°."], "7.46 cm (3 s.f.)"),
+    interactive("right-triangle", "See sin, cos and tan change with the angle"),
     points(["Angles of elevation and depression are measured from the HORIZONTAL.", "The shortest distance from a point to a line is the perpendicular distance.", "Give angles to 1 decimal place."]),
   ]),
   m("sine-cosine-rules", "trigonometry", "6.3", "Sine rule, cosine rule and area", "Any triangle, including obtuse angles and the ambiguous case.", [
@@ -334,11 +362,13 @@ export const mathsNotes: RevisionNote[] = [
       ["Enlargement", "scale factor and centre"], ["Translation", "the column vector"],
     ]),
     points(["Negative scale factor: the image is on the OTHER side of the centre, upside down.", "Fractional scale factor (between 0 and 1): the image is smaller.", "‘Single transformation’ means ONE of these, never a combination."]),
+    interactive("transformations", "Try each transformation on a flag shape"),
     mistake("Losing marks by leaving out one detail, e.g. ‘rotation of 90° about (0, 0)’ without the direction."),
   ]),
   m("vectors", "vectors-transformations", "7.2–7.4", "Vectors", "Column vectors, magnitude, position vectors and vector geometry.", [
     formula(["|(x, y)| = √(x² + y²)", "AB = OB − OA (position vectors: b − a)"]),
     example("a = (3, −2) and b = (−1, 4). Find 2a − b and its magnitude.", ["2a = (6, −4); 2a − b = (7, −8).", "√(49 + 64) = √113."], "(7, −8); 10.6 (3 s.f.)"),
+    interactive("vector-explorer", "Add and subtract two vectors"),
     points(["Parallel vectors: one is a multiple of the other.", "Collinear points A, B, C: AB is a multiple of BC AND they share point B.", "Ratio questions: if M divides AB in the ratio 1 : 2, then AM = ⅓AB."]),
   ]),
 
@@ -349,17 +379,33 @@ export const mathsNotes: RevisionNote[] = [
     points(["More trials give a more reliable relative frequency.", "Give probabilities as fractions, decimals or percentages, never as ‘2 out of 9’ or 2 : 9."]),
   ]),
   m("combined-events", "probability", "8.3", "Combined events", "Sample spaces, Venn diagrams and tree diagrams, with and without replacement.", [
+    table(["", "1", "2", "3", "4", "5", "6"], [["1", "2", "3", "4", "5", "6", "7"], ["2", "3", "4", "5", "6", "7", "8"], ["3", "4", "5", "6", "7", "8", "9"], ["4", "5", "6", "7", "8", "9", "10"], ["5", "6", "7", "8", "9", "10", "11"], ["6", "7", "8", "9", "10", "11", "12"]], "Sample space diagram: total of two dice (36 equally likely outcomes)"),
+    example("Two fair dice are thrown. Find P(total = 9) and P(total ⩾ 10).", ["Count 9s in the grid: (3,6), (4,5), (5,4), (6,3) → 4 outcomes.", "Totals 10, 11, 12: 3 + 2 + 1 = 6 outcomes."], "4/36 = 1/9 and 6/36 = 1/6"),
+    example("In a class of 30, 18 study French (F), 12 study Art (A) and 5 study both. One student is chosen. Find P(F ∩ A) and P(F ∪ A).", ["F ∩ A is the overlap: 5 students.", "F ∪ A = 18 + 12 − 5 = 25 students."], "1/6 and 5/6"),
     points(["Along branches: MULTIPLY. Between outcomes: ADD.", "Without replacement, the second branch's numerator AND denominator change."]),
     example("A bag has 5 red and 3 blue counters. Two are taken without replacement. Find P(one of each colour).", ["P(RB) = 5/8 × 3/7 = 15/56.", "P(BR) = 3/8 × 5/7 = 15/56.", "Add: 30/56."], "15/28"),
     tip("‘At least one’ = 1 − P(none). It is usually much quicker."),
   ]),
 
   // ───────────────────────────── 9 Statistics ─────────────────────────────
-  m("data-averages", "statistics", "9.1–9.3", "Data, averages and spread", "Two-way tables, mean, median, mode, range, grouped data.", [
+  m("classifying-data", "statistics", "9.1–9.2", "Classifying and interpreting data", "Types of data, tally tables, two-way tables, comparing data sets and the limits of conclusions.", [
+    table(["Type", "Meaning", "Examples"], [
+      ["Qualitative (categorical)", "words or categories, not numbers", "favourite colour, type of car"],
+      ["Discrete", "numbers you COUNT; only certain values", "number of siblings, shoe size, goals scored"],
+      ["Continuous", "numbers you MEASURE; any value in a range", "height, mass, time, temperature"],
+    ], "Kinds of data"),
+    points(["A **tally table** groups data as you count it: |||| with a line across is 5.", "A **two-way table** splits data by two features at once; row and column totals must match the grand total.", "Continuous data is grouped with inequalities, e.g. 150 < h ⩽ 160, so every value has exactly one class."]),
+    table(["", "Walk", "Bus", "Car", "Total"], [["Boys", "12", "9", "?", "30"], ["Girls", "?", "14", "6", "28"], ["Total", "20", "?", "?", "58"]], "Two-way table with gaps"),
+    example("Complete the two-way table above.", ["Boys car = 30 − 12 − 9 = 9. Girls walk = 20 − 12 = 8.", "Bus total = 9 + 14 = 23. Car total = 9 + 6 = 15.", "Check: 20 + 23 + 15 = 58 ✓"], "Boys car 9, girls walk 8, bus total 23, car total 15"),
+    points(["To **compare** two data sets, give one average (mean or median) AND one spread (range or IQR), and say what each means in context: ‘Class A scored higher on average but Class B's marks were more consistent.’", "Be careful with conclusions: a small or biased sample can't represent everyone, and correlation doesn't prove that one thing causes the other."], "Interpreting data"),
+  ]),
+  m("data-averages", "statistics", "9.3", "Averages and spread", "Mean, median, mode, range, modal class and estimating the mean of grouped data.", [
     points(["Median: put the values in order; the middle value is at position (n + 1)/2.", "Range measures spread: a smaller range means more consistent results.", "Grouped data: estimated mean = Σfx ÷ Σf using the MIDPOINT x of each class. It is only an estimate because the exact values are unknown."]),
     example("Marks 6, 9, 4, 9, 12, 7, 9, 15. Find the mode, range, median and mean.", ["Sorted: 4, 6, 7, 9, 9, 9, 12, 15.", "Mode 9; range 15 − 4 = 11.", "Median = mean of the 4th and 5th values = 9.", "Mean = 71 ÷ 8."], "mode 9, range 11, median 9, mean 8.875"),
     example("Heights: 140–150 (4), 150–160 (10), 160–170 (14), 170–180 (8), 180–190 (4). Estimate the mean.", ["Midpoints 145, 155, 165, 175, 185.", "Σfx = 580 + 1550 + 2310 + 1400 + 740 = 6580.", "6580 ÷ 40."], "164.5 cm"),
     example("The mean of 5 numbers is 8. A sixth number, 14, is added. Find the new mean.", ["Total = 5 × 8 = 40; new total 54.", "54 ÷ 6."], "9"),
+    points(["**Modal class**: the class with the highest frequency (in the heights example, 160–170).", "**Median class**: the class containing the ((n + 1)/2)th value: with 40 values, the 20.5th lies in 160–170.", "Which average? Mean uses every value but is pulled by outliers; median ignores extreme values; mode is the only one for categories."]),
+    interactive("stats-explorer", "Type in your own data"),
   ]),
   m("charts", "statistics", "9.4", "Statistical charts and diagrams", "Bar charts (composite and dual), pie charts, pictograms, frequency tables.", [
     formula(["Pie chart angle = frequency ÷ total × 360°"]),

@@ -1,4 +1,4 @@
-import { example, formula, mistake, points, table, text, tip, type RevisionNote } from "./types";
+import { example, formula, interactive, mistake, points, table, text, tip, type RevisionNote } from "./types";
 
 const n = (subjectId: string, prefix: string) => (topicId: string, ref: string, title: string, summary: string, blocks: RevisionNote["blocks"]): RevisionNote => ({
   id: `${prefix}-${topicId}`, subjectId, topicId, ref, title, summary, blocks,
@@ -14,6 +14,7 @@ export const physicsNotes: RevisionNote[] = [
     points(["Distance–time gradient = speed. Speed–time gradient = acceleration; area under it = distance.", "Scalars have size only (distance, speed, mass, energy); vectors have direction too (displacement, velocity, force, momentum).", "Resultant force zero → constant velocity (Newton's first law). Newton's third law pairs act on DIFFERENT objects and are the same type of force.", "Equilibrium: no resultant force AND no resultant moment (clockwise moments = anticlockwise moments).", "Falling objects reach terminal velocity when air resistance equals weight."]),
     example("A 1200 kg car at 20 m/s brakes to rest in 40 m. Find the average braking force.", ["KE = ½ × 1200 × 20² = 240 000 J.", "Work done by brakes = KE lost: F = 240 000 ÷ 40."], "6000 N"),
     mistake("Using mass instead of weight in moments or pressure. Convert kg to N with W = mg first."),
+    interactive("motion-graph", "Build a speed–time graph"),
   ]),
   p("thermal", "2", "Thermal physics", "Particle model, gas pressure, thermal expansion, specific heat capacity, latent heat and energy transfer.", [
     formula(["ΔE = mcΔθ", "E = mL (specific latent heat)", "pV = constant (fixed mass of gas at constant temperature)", "T (K) = θ (°C) + 273"], { title: "Equations" }),
@@ -24,15 +25,19 @@ export const physicsNotes: RevisionNote[] = [
     formula(["v = fλ", "n = sin i ÷ sin r", "sin c = 1 ÷ n (critical angle)"]),
     points(["Transverse waves vibrate at 90° to the direction of travel (light, water); longitudinal waves vibrate parallel to it (sound), with compressions and rarefactions.", "Refraction into a denser medium: the wave slows and bends TOWARDS the normal. Frequency never changes; wavelength does.", "Total internal reflection needs light travelling from a denser medium, with angle of incidence > critical angle (optical fibres).", "EM spectrum (increasing frequency): radio, microwave, infrared, visible, ultraviolet, X-ray, gamma. All travel at 3.0 × 10⁸ m/s in a vacuum.", "Sound needs a medium; human hearing range is about 20 Hz–20 kHz; ultrasound is above 20 kHz. Echo: distance = speed × time ÷ 2."]),
     mistake("For echoes, forgetting to halve the time. The sound travels there AND back."),
+    interactive("wave-explorer", "Change amplitude, frequency and speed"),
+    interactive("refraction", "Refraction and total internal reflection"),
   ]),
   p("electrical-quantities", "4.2", "Electrical quantities", "Charge, current, p.d., e.m.f., resistance, power and energy.", [
     formula(["Q = It", "V = IR", "P = IV = I²R", "E = IVt = Pt", "resistance of a wire ∝ length, ∝ 1 ÷ cross-sectional area"]),
     points(["Current is the rate of flow of charge (ampere, A).", "e.m.f. is the energy transferred by the source per unit charge; p.d. is the energy transferred per unit charge across a component (volt, V = J/C).", "Ohmic resistor: straight-line I–V graph through the origin. Filament lamp: resistance rises as it heats up.", "Paid-for energy: kWh = kW × hours."]),
     example("A 2.0 kW kettle on 230 V runs for 3 minutes. Find the current and the energy transferred.", ["I = 2000 ÷ 230 = 8.7 A.", "E = 2000 × 180."], "8.7 A; 360 000 J"),
+    interactive("circuit-explorer", "Series or parallel? Watch the current"),
   ]),
   p("electric-circuits", "4.3", "Electric circuits and safety", "Series and parallel circuits, potential dividers, sensors, fuses and earthing.", [
     formula(["Series: R = R₁ + R₂", "Parallel: 1/R = 1/R₁ + 1/R₂", "Potential divider: V₁/V₂ = R₁/R₂"]),
     points(["Series: same current everywhere; p.d. is shared. Parallel: same p.d. across each branch; currents add.", "Combined resistance in parallel is LESS than the smallest resistor.", "Thermistor resistance falls as temperature rises; LDR resistance falls as light intensity rises.", "Fuse/circuit breaker in the live wire melts/trips if the current is too high; earthing protects you from a live metal case."]),
+    interactive("circuit-explorer", "Series or parallel? Watch the current"),
   ]),
   p("electromagnetic-effects", "4.4–4.5", "Magnetism and electromagnetic effects", "Fields, motor effect, induction, generators and transformers.", [
     formula(["Vp/Vs = Np/Ns", "VpIp = VsIs (100% efficient transformer)"]),
@@ -43,6 +48,7 @@ export const physicsNotes: RevisionNote[] = [
     table(["", "Alpha α", "Beta β⁻", "Gamma γ"], [["Nature", "helium nucleus (2p + 2n)", "fast electron from the nucleus", "EM wave"], ["Ionising", "most", "medium", "least"], ["Stopped by", "paper / few cm of air", "few mm of aluminium", "thick lead or concrete (reduced)"], ["Change", "A − 4, Z − 2", "A same, Z + 1", "none"]]),
     points(["Isotopes: same proton number, different neutron numbers.", "Half-life: the time for half the undecayed nuclei (or the activity) to decay. Correct for background radiation first.", "Fission: a large nucleus splits after absorbing a neutron (nuclear power). Fusion: light nuclei join (stars)."]),
     example("Activity falls from 800 Bq to 100 Bq in 36 hours. Find the half-life.", ["800 → 400 → 200 → 100 is 3 half-lives.", "36 ÷ 3."], "12 hours"),
+    interactive("half-life", "Watch a sample decay"),
   ]),
   p("space-physics", "6", "Space physics", "Earth, the Solar System, stars and the Universe.", [
     formula(["orbital speed v = 2πr ÷ T"]),

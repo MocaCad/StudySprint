@@ -6,3 +6,4 @@ export * from "./progress";
 export * from "./service";
 export * from "./notes";
 export * from "./questions";
+export * from "./diagrams";

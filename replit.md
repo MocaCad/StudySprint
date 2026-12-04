@@ -74,3 +74,10 @@ Run `pnpm --filter @workspace/db run push` after pulling schema changes (the pos
 - `lib/study-core/src/notes/simple.ts`: plain-language explanation and lecture video links for every note (`simpleByNoteId`). Video links are verified topic pages or YouTube search URLs for a named teacher plus topic.
 - `artifacts/study-sprint/src/pages/papers.tsx` (`/papers`, `/papers/:id`): student-supplied exam PDFs stored in IndexedDB (`lib/paper-store.ts`), rendered with pdf.js (`lib/pdf.ts`, loaded lazily). Page marks come from `[n]` brackets; self-marks use the shared `partScores` store with id `paper:<id>` and label `p<page>`.
 - School/Cambridge papers are deliberately not committed while the repository is public.
+
+## Diagrams, explorers, embedded lessons, more questions (Dec 2026)
+- `lib/study-core/src/diagrams.ts`: `DiagramSpec` (geo shapes in maths coordinates, graphs, Venn with shading, circuits, tables, code). Drawn by `artifacts/study-sprint/src/components/diagram.tsx`.
+- Notes support `{ kind: "diagram" }` and `{ kind: "interactive", widget }`; widgets live in `src/components/interactive/` (maths.tsx, physics.tsx, registry in index.tsx).
+- `lib/study-core/src/notes/embeds.ts`: Zainematics video IDs per maths note (verified via YouTube oEmbed); `src/components/video-player.tsx` loads youtube-nocookie only on tap.
+- `lib/study-core/src/topic-questions/`: Maths (geometry, coordinates, mensuration, vectors, probability), Physics, Chemistry and CS topic practice. `question-diagrams.ts` attaches diagrams to older questions by id. Answers checked by `tools/check_topic_questions.py` (outside the repo).
+- Sidebar can be minimised (button or `[` key), remembered in localStorage `study-sprint:sidebar-collapsed`.

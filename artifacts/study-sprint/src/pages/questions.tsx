@@ -14,7 +14,8 @@ import {
   type QuestionDifficulty,
 } from '@workspace/study-core';
 import { clearScores, partKey, setPartScore, useStudyProgress, type StudyProgress } from '@/lib/study-progress';
-import { Rich } from './notes';
+import { NOTE_SUBJECTS, Rich } from './notes';
+import { Diagram } from '@/components/diagram';
 
 const DIFFICULTY_LABEL: Record<QuestionDifficulty, string> = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 
@@ -44,11 +45,15 @@ export function QuestionsPage() {
 
 function QuestionsHome() {
   const progress = useStudyProgress();
-  const mathsTopics = topicsBySubject('maths').map((topic) => ({ topic, questions: questionsForTopic('maths', topic.id) })).filter((g) => g.questions.length);
+  const query = new URLSearchParams(useSearch());
+  const subjectId = NOTE_SUBJECTS.includes(query.get('subject') as typeof NOTE_SUBJECTS[number]) ? query.get('subject')! : 'maths';
+  const mathsTopics = topicsBySubject(subjectId).map((topic) => ({ topic, questions: questionsForTopic(subjectId, topic.id) })).filter((g) => g.questions.length);
+  const subjectName = subjectById.get(subjectId)?.name ?? '';
   return <div className="page-in">
     <header className="mb-8"><p className="mono-font mb-3 text-[10px] uppercase tracking-[.2em] text-muted-foreground">Topic questions</p><h1 className="display-font text-4xl leading-tight tracking-[-.02em] md:text-5xl">Practise like it's the exam.</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Work each question on paper, then reveal the worked answer and mark yourself honestly. Your scores show where to go back to the notes.</p></header>
-    <h2 className="mb-3 text-lg font-semibold">Your worksheets</h2>
-    <div className="mb-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="list-question-sets">{questionSets.map((set) => {
+    <div className="mb-8 flex flex-wrap gap-2" role="tablist">{NOTE_SUBJECTS.map((id) => <Link key={id} href={`/questions?subject=${id}`} role="tab" aria-selected={subjectId === id} data-testid={`tab-questions-${id}`} className={`rounded-full border px-4 py-2 text-sm font-semibold ${subjectId === id ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:bg-muted'}`}>{subjectById.get(id)?.name} <span className="ml-1 font-normal opacity-70">{questionsForSubjectCount(id)}</span></Link>)}</div>
+    <h2 className="mb-3 text-lg font-semibold">{subjectId === 'maths' ? 'Your worksheets and drills' : 'Question sets'}</h2>
+    <div className="mb-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="list-question-sets">{questionSets.filter((set) => set.subjectId === subjectId).map((set) => {
       const questions = questionsInSet(set.id);
       const s = scoreFor(questions, progress);
       const highlight = set.id === 'fix-my-mistakes';
@@ -59,16 +64,16 @@ function QuestionsHome() {
         <div className="mt-4"><div className="mb-1.5 flex justify-between text-[11px] text-muted-foreground"><span>{s.attempted ? `${s.scored}/${s.attemptedMarks} marks` : 'Not started'}</span>{s.percent !== null && <span className="font-semibold text-foreground">{s.percent}%</span>}</div><ScoreBar questions={questions} /></div>
       </Link>;
     })}</div>
-    <h2 className="mb-3 text-lg font-semibold">By topic · Mathematics 4024</h2>
+    <h2 className="mb-3 text-lg font-semibold">By topic</h2>
     <div className="glass-card divide-y divide-border overflow-hidden" data-testid="list-question-topics">{mathsTopics.map(({ topic, questions }) => {
       const s = scoreFor(questions, progress);
-      return <Link key={topic.id} href={`/questions?topic=maths.${topic.id}`} className="flex items-center gap-4 px-5 py-4 hover:bg-muted/60" data-testid={`link-question-topic-${topic.id}`}>
+      return <Link key={topic.id} href={`/questions?topic=${subjectId}.${topic.id}`} className="flex items-center gap-4 px-5 py-4 hover:bg-muted/60" data-testid={`link-question-topic-${topic.id}`}>
         <span className="min-w-0 flex-1"><span className="block font-medium">{topic.name}</span><span className="text-xs text-muted-foreground">{questions.length} questions · {s.total} marks{s.percent !== null ? ` · scoring ${s.percent}%` : ''}</span></span>
         <div className="hidden w-32 sm:block"><ScoreBar questions={questions} /></div>
         <ChevronRight size={16} className="text-muted-foreground" />
       </Link>;
     })}</div>
-    <p className="mt-4 text-xs text-muted-foreground">Physics, Chemistry and Computer Science practice lives in the <Link href="/review" className="underline">flashcard review queue</Link>. Upload more worksheets to add them here.</p>
+    <p className="mt-4 text-xs text-muted-foreground">{subjectName}: {mathsTopics.reduce((n, g) => n + g.questions.length, 0)} questions with worked answers. Flashcards for every subject live in the <Link href="/review" className="underline">review queue</Link>.</p>
   </div>;
 }
 
@@ -107,14 +112,16 @@ function QuestionCard({ question, revealAll, showSet }: { question: PracticeQues
   const marks = totalMarks(question);
   const setTitle = questionSets.find((s) => s.id === question.setId)?.title;
   return <article className="glass-card overflow-hidden" data-testid={`card-question-${question.id}`}>
-    <header className="flex flex-wrap items-center gap-2 border-b border-border px-5 py-3.5"><span className="font-semibold">Question {question.number}</span><span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold difficulty-${question.difficulty}`}>{DIFFICULTY_LABEL[question.difficulty]}</span><span className="rounded-full border border-border px-2.5 py-0.5 text-[11px] text-muted-foreground">{marks} mark{marks === 1 ? '' : 's'}</span><span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground" title={question.calculator ? 'Calculator allowed' : 'No calculator'}><Calculator size={13} className={question.calculator ? '' : 'opacity-40'} /> {question.calculator ? 'Calculator' : 'No calculator'}</span>{showSet && setTitle && <span className="ml-auto truncate text-[11px] text-muted-foreground">{setTitle}</span>}</header>
+    <header className="flex flex-wrap items-center gap-2 border-b border-border px-5 py-3.5"><span className="font-semibold">Question {question.number}</span><span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold difficulty-${question.difficulty}`}>{DIFFICULTY_LABEL[question.difficulty]}</span><span className="rounded-full border border-border px-2.5 py-0.5 text-[11px] text-muted-foreground">{marks} mark{marks === 1 ? '' : 's'}</span>{question.subjectId === 'maths' && <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground" title={question.calculator ? 'Calculator allowed' : 'No calculator'}><Calculator size={13} className={question.calculator ? '' : 'opacity-40'} /> {question.calculator ? 'Calculator' : 'No calculator'}</span>}{showSet && setTitle && <span className="ml-auto truncate text-[11px] text-muted-foreground">{setTitle}</span>}</header>
     <div className="space-y-5 px-5 py-5">
       {question.stem && <p className="leading-7"><Rich text={question.stem} /></p>}
+      {question.diagram && <Diagram spec={question.diagram} className="question-diagram" />}
       {question.parts.map((p) => {
         const key = partKey(question.id, p.label);
         const scored = progress.partScores[key];
         const isOpen = revealAll || open[key];
         return <div key={key} className={question.parts.length > 1 ? 'border-l-2 border-border pl-4' : ''} data-testid={`part-${question.id}-${p.label || 'main'}`}>
+          {p.diagram && <Diagram spec={p.diagram} className="question-diagram" />}
           <div className="flex gap-3"><p className="flex-1 leading-7">{p.label && <span className="mr-2 font-semibold">({p.label})</span>}<Rich text={p.prompt} /></p><span className="shrink-0 font-mono text-xs text-muted-foreground">[{p.marks}]</span></div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button onClick={() => setOpen((s) => ({ ...s, [key]: !s[key] }))} className="glass-button px-3 py-1.5 text-xs" data-testid={`button-answer-${question.id}-${p.label || 'main'}`}>{isOpen ? <><EyeOff size={13} /> Hide answer</> : <><Eye size={13} /> Show answer</>}</button>
@@ -132,3 +139,4 @@ function QuestionCard({ question, revealAll, showSet }: { question: PracticeQues
 }
 
 export const allQuestionCount = practiceQuestions.length;
+function questionsForSubjectCount(subjectId: string) { return practiceQuestions.filter((q) => q.subjectId === subjectId).length; }

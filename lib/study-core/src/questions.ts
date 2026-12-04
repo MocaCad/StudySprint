@@ -3,6 +3,8 @@
  * (questions from Cambridge past papers are not reproduced; the learner keeps those PDFs).
  * Every numerical answer was checked by computation.
  */
+import type { DiagramSpec } from "./diagrams";
+
 export type QuestionDifficulty = "easy" | "medium" | "hard";
 
 export interface QuestionPart {
@@ -11,6 +13,8 @@ export interface QuestionPart {
   marks: number;
   answer: string;
   working: string[];
+  /** Drawn above this part. */
+  diagram?: DiagramSpec;
 }
 
 export interface PracticeQuestion {
@@ -22,6 +26,8 @@ export interface PracticeQuestion {
   difficulty: QuestionDifficulty;
   calculator: boolean;
   stem?: string;
+  /** Drawn under the stem. */
+  diagram?: DiagramSpec;
   parts: QuestionPart[];
 }
 
@@ -33,6 +39,8 @@ export interface QuestionSet {
 }
 
 import { schoolDrillQuestions, schoolDrillSets } from "./school-drills";
+import { topicPracticeQuestions, topicPracticeSets } from "./topic-questions";
+import { questionDiagrams } from "./question-diagrams";
 
 const baseQuestionSets: QuestionSet[] = [
   { id: "fix-my-mistakes", subjectId: "maths", title: "Fix my mistakes", description: "The exact question types you lost marks on in your marked numbers practice. Do these first." },
@@ -291,8 +299,13 @@ const basePracticeQuestions: PracticeQuestion[] = [
   ]),
 ];
 
-export const questionSets: QuestionSet[] = [...schoolDrillSets.slice(0, 1), ...baseQuestionSets, ...schoolDrillSets.slice(1)];
-export const practiceQuestions: PracticeQuestion[] = [...basePracticeQuestions, ...schoolDrillQuestions];
+export const questionSets: QuestionSet[] = [...schoolDrillSets.slice(0, 1), ...baseQuestionSets, ...schoolDrillSets.slice(1), ...topicPracticeSets];
+const withDiagrams = (question: PracticeQuestion): PracticeQuestion => {
+  const whole = questionDiagrams[question.id];
+  const parts = question.parts.map((p) => (questionDiagrams[`${question.id}:${p.label}`] ? { ...p, diagram: questionDiagrams[`${question.id}:${p.label}`] } : p));
+  return whole || parts.some((p, i) => p !== question.parts[i]) ? { ...question, ...(whole ? { diagram: whole } : {}), parts } : question;
+};
+export const practiceQuestions: PracticeQuestion[] = [...basePracticeQuestions, ...schoolDrillQuestions, ...topicPracticeQuestions].map(withDiagrams);
 
 export const questionsForTopic = (subjectId: string, topicId: string) => practiceQuestions.filter((question) => question.subjectId === subjectId && question.topicId === topicId);
 export const questionsInSet = (setId: string) => practiceQuestions.filter((question) => question.setId === setId);

@@ -1,5 +1,5 @@
-import { BookOpen, BrainCircuit, ChevronRight, CircleUserRound, FileText, FolderLock, LayoutDashboard, Library, PenLine, Settings2, Target, Languages } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { PanelLeftClose, PanelLeftOpen, BookOpen, BrainCircuit, ChevronRight, CircleUserRound, FileText, FolderLock, LayoutDashboard, Library, PenLine, Settings2, Target, Languages } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { displayName, usePreferences } from '@/lib/preferences';
 import { todayLabel } from '@/lib/time';
@@ -18,38 +18,50 @@ const navItems = [
 const isActive = (href: string, location: string) => (href === '/' ? location === '/' : location === href || location.startsWith(`${href}/`) || location.startsWith(`${href}?`));
 const slug = (label: string) => label.toLowerCase().replaceAll(' ', '-');
 
+const SIDEBAR_KEY = 'study-sprint:sidebar-collapsed';
+function readCollapsed() { try { return localStorage.getItem(SIDEBAR_KEY) === '1'; } catch { return false; } }
+
 export function StudyShell({ children }: { children: ReactNode }) {
   const [location] = useLocation();
+  const [collapsed, setCollapsed] = useState(readCollapsed);
+  useEffect(() => { try { localStorage.setItem(SIDEBAR_KEY, collapsed ? '1' : '0'); } catch { /* storage unavailable */ } }, [collapsed]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { const t = e.target as HTMLElement | null; if (e.key === '[' && !e.metaKey && !e.ctrlKey && !(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable))) setCollapsed((c) => !c); };
+    window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const prefs = usePreferences();
   const name = displayName(prefs);
   return (
     <div className="study-shell min-h-[100dvh] text-foreground">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col bg-sidebar px-5 py-6 text-sidebar-foreground md:flex">
-        <Link href="/" className="mb-10 flex items-center gap-3 px-2" data-testid="link-brand">
-          <span className="flex h-10 w-10 items-center justify-center border border-sidebar-foreground bg-sidebar-primary text-sidebar-primary-foreground"><span className="h-3 w-3 bg-current" /></span>
-          <span><span className="display-font block text-[21px] leading-none">Study Sprint</span><span className="mono-font mt-1 block text-[9px] uppercase tracking-[.16em] text-sidebar-foreground/55">O-level coach</span></span>
-        </Link>
-        <div className="mb-3 px-2 font-mono text-[9px] uppercase tracking-[.2em] text-sidebar-foreground/40">Your desk</div>
+      <aside className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-sidebar py-6 text-sidebar-foreground transition-[width] duration-200 md:flex ${collapsed ? 'w-[76px] px-3' : 'w-[248px] px-5'}`} data-collapsed={collapsed} data-testid="sidebar">
+        <div className={`mb-10 flex items-center ${collapsed ? 'flex-col gap-4' : 'gap-3 px-2'}`}>
+          <Link href="/" className="flex items-center gap-3" data-testid="link-brand" title="Study Sprint">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-sidebar-foreground bg-sidebar-primary text-sidebar-primary-foreground"><span className="h-3 w-3 bg-current" /></span>
+            {!collapsed && <span><span className="display-font block text-[21px] leading-none">Study Sprint</span><span className="mono-font mt-1 block text-[9px] uppercase tracking-[.16em] text-sidebar-foreground/55">O-level coach</span></span>}
+          </Link>
+          <button type="button" onClick={() => setCollapsed((c) => !c)} className={`flex h-8 w-8 items-center justify-center rounded-lg text-sidebar-foreground/60 hover:bg-sidebar-accent hover:text-sidebar-foreground ${collapsed ? '' : 'ml-auto'}`} aria-label={collapsed ? 'Expand sidebar' : 'Minimise sidebar'} title={`${collapsed ? 'Expand' : 'Minimise'} sidebar ( [ )`} data-testid="button-toggle-sidebar">{collapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}</button>
+        </div>
+        {!collapsed && <div className="mb-3 px-2 font-mono text-[9px] uppercase tracking-[.2em] text-sidebar-foreground/40">Your desk</div>}
         <nav className="space-y-1">
           {navItems.map(({ href, label, icon: Icon }) => {
             const active = isActive(href, location);
-            return <Link key={href} href={href} data-testid={`link-nav-${slug(label)}`} className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors ${active ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-sidebar-foreground/65 hover:bg-sidebar-accent/70 hover:text-sidebar-foreground'}`}><Icon size={17} strokeWidth={active ? 2.3 : 1.8} /><span className="flex-1">{label}</span>{active && <ChevronRight size={14} className="text-sidebar-primary" />}</Link>;
+            return <Link key={href} href={href} title={collapsed ? label : undefined} aria-label={label} data-testid={`link-nav-${slug(label)}`} className={`group flex items-center gap-3 rounded-xl py-3 text-sm transition-colors ${collapsed ? 'justify-center px-0' : 'px-3'} ${active ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-sidebar-foreground/65 hover:bg-sidebar-accent/70 hover:text-sidebar-foreground'}`}><Icon size={17} strokeWidth={active ? 2.3 : 1.8} />{!collapsed && <span className="flex-1">{label}</span>}{active && !collapsed && <ChevronRight size={14} className="text-sidebar-primary" />}</Link>;
           })}
         </nav>
         <div className="mt-auto">
-          <div className="mb-4 border border-sidebar-border bg-sidebar-accent/45 p-4">
+          {!collapsed && <div className="mb-4 border border-sidebar-border bg-sidebar-accent/45 p-4">
             <div className="mb-3 flex items-center gap-2 text-sidebar-primary"><Target size={15} /><span className="mono-font text-[9px] uppercase tracking-[.16em]">Sprint note</span></div>
             <p className="text-[13px] leading-5 text-sidebar-foreground/75">Read the note, do the questions, mark honestly, then fix what you missed.</p>
-          </div>
-          <Link href="/settings" data-testid="link-settings" className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm ${location === '/settings' ? 'bg-sidebar-accent text-sidebar-foreground' : 'text-sidebar-foreground/60 hover:text-sidebar-foreground'}`}><Settings2 size={17} /><span>Preferences</span></Link>
-          <Link href="/settings" className="mt-4 flex items-center gap-3 border-t border-sidebar-border pt-4" data-testid="link-profile">
+          </div>}
+          <Link href="/settings" data-testid="link-settings" title={collapsed ? 'Preferences' : undefined} className={`flex items-center gap-3 rounded-xl py-3 text-sm ${collapsed ? 'justify-center' : 'px-3'} ${location === '/settings' ? 'bg-sidebar-accent text-sidebar-foreground' : 'text-sidebar-foreground/60 hover:text-sidebar-foreground'}`}><Settings2 size={17} />{!collapsed && <span>Preferences</span>}</Link>
+          <Link href="/settings" className={`mt-4 flex items-center gap-3 border-t border-sidebar-border pt-4 ${collapsed ? 'justify-center' : ''}`} data-testid="link-profile" title={collapsed ? name : undefined}>
             <div className="flex h-8 w-8 items-center justify-center border border-sidebar-foreground bg-sidebar-primary font-semibold text-sidebar-primary-foreground">{name[0]?.toUpperCase()}</div>
-            <div className="min-w-0"><p className="truncate text-sm">{name}</p><p className="mono-font text-[9px] uppercase text-sidebar-foreground/40">Cambridge learner</p></div>
-            <CircleUserRound size={16} className="ml-auto text-sidebar-foreground/35" />
+            {!collapsed && <><div className="min-w-0"><p className="truncate text-sm">{name}</p><p className="mono-font text-[9px] uppercase text-sidebar-foreground/40">Cambridge learner</p></div>
+            <CircleUserRound size={16} className="ml-auto text-sidebar-foreground/35" /></>}
           </Link>
         </div>
       </aside>
-      <div className="md:pl-[248px]">
+      <div className={`transition-[padding] duration-200 ${collapsed ? 'md:pl-[76px]' : 'md:pl-[248px]'}`}>
         <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between gap-3 border-b border-border/70 bg-background/85 px-5 backdrop-blur-md md:px-10">
           <div className="min-w-0"><p className="mono-font truncate text-[9px] uppercase tracking-[.2em] text-muted-foreground">{todayLabel()}</p><p className="mt-1 truncate text-sm text-foreground/75">{prefs.name.trim() ? `Make the next idea stick, ${prefs.name.trim()}.` : 'Make the next idea stick.'}</p></div>
           <div className="flex shrink-0 items-center gap-2">

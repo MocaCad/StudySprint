@@ -2,8 +2,11 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Check, CheckCircle2, ChevronDown, ChevronRight, Circle, ExternalLink, Lightbulb, ListChecks, PenLine, PlayCircle, Search, Sigma, Smile, Youtube } from 'lucide-react';
 import { Link, useParams, useSearch } from 'wouter';
-import { noteById, notesForSubject, simpleByNoteId, questionsForTopic, subjectById, topicsBySubject, type NoteBlock, type RevisionNote } from '@workspace/study-core';
+import { lectureEmbeds, noteById, notesForSubject, simpleByNoteId, questionsForTopic, subjectById, topicsBySubject, type NoteBlock, type RevisionNote } from '@workspace/study-core';
 import { setNoteRead, useStudyProgress } from '@/lib/study-progress';
+import { Diagram } from '@/components/diagram';
+import { InteractiveBlock } from '@/components/interactive';
+import { VideoPlayer } from '@/components/video-player';
 
 export const NOTE_SUBJECTS = ['maths', 'physics', 'chemistry', 'computer-science'] as const;
 
@@ -27,6 +30,10 @@ function Block({ block }: { block: NoteBlock }) {
       return <div className="note-box note-tip"><div className="note-label"><Lightbulb size={13} /> Exam tip</div><p><Rich text={block.text} /></p></div>;
     case 'mistake':
       return <div className="note-box note-mistake"><div className="note-label"><AlertTriangle size={13} /> Common mistake</div><p><Rich text={block.text} /></p></div>;
+    case 'diagram':
+      return <Diagram spec={block.spec} />;
+    case 'interactive':
+      return <InteractiveBlock widget={block.widget} />;
     case 'table':
       return <div>{block.title && <h3 className="mb-2 text-base font-semibold">{block.title}</h3>}<div className="overflow-x-auto"><table className="note-table"><thead><tr>{block.header.map((h, i) => <th key={i}>{h}</th>)}</tr></thead><tbody>{block.rows.map((row, r) => <tr key={r}>{row.map((cell, i) => <td key={i}><Rich text={cell} /></td>)}</tr>)}</tbody></table></div></div>;
   }
@@ -38,6 +45,8 @@ function blockText(block: NoteBlock): string {
     case 'points': case 'formula': return block.items.join(' ');
     case 'example': return `${block.question} ${block.steps.join(' ')} ${block.answer}`;
     case 'table': return block.rows.flat().join(' ');
+    case 'diagram': return block.caption ?? '';
+    case 'interactive': return block.title ?? '';
   }
 }
 
@@ -96,6 +105,7 @@ export function NotePage() {
   const { noteId = '' } = useParams<{ noteId: string }>();
   const note = noteById.get(noteId);
   const simple = simpleByNoteId.get(noteId);
+  const embeds = lectureEmbeds[noteId] ?? [];
   const progress = useStudyProgress();
   useEffect(() => { window.scrollTo({ top: 0 }); }, [noteId]);
   const siblings = useMemo(() => (note ? notesForSubject(note.subjectId) : []), [note]);
@@ -118,7 +128,11 @@ export function NotePage() {
       <h1 className="display-font mt-2 text-3xl leading-tight tracking-[-.02em] md:text-4xl">{note.title}</h1>
       <p className="mt-3 text-muted-foreground">{note.summary}</p>
       {simple && <section className="note-box note-simple mt-8" data-testid="section-explained-simply"><div className="note-label"><Smile size={13} /> Explained simply</div><div className="space-y-3 text-[1.02rem] leading-relaxed">{simple.paragraphs.map((para, i) => <p key={i}><Rich text={para} /></p>)}</div></section>}
-      {simple && simple.videos.length > 0 && <section className="mt-5 glass-card p-5" data-testid="section-videos"><p className="mb-3 flex items-center gap-2 text-sm font-semibold"><PlayCircle size={16} className="text-primary" /> Watch the lesson</p><ul className="space-y-2">{simple.videos.map((video, i) => <li key={i}><a href={video.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-lg border border-border px-3 py-2.5 text-sm hover:bg-muted" data-testid={`link-video-${i}`}><Youtube size={16} className="shrink-0 text-red-600" /><span className="min-w-0 flex-1"><span className="block font-semibold">{video.channel}</span><span className="block truncate text-xs text-muted-foreground">{video.kind === 'page' ? video.label : `Search YouTube: ${video.label.slice(video.channel.length + 2)}`}</span></span><ExternalLink size={14} className="shrink-0 text-muted-foreground" /></a></li>)}</ul><p className="mt-3 text-xs text-muted-foreground">Free videos by these teachers. Search links always open their latest videos on this topic.</p></section>}
+      {(embeds.length > 0 || (simple && simple.videos.length > 0)) && <section className="mt-5 glass-card p-5" data-testid="section-videos">
+        <p className="mb-3 flex items-center gap-2 text-sm font-semibold"><PlayCircle size={16} className="text-primary" /> Watch the lesson</p>
+        {embeds.length > 0 && <VideoPlayer videos={embeds} channel="Zainematics" />}
+        {simple && simple.videos.length > 0 && <details className={embeds.length ? 'mt-4' : ''} open={embeds.length === 0}><summary className="cursor-pointer text-xs font-semibold text-muted-foreground">{embeds.length ? 'More teachers on YouTube' : 'Lessons on YouTube'}</summary><ul className="mt-2 space-y-2">{simple.videos.map((video, i) => <li key={i}><a href={video.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-lg border border-border px-3 py-2.5 text-sm hover:bg-muted" data-testid={`link-video-${i}`}><Youtube size={16} className="shrink-0 text-red-600" /><span className="min-w-0 flex-1"><span className="block font-semibold">{video.channel}</span><span className="block truncate text-xs text-muted-foreground">{video.kind === 'page' ? video.label : `Search YouTube: ${video.label.slice(video.channel.length + 2)}`}</span></span><ExternalLink size={14} className="shrink-0 text-muted-foreground" /></a></li>)}</ul></details>}
+      </section>}
       <h2 className="mt-10 text-lg font-semibold">Exam-level notes</h2>
       <div className="note-body mt-4 space-y-5">{note.blocks.map((block, i) => <Block key={i} block={block} />)}</div>
       <div className="mt-10 glass-card p-5 md:p-6" data-testid="section-note-actions">

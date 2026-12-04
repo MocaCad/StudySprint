@@ -8,3 +8,4 @@ export const revisionNotes: RevisionNote[] = [...mathsNotes, ...physicsNotes, ..
 export const noteById = new Map(revisionNotes.map((note) => [note.id, note]));
 export const notesForSubject = (subjectId: string) => revisionNotes.filter((note) => note.subjectId === subjectId);
 export * from "./simple";
+export * from "./embeds";

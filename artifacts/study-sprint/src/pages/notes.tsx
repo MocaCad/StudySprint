@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
-import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Check, CheckCircle2, ChevronDown, ChevronRight, Circle, ExternalLink, Lightbulb, ListChecks, PenLine, PlayCircle, Search, Sigma, Smile, Youtube } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Check, CheckCircle2, ChevronDown, ChevronRight, Circle, ExternalLink, Languages, Lightbulb, ListChecks, PenLine, PlayCircle, Search, Sigma, Smile, X, Youtube } from 'lucide-react';
 import { Link, useParams, useSearch } from 'wouter';
 import { lectureEmbeds, noteById, notesForSubject, simpleByNoteId, questionsForTopic, subjectById, topicsBySubject, type NoteBlock, type RevisionNote } from '@workspace/study-core';
 import { setNoteRead, useStudyProgress } from '@/lib/study-progress';
@@ -8,12 +8,31 @@ import { Diagram } from '@/components/diagram';
 import { InteractiveBlock } from '@/components/interactive';
 import { VideoPlayer } from '@/components/video-player';
 
-export const NOTE_SUBJECTS = ['maths', 'physics', 'chemistry', 'computer-science'] as const;
+export const NOTE_SUBJECTS = ['maths', 'physics', 'chemistry', 'computer-science', 'english', 'urdu'] as const;
 
-/** Renders **bold** inside note text. */
+const SEARCH_EXAMPLES: Record<string, string> = {
+  maths: '"surds" or "bounds"',
+  physics: '"half-life" or "refraction"',
+  chemistry: '"electrolysis" or "titration"',
+  'computer-science': '"bubble sort" or "parity"',
+  english: '"summary" or "speech"',
+  urdu: '"translation" or "محاورے"',
+};
+
+const ARABIC = '\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF';
+/** A run of Urdu (Arabic-script) text, allowing spaces and Urdu punctuation inside it. */
+const URDU_RUN = new RegExp(`([${ARABIC}](?:[${ARABIC}\\s/…’‘]*[${ARABIC}])?)`, 'g');
+
+/** Wraps Urdu runs in <bdi> so they keep their own right-to-left order inside English sentences. */
+function WithUrdu({ text }: { text: string }) {
+  if (!/[\u0600-\u06FF]/.test(text)) return <>{text}</>;
+  return <>{text.split(URDU_RUN).map((part, i) => i % 2 ? <bdi key={i} lang="ur" className="urdu-text">{part}</bdi> : <Fragment key={i}>{part}</Fragment>)}</>;
+}
+
+/** Renders **bold** inside note text, and isolates any Urdu text. */
 export function Rich({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return <>{parts.map((part, index) => part.startsWith('**') && part.endsWith('**') ? <strong key={index}>{part.slice(2, -2)}</strong> : <Fragment key={index}>{part}</Fragment>)}</>;
+  return <>{parts.map((part, index) => part.startsWith('**') && part.endsWith('**') ? <strong key={index}><WithUrdu text={part.slice(2, -2)} /></strong> : <WithUrdu key={index} text={part} />)}</>;
 }
 
 function Block({ block }: { block: NoteBlock }) {
@@ -25,7 +44,7 @@ function Block({ block }: { block: NoteBlock }) {
     case 'formula':
       return <div className="note-box note-formula"><div className="note-label"><Sigma size={13} /> {block.title ?? 'Key formulas'}{block.given && <span className="ml-auto rounded-full border border-current px-2 py-0.5 text-[9px]">Given in exam</span>}</div><ul className="space-y-1">{block.items.map((item, i) => <li key={i}><Rich text={item} /></li>)}</ul></div>;
     case 'example':
-      return <div className="note-box note-example"><div className="note-label"><PenLine size={13} /> {block.title ?? 'Worked example'}</div><p className="font-medium"><Rich text={block.question} /></p><ol className="ml-5 mt-3 list-decimal space-y-1 text-[0.95rem] text-muted-foreground">{block.steps.map((step, i) => <li key={i}><Rich text={step} /></li>)}</ol><p className="mt-3 font-semibold">Answer: <Rich text={block.answer} /></p></div>;
+      return <div className="note-box note-example"><div className="note-label"><PenLine size={13} /> {block.title ?? 'Worked example'}</div><p className="font-medium"><Rich text={block.question} /></p><ol className="ml-5 mt-3 list-decimal space-y-1 text-[0.95rem] text-muted-foreground">{block.steps.map((step, i) => <li key={i}><Rich text={step} /></li>)}</ol><p className="mt-3 font-semibold">Answer: <bdi><Rich text={block.answer} /></bdi></p></div>;
     case 'tip':
       return <div className="note-box note-tip"><div className="note-label"><Lightbulb size={13} /> Exam tip</div><p><Rich text={block.text} /></p></div>;
     case 'mistake':
@@ -35,17 +54,17 @@ function Block({ block }: { block: NoteBlock }) {
     case 'interactive':
       return <InteractiveBlock widget={block.widget} />;
     case 'table':
-      return <div>{block.title && <h3 className="mb-2 text-base font-semibold">{block.title}</h3>}<div className="overflow-x-auto"><table className="note-table"><thead><tr>{block.header.map((h, i) => <th key={i}>{h}</th>)}</tr></thead><tbody>{block.rows.map((row, r) => <tr key={r}>{row.map((cell, i) => <td key={i}><Rich text={cell} /></td>)}</tr>)}</tbody></table></div></div>;
+      return <div>{block.title && <h3 className="mb-2 text-base font-semibold"><Rich text={block.title} /></h3>}<div className="overflow-x-auto"><table className="note-table"><thead><tr>{block.header.map((h, i) => <th key={i} dir="auto"><Rich text={h} /></th>)}</tr></thead><tbody>{block.rows.map((row, r) => <tr key={r}>{row.map((cell, i) => <td key={i} dir="auto"><Rich text={cell} /></td>)}</tr>)}</tbody></table></div></div>;
   }
 }
 
 function blockText(block: NoteBlock): string {
   switch (block.kind) {
     case 'text': case 'tip': case 'mistake': return block.text;
-    case 'points': case 'formula': return block.items.join(' ');
+    case 'points': case 'formula': return `${block.title ?? ''} ${block.items.join(' ')}`;
     case 'example': return `${block.question} ${block.steps.join(' ')} ${block.answer}`;
-    case 'table': return block.rows.flat().join(' ');
-    case 'diagram': return block.caption ?? '';
+    case 'table': return `${block.title ?? ''} ${block.header.join(' ')} ${block.rows.flat().join(' ')}`;
+    case 'diagram': return `${block.caption ?? ''} ${block.spec.kind === 'code' ? block.spec.lines.join(' ') : block.spec.kind === 'table' ? block.spec.rows.flat().join(' ') : ''}`;
     case 'interactive': return block.title ?? '';
   }
 }
@@ -54,16 +73,49 @@ function SubjectTabs({ active, hrefFor }: { active: string; hrefFor: (id: string
   return <div className="mb-6 flex flex-wrap gap-2" role="tablist">{NOTE_SUBJECTS.map((id) => { const s = subjectById.get(id)!; return <Link key={id} href={hrefFor(id)} role="tab" aria-selected={active === id} data-testid={`tab-subject-${id}`} className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${active === id ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground hover:text-foreground'}`}>{s.name} <span className="font-mono text-[10px] opacity-70">{s.code}</span></Link>; })}</div>;
 }
 
+/** Lower-case, strip ** markers, and fold away Urdu/Arabic diacritics so searches are forgiving. */
+const normalise = (value: string) => value.toLowerCase().replace(/\*\*/g, '').replace(/[\u064B-\u065F\u0670]/g, '');
+const noteText = (note: RevisionNote) => normalise(`${note.title} ${note.summary} ${note.ref} ${note.blocks.map(blockText).join(' ')}`);
+
+interface SearchHit { note: RevisionNote; score: number; snippet?: string }
+
+function searchNotes(notes: RevisionNote[], term: string): SearchHit[] {
+  const tokens = normalise(term).split(/\s+/).filter(Boolean);
+  if (!tokens.length) return [];
+  const hits: SearchHit[] = [];
+  for (const note of notes) {
+    const body = noteText(note);
+    if (!tokens.every((token) => body.includes(token))) continue;
+    const title = normalise(note.title);
+    const summary = normalise(note.summary);
+    const score = tokens.reduce((sum, token) => sum + (title.includes(token) ? 10 : summary.includes(token) ? 4 : 1), 0);
+    let snippet: string | undefined;
+    if (!tokens.some((token) => title.includes(token) || summary.includes(token))) {
+      const raw = note.blocks.map(blockText).join(' · ').replace(/\*\*/g, '');
+      const at = normalise(raw).indexOf(tokens[0]);
+      if (at >= 0) snippet = `${at > 50 ? '…' : ''}${raw.slice(Math.max(0, at - 50), at + 90).trim()}…`;
+    }
+    hits.push({ note, score, snippet });
+  }
+  return hits.sort((a, b) => b.score - a.score);
+}
+
 export function NotesIndexPage() {
   const query = new URLSearchParams(useSearch());
   const subjectId = NOTE_SUBJECTS.includes(query.get('subject') as typeof NOTE_SUBJECTS[number]) ? query.get('subject')! : 'maths';
+  // Keyed by subject so the search box and open sections reset whenever the tab changes.
+  return <NotesIndex key={subjectId} subjectId={subjectId} />;
+}
+
+function NotesIndex({ subjectId }: { subjectId: string }) {
   const progress = useStudyProgress();
   const [search, setSearch] = useState('');
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const notes = notesForSubject(subjectId);
   const topics = topicsBySubject(subjectId).map((topic) => ({ topic, notes: notes.filter((note) => note.topicId === topic.id) })).filter((group) => group.notes.length);
-  const term = search.trim().toLowerCase();
-  const matches = term ? notes.filter((note) => `${note.title} ${note.summary} ${note.blocks.map(blockText).join(' ')}`.toLowerCase().includes(term)) : [];
+  const term = search.trim();
+  const matches = useMemo(() => searchNotes(notes, term), [notes, term]);
+  const elsewhere = useMemo(() => term ? NOTE_SUBJECTS.filter((id) => id !== subjectId).flatMap((id) => searchNotes(notesForSubject(id), term)).sort((a, b) => b.score - a.score).slice(0, 6) : [], [subjectId, term]);
   const readCount = notes.filter((note) => progress.notesRead[note.id]).length;
   const subject = subjectById.get(subjectId)!;
 
@@ -71,10 +123,19 @@ export function NotesIndexPage() {
     <header className="mb-8"><p className="mono-font mb-3 text-[10px] uppercase tracking-[.2em] text-muted-foreground">Revision notes</p><h1 className="display-font text-4xl leading-tight tracking-[-.02em] md:text-5xl">Learn it, then test it.</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Notes for every topic, set out in syllabus order, with exam tips, common mistakes and worked examples. Everything is readable right here, and each note links to questions on the same topic.</p></header>
     <SubjectTabs active={subjectId} hrefFor={(id) => `/notes?subject=${id}`} />
     <div className="mb-6 grid gap-3 md:grid-cols-[1fr_auto]">
-      <label className="relative block"><Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={`Search ${subject.name} notes, e.g. "surds" or "bounds"`} className="glass-input pl-11" data-testid="input-notes-search" /></label>
+      <label className="relative block"><Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" /><input type="search" value={search} onChange={(e) => setSearch(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setSearch(''); }} placeholder={`Search ${subject.name} notes, e.g. ${SEARCH_EXAMPLES[subjectId] ?? '"key words"'}`} aria-label={`Search ${subject.name} notes`} className="glass-input search-input" data-testid="input-notes-search" />{search && <button type="button" onClick={() => setSearch('')} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground" data-testid="button-clear-search"><X size={15} /></button>}</label>
       <div className="glass-card flex items-center gap-4 px-5 py-3" data-testid="status-notes-progress"><ListChecks size={18} className="text-primary" /><div><p className="text-sm font-semibold">{readCount} of {notes.length} read</p><div className="mt-1 h-1.5 w-40 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${notes.length ? (readCount / notes.length) * 100 : 0}%` }} /></div></div></div>
     </div>
-    {term ? <div className="glass-card divide-y divide-border overflow-hidden" data-testid="list-notes-search">{matches.map((note) => <NoteRow key={note.id} note={note} read={Boolean(progress.notesRead[note.id])} />)}{matches.length === 0 && <p className="p-6 text-sm text-muted-foreground">No notes match “{search}”.</p>}</div>
+    {term ? <div className="space-y-6">
+        <div>
+          <p className="mb-2 text-xs font-semibold text-muted-foreground" data-testid="text-search-count">{matches.length} {subject.name} {matches.length === 1 ? 'note' : 'notes'} match “{term}”</p>
+          <div className="glass-card divide-y divide-border overflow-hidden" data-testid="list-notes-search">{matches.map((hit) => <NoteRow key={hit.note.id} note={hit.note} snippet={hit.snippet} read={Boolean(progress.notesRead[hit.note.id])} />)}{matches.length === 0 && <p className="p-6 text-sm text-muted-foreground">Nothing in {subject.name} matches “{term}”.{elsewhere.length ? ' It does appear in other subjects:' : ' Try a shorter or different word.'}</p>}</div>
+        </div>
+        {elsewhere.length > 0 && <div data-testid="list-notes-search-elsewhere">
+          <p className="mb-2 text-xs font-semibold text-muted-foreground">In other subjects</p>
+          <div className="glass-card divide-y divide-border overflow-hidden">{elsewhere.map((hit) => <NoteRow key={hit.note.id} note={hit.note} snippet={hit.snippet} read={Boolean(progress.notesRead[hit.note.id])} subjectLabel={subjectById.get(hit.note.subjectId)?.name} />)}</div>
+        </div>}
+      </div>
       : <div className="space-y-3" data-testid="list-note-topics">{topics.map(({ topic, notes: topicNotes }, index) => {
         const done = topicNotes.filter((note) => progress.notesRead[note.id]).length;
         const isOpen = open[topic.id] ?? index === 0;
@@ -82,7 +143,7 @@ export function NotesIndexPage() {
         return <section key={topic.id} className="glass-card overflow-hidden" data-testid={`section-topic-${topic.id}`}>
           <button onClick={() => setOpen((s) => ({ ...s, [topic.id]: !isOpen }))} className="flex w-full items-center gap-4 px-5 py-4 text-left" aria-expanded={isOpen}>
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent font-mono text-sm font-semibold text-accent-foreground">{index + 1}</span>
-            <span className="min-w-0 flex-1"><span className="block font-semibold">{topic.name}</span><span className="text-xs text-muted-foreground">{done}/{topicNotes.length} notes read{questionCount ? ` · ${questionCount} questions` : ''}</span></span>
+            <span className="min-w-0 flex-1"><span className="block font-semibold">{topic.name}</span><span className="text-xs text-muted-foreground">{done}/{topicNotes.length} {topicNotes.length === 1 ? 'note' : 'notes'} read{questionCount ? ` · ${questionCount} questions` : ''}</span></span>
             {done === topicNotes.length && <CheckCircle2 size={18} className="text-primary" />}
             <ChevronDown size={18} className={`shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
           </button>
@@ -92,11 +153,11 @@ export function NotesIndexPage() {
   </div>;
 }
 
-function NoteRow({ note, read }: { note: RevisionNote; read: boolean }) {
+function NoteRow({ note, read, snippet, subjectLabel }: { note: RevisionNote; read: boolean; snippet?: string; subjectLabel?: string }) {
   return <Link href={`/notes/${note.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-muted/60" data-testid={`link-note-${note.id}`}>
     {read ? <CheckCircle2 size={17} className="shrink-0 text-primary" /> : <Circle size={17} className="shrink-0 text-muted-foreground/50" />}
-    <span className="w-14 shrink-0 font-mono text-xs text-muted-foreground">{note.ref}</span>
-    <span className="min-w-0 flex-1"><span className="block text-sm font-medium">{note.title}</span><span className="block truncate text-xs text-muted-foreground">{note.summary}</span></span>
+    <span className="w-14 shrink-0 font-mono text-[11px] leading-tight text-muted-foreground sm:w-20">{note.ref}</span>
+    <span className="min-w-0 flex-1"><span className="block text-sm font-medium">{subjectLabel && <span className="mr-2 rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">{subjectLabel}</span>}{note.title}</span><span className="block truncate text-xs text-muted-foreground"><WithUrdu text={snippet ?? note.summary} /></span></span>
     <ChevronRight size={16} className="shrink-0 text-muted-foreground" />
   </Link>;
 }
@@ -119,12 +180,13 @@ export function NotePage() {
   const isRead = Boolean(progress.notesRead[note.id]);
   const questionCount = questionsForTopic(note.subjectId, note.topicId).length;
   const hasFlashcards = subject.category === 'conceptual';
+  const isLanguage = subject.category === 'language';
 
   return <div className="page-in grid gap-8 lg:grid-cols-[250px_1fr]">
     <aside className="hidden lg:block"><div className="sticky top-24"><Link href={`/notes?subject=${subject.id}`} className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-foreground"><ArrowLeft size={14} /> {subject.name} notes</Link><p className="mono-font mb-2 text-[10px] uppercase tracking-[.16em] text-muted-foreground">{topic.name}</p><nav className="space-y-0.5">{inTopic.map((n) => <Link key={n.id} href={`/notes/${n.id}`} className={`flex items-start gap-2 rounded-lg px-3 py-2 text-sm ${n.id === note.id ? 'bg-accent font-semibold text-accent-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}>{progress.notesRead[n.id] ? <Check size={14} className="mt-1 shrink-0 text-primary" /> : <span className="mt-1 w-3.5 shrink-0" />}<span><span className="font-mono text-[10px]">{n.ref}</span> {n.title}</span></Link>)}</nav></div></aside>
     <article className="min-w-0 max-w-3xl" data-testid={`article-note-${note.id}`}>
       <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground"><Link href="/notes" className="hover:text-foreground">Revision notes</Link><ChevronRight size={12} /><Link href={`/notes?subject=${subject.id}`} className="hover:text-foreground">{subject.name} {subject.code}</Link><ChevronRight size={12} /><span>{topic.name}</span></nav>
-      <p className="mono-font text-[10px] uppercase tracking-[.18em] text-primary">Syllabus {note.ref}</p>
+      <p className="mono-font text-[10px] uppercase tracking-[.18em] text-primary">{isLanguage ? 'In the exam' : 'Syllabus'} {note.ref}</p>
       <h1 className="display-font mt-2 text-3xl leading-tight tracking-[-.02em] md:text-4xl">{note.title}</h1>
       <p className="mt-3 text-muted-foreground">{note.summary}</p>
       {simple && <section className="note-box note-simple mt-8" data-testid="section-explained-simply"><div className="note-label"><Smile size={13} /> Explained simply</div><div className="space-y-3 text-[1.02rem] leading-relaxed">{simple.paragraphs.map((para, i) => <p key={i}><Rich text={para} /></p>)}</div></section>}
@@ -137,9 +199,10 @@ export function NotePage() {
       <div className="note-body mt-4 space-y-5">{note.blocks.map((block, i) => <Block key={i} block={block} />)}</div>
       <div className="mt-10 glass-card p-5 md:p-6" data-testid="section-note-actions">
         <button onClick={() => setNoteRead(note.id, !isRead)} data-testid="button-mark-read" className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold sm:w-auto ${isRead ? 'border-primary bg-accent text-accent-foreground' : 'border-primary bg-primary text-primary-foreground'}`}>{isRead ? <><CheckCircle2 size={16} /> Read — tap to undo</> : <><Check size={16} /> Mark as read</>}</button>
-        {(questionCount > 0 || hasFlashcards) && <div className="mt-5 border-t border-border pt-5"><p className="mb-3 text-sm font-semibold">Now test yourself on {topic.name.toLowerCase()}</p><div className="flex flex-wrap gap-2">
+        {(questionCount > 0 || hasFlashcards || isLanguage) && <div className="mt-5 border-t border-border pt-5"><p className="mb-3 text-sm font-semibold">Now test yourself on {topic.name.toLowerCase()}</p><div className="flex flex-wrap gap-2">
           {questionCount > 0 && <Link href={`/questions?topic=${note.subjectId}.${note.topicId}`} className="glass-button" data-testid="link-note-questions"><PenLine size={15} /> {questionCount} exam-style questions</Link>}
           {hasFlashcards && <Link href={`/review?subject=${note.subjectId}&topic=${note.topicId}`} className="glass-button" data-testid="link-note-flashcards"><BrainCircuit size={15} /> Recall flashcards</Link>}
+          {isLanguage && <Link href={`/language?subject=${note.subjectId}`} className="glass-button" data-testid="link-note-language"><Languages size={15} /> {subject.name} practice</Link>}
         </div></div>}
       </div>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">

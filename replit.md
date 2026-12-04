@@ -30,7 +30,7 @@ Study Sprint is an O-level revision coach with spaced concept reviews, weak-topi
 - `artifacts/api-server/src/routes/study.ts` — HTTP handlers (database I/O only).
 - `lib/study-core/src/` — shared by server and browser: `service.ts` (every API operation as a pure function), `progress.ts` (mastery, daily queue, streak, study-time, labels), content in `catalog.ts`, `cards.ts`, `language.ts`, `past-papers.ts`.
 - `artifacts/study-sprint/src/local-api/` — standalone mode: answers `/api` in the browser using `study-core`, stores progress in localStorage, backup/restore.
-- `lib/study-core/src/notes/` — revision notes (maths per 4024 syllabus point; one per topic for physics, chemistry, CS). `src/questions.ts` — worksheet questions with worked answers; add new worksheets as a `QuestionSet` plus questions. Notes read and question self-marks are stored client-side (`artifacts/study-sprint/src/lib/study-progress.ts`).
+- `lib/study-core/src/notes/` — revision notes: `maths.ts` (per 4024 syllabus point), `physics.ts`, `chemistry.ts`, `computer-science.ts` (per syllabus subtopic; the first note of each topic keeps the old `<subject>-<topicId>` id), `languages.ts` (English 1123 and Urdu 3248 exam technique). `src/questions.ts` — worksheet questions with worked answers; add new worksheets as a `QuestionSet` plus questions. Notes read and question self-marks are stored client-side (`artifacts/study-sprint/src/lib/study-progress.ts`).
 - `.github/workflows/pages.yml` — publishes the standalone build to GitHub Pages (https://mocacad.github.io/StudySprint/) on every push to main.
 - `lib/db/src/schema/` — `reviewProgress` (current schedule per card), `studyEvents` (review_events, language_attempts history), `studentDefinition`.
 
@@ -71,7 +71,7 @@ Run `pnpm --filter @workspace/db run push` after pulling schema changes (the pos
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
 
 ## Explained simply, videos, My papers
-- `lib/study-core/src/notes/simple.ts`: plain-language explanation and lecture video links for every note (`simpleByNoteId`). Video links are verified topic pages or YouTube search URLs for a named teacher plus topic.
+- `lib/study-core/src/notes/simple.ts` (+ `simple-sciences.ts`, `simple-languages.ts`, helpers in `video-links.ts`): plain-language explanation and lecture video links for every note (`simpleByNoteId`). Every note id must have an entry. Video links are verified topic pages or YouTube search URLs for a named teacher plus topic.
 - `artifacts/study-sprint/src/pages/papers.tsx` (`/papers`, `/papers/:id`): student-supplied exam PDFs stored in IndexedDB (`lib/paper-store.ts`), rendered with pdf.js (`lib/pdf.ts`, loaded lazily). Page marks come from `[n]` brackets; self-marks use the shared `partScores` store with id `paper:<id>` and label `p<page>`.
 - School/Cambridge papers are deliberately not committed while the repository is public.
 

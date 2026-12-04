@@ -8,41 +8,14 @@
  * A link with kind "page" goes to a verified topic page; kind "search" opens YouTube search
  * for that teacher + topic, so the link never breaks or points to the wrong video.
  */
-export interface LectureVideo {
-  channel: string;
-  label: string;
-  url: string;
-  kind: "page" | "search";
-}
+import { chemistryEntries, computerScienceEntries, physicsEntries } from "./simple-sciences";
+import { englishEntries, urduEntries } from "./simple-languages";
+import { mathsVideos, page, type Entry, type SimpleExplanation } from "./video-links";
 
-export interface SimpleExplanation {
-  noteId: string;
-  /** Short paragraphs; **bold** is supported. */
-  paragraphs: string[];
-  videos: LectureVideo[];
-}
+export type { LectureVideo, SimpleExplanation } from "./video-links";
 
-const yt = (channel: string, query: string): LectureVideo => ({
-  channel,
-  label: `${channel}: ${query}`,
-  url: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${channel} ${query}`)}`,
-  kind: "search",
-});
-const page = (channel: string, label: string, url: string): LectureVideo => ({ channel, label, url, kind: "page" });
 
-const mathsVideos = (topic: string) => [yt("Corbettmaths", topic), yt("zainematics", `${topic} O Level 4024`), yt("Maths Genie", topic)];
-const physicsVideos = (topic: string) => [yt("Cognito", `${topic} physics`), yt("FuseSchool", `${topic} physics`), yt("Cambridge in 5 minutes", `${topic} physics`)];
-const chemistryVideos = (topic: string) => [yt("Cognito", `${topic} chemistry`), yt("FuseSchool", `${topic} chemistry`), yt("Cambridge in 5 minutes", `${topic} chemistry`)];
-const CND = "https://craigndave.org/cambridge-igcse-0478-0984-videos/";
-const csVideos = (topic: string, section: string) => [
-  page("Craig'n'Dave", `Cambridge IGCSE/O Level CS videos, section ${section}`, CND),
-  yt("Craig n Dave", `Cambridge IGCSE ${topic}`),
-  yt("Computer Science Tutor", `IGCSE ${topic}`),
-];
-
-type Entry = [noteId: string, videos: LectureVideo[], paragraphs: string[]];
-
-const entries: Entry[] = [
+const mathsEntries: Entry[] = [
   // ─────────────────────────── Maths 4024 ───────────────────────────
   ["maths-types-of-number", mathsVideos("HCF and LCM prime factors"), [
     "Think of numbers as families. **Integers** are whole numbers (…, −2, −1, 0, 1, 2, …). **Prime** numbers have exactly two factors: 1 and themselves (2, 3, 5, 7, 11…). 1 is NOT prime because it only has one factor.",
@@ -305,143 +278,9 @@ const entries: Entry[] = [
     "In a histogram the **area** of each bar shows the frequency, so bars can have different widths. Height = **frequency density** = frequency ÷ class width.",
     "Reading one back: frequency = density × width.",
   ]],
-
-  // ─────────────────────────── Physics 5054 ───────────────────────────
-  ["physics-motion", physicsVideos("forces motion momentum"), [
-    "Forces are pushes and pulls. If forces balance, an object keeps doing what it was doing (still, or same speed). If they don't, it speeds up, slows down or turns: **F = ma**.",
-    "Mass is how much stuff (kg); weight is gravity's pull on it (N). W = mg.",
-    "Energy is never lost, only moved around — a falling ball swaps gravitational energy for kinetic energy. Power is how fast energy is moved (J per second = W).",
-  ]],
-  ["physics-thermal", physicsVideos("specific heat capacity latent heat particle model"), [
-    "Hotter means particles move faster. Solids vibrate in place, liquids slide past each other, gases zoom about.",
-    "Specific heat capacity = how stubborn a material is about warming up. Water is very stubborn, which is why the sea stays cool on hot days. ΔE = mcΔθ.",
-    "When something melts or boils, the temperature stays flat — energy goes into breaking bonds, not speeding particles up (that's latent heat).",
-  ]],
-  ["physics-waves", physicsVideos("waves refraction EM spectrum"), [
-    "Waves carry energy without carrying stuff along. Wave speed = frequency × wavelength.",
-    "Refraction is a wave changing speed in a new material, which bends it — like a car veering when one wheel hits sand.",
-    "EM spectrum order (long to short wavelength): Radio, Micro, Infrared, Visible, UV, X-ray, Gamma — \"Raging Martians Invaded Venus Using X-ray Guns\".",
-  ]],
-  ["physics-electrical-quantities", physicsVideos("current voltage resistance"), [
-    "Think of a circuit as water in pipes: **current** is the flow, **voltage** is the push, **resistance** is how narrow the pipe is. V = IR.",
-    "Power = how fast energy is used: P = IV. Energy = power × time.",
-  ]],
-  ["physics-electric-circuits", physicsVideos("series parallel circuits"), [
-    "**Series** = one path: same current everywhere, the voltage gets shared. **Parallel** = several paths: same voltage on each branch, the current splits.",
-    "Adding resistors in parallel makes the total resistance SMALLER — more lanes for traffic.",
-    "Fuses melt if the current gets too big; the earth wire gives fault current a safe path.",
-  ]],
-  ["physics-electromagnetic-effects", physicsVideos("motor effect electromagnetic induction transformers"), [
-    "A current makes a magnetic field. Put a current-carrying wire in a magnet's field and it gets pushed — that's the motor effect.",
-    "Move a magnet near a coil and you make a voltage — that's how generators work. More turns, stronger magnet, faster movement = more voltage.",
-    "Transformers change voltage with turns: Vp/Vs = Np/Ns. Power stations step voltage up so less energy is wasted in cables.",
-  ]],
-  ["physics-nuclear-physics", physicsVideos("radioactivity half-life alpha beta gamma"), [
-    "Unstable nuclei calm down by spitting out radiation. **Alpha** = big and slow, stopped by paper. **Beta** = fast electron, stopped by aluminium. **Gamma** = EM wave, reduced by thick lead.",
-    "**Half-life** = time for half the nuclei to decay. After each half-life, halve the amount: 80 → 40 → 20 → 10.",
-  ]],
-  ["physics-space-physics", physicsVideos("solar system stars life cycle"), [
-    "Gravity holds orbits together. Planets orbit the Sun; moons orbit planets.",
-    "Stars are born in dust clouds, live by fusing hydrogen, and end as white dwarfs (small stars) or supernovae → neutron stars/black holes (big ones). Redshift of distant galaxies tells us the universe is expanding.",
-  ]],
-
-  // ─────────────────────────── Chemistry 5070 ───────────────────────────
-  ["chemistry-particulate-nature", chemistryVideos("states of matter diffusion"), [
-    "Everything is made of tiny particles always moving. Heat them and they move more, until they break free of each other (melting, then boiling).",
-    "Diffusion is particles spreading out from crowded to empty areas — like perfume filling a room. Lighter particles diffuse faster.",
-  ]],
-  ["chemistry-atoms-elements-compounds", chemistryVideos("atomic structure ionic covalent bonding"), [
-    "An atom is a tiny nucleus (protons + neutrons) with electrons in shells around it. Atoms want full outer shells.",
-    "**Ionic bonding**: a metal GIVES electrons to a non-metal; opposite charges stick. **Covalent bonding**: non-metals SHARE electrons.",
-    "Ionic compounds: high melting points, conduct when melted or dissolved. Simple covalent: low melting points, don't conduct.",
-  ]],
-  ["chemistry-stoichiometry", chemistryVideos("moles calculations"), [
-    "A **mole** is just a chemist's \"dozen\" — a fixed huge number of particles. Moles = mass ÷ Mr.",
-    "Every moles question: 1) change what you're given into moles, 2) use the balanced equation's ratio, 3) change back into what's asked (mass, volume, concentration).",
-    "Gas at room temperature: 1 mole = 24 dm³. Concentration = moles ÷ volume in dm³.",
-  ]],
-  ["chemistry-electricity-chemistry", chemistryVideos("electrolysis"), [
-    "Electrolysis uses electricity to split a compound. It must be melted or dissolved so the ions can move.",
-    "Positive ions go to the negative electrode (cathode); negative ions go to the positive electrode (anode). \"PANIC\": Positive Anode, Negative Is Cathode.",
-  ]],
-  ["chemistry-chemical-energetics", chemistryVideos("exothermic endothermic energy profiles"), [
-    "**Exothermic** reactions give out heat (surroundings get hotter, e.g. burning). **Endothermic** take heat in (surroundings get colder).",
-    "Breaking bonds costs energy; making bonds releases it. If making releases more than breaking costs, it's exothermic.",
-  ]],
-  ["chemistry-chemical-reactions", chemistryVideos("rates of reaction collision theory equilibrium"), [
-    "Reactions happen when particles **collide hard enough**. Anything that makes more or harder collisions speeds it up: higher temperature, concentration, pressure, surface area, or a catalyst.",
-    "Reversible reactions reach equilibrium — both directions running at the same speed. Change the conditions and the equilibrium shifts to oppose the change.",
-  ]],
-  ["chemistry-acids-bases-salts", chemistryVideos("acids bases salts preparation"), [
-    "Acids release H⁺ ions (pH below 7); alkalis release OH⁻ (pH above 7). Acid + base → salt + water — neutralisation.",
-    "Name the salt from the acid: hydrochloric → chloride, sulfuric → sulfate, nitric → nitrate.",
-  ]],
-  ["chemistry-periodic-table", chemistryVideos("periodic table groups trends"), [
-    "Columns are **groups** (same number of outer electrons, so similar reactions). Rows are **periods**.",
-    "Group I metals get MORE reactive going down; Group VII halogens get LESS reactive going down. Noble gases (Group VIII) have full shells, so they're unreactive.",
-  ]],
-  ["chemistry-metals", chemistryVideos("reactivity series extraction of metals"), [
-    "The reactivity series is a league table. A more reactive metal kicks a less reactive one out of its compound (displacement).",
-    "Metals below carbon are extracted by heating with carbon; metals above carbon need electrolysis.",
-  ]],
-  ["chemistry-air-water", chemistryVideos("air pollution water treatment"), [
-    "Air is about 78% nitrogen, 21% oxygen. Pollutants like CO, SO₂ and NOx come mostly from burning fuels.",
-    "Greenhouse gases (CO₂, methane) trap heat. Water is treated by filtering then adding chlorine to kill microbes.",
-  ]],
-  ["chemistry-organic", chemistryVideos("alkanes alkenes alcohols"), [
-    "Organic chemistry = carbon chains. Families are named by length: meth 1, eth 2, prop 3, but 4.",
-    "**Alkanes** (single bonds) are saturated and fairly unreactive. **Alkenes** (a C=C double bond) decolourise bromine water — that's the test.",
-  ]],
-  ["chemistry-experimental-techniques", chemistryVideos("separation techniques tests for ions"), [
-    "Pick the separation by what you want: insoluble solid from liquid → filter; dissolved solid → crystallise; liquids with different boiling points → distil; dyes → chromatography.",
-    "Learn the tests as pairs: CO₂ turns limewater milky; H₂ gives a squeaky pop; O₂ relights a glowing splint.",
-  ]],
-
-  // ─────────────────────────── Computer Science 2210 ───────────────────────────
-  ["cs-data-representation", csVideos("binary hexadecimal data representation", "01"), [
-    "Computers only understand on/off, so everything is stored as **binary** (0s and 1s). Each place is worth double the one to its right: 128, 64, 32, 16, 8, 4, 2, 1.",
-    "**Hexadecimal** is a shorthand for binary: one hex digit = 4 bits. It's easier for humans to read (colour codes, MAC addresses).",
-    "File size = bits per sample/pixel × number of samples/pixels. Divide by 8 for bytes.",
-  ]],
-  ["cs-data-transmission", csVideos("packet switching error detection", "02"), [
-    "Data is chopped into **packets**, each with a header (where it's going, its number), sent separately, and reassembled at the end.",
-    "Errors are caught with parity bits, checksums and echo checks; ARQ resends anything that arrives damaged.",
-    "Encryption scrambles data so only someone with the key can read it.",
-  ]],
-  ["cs-hardware", [page("Craig'n'Dave", "Section 3 Hardware (16 videos)", "https://craigndave.org/video-categories/cambridge-igcse-0984-0478-3-hardware/"), yt("Craig n Dave", "Cambridge IGCSE fetch decode execute"), yt("Computer Science Tutor", "IGCSE hardware CPU")], [
-    "The CPU is the kitchen chef: it **fetches** an instruction from memory, **decodes** what it means, and **executes** it, again and again (the FDE cycle).",
-    "Faster CPU = higher clock speed, more cores, bigger cache. RAM is short-term working memory (lost when off); ROM keeps start-up instructions.",
-  ]],
-  ["cs-software", csVideos("operating systems compilers interpreters", "04"), [
-    "System software runs the computer (operating system); application software does jobs for the user.",
-    "A **compiler** translates the whole program at once into a file you can run; an **interpreter** translates line by line and stops at the first error — handy while writing code.",
-  ]],
-  ["cs-internet", csVideos("internet world wide web URL HTTPS", "05"), [
-    "The **internet** is the network of connected computers; the **World Wide Web** is the web pages you reach through it.",
-    "Typing a URL: the browser asks a DNS server for the IP address, then requests the page from that web server. HTTPS means the connection is encrypted.",
-  ]],
-  ["cs-emerging-tech", csVideos("robotics artificial intelligence automated systems", "06"), [
-    "Automated systems use **sensors → microprocessor → actuators**: sense something, decide, then act (like a greenhouse opening a window when it's hot).",
-    "AI systems learn from data or follow a knowledge base with rules to make decisions.",
-  ]],
-  ["cs-algorithms", csVideos("algorithms pseudocode trace tables", "07"), [
-    "An algorithm is a recipe: clear steps in order. Decomposition = break the problem into smaller parts.",
-    "**Trace tables** are how you test: one column per variable, go line by line and write each new value.",
-    "Linear search checks each item in turn; bubble sort swaps neighbours until the list stops changing.",
-  ]],
-  ["cs-programming", csVideos("programming constructs pseudocode", "08"), [
-    "Every program is built from three ideas: **sequence** (in order), **selection** (IF/CASE — choosing), **iteration** (loops — repeating).",
-    "FOR loops repeat a set number of times; WHILE checks first; REPEAT…UNTIL runs at least once.",
-  ]],
-  ["cs-databases", csVideos("databases SQL", "09"), [
-    "A database table is a spreadsheet with rules: each row is a **record**, each column a **field**. The **primary key** is a field unique for every record.",
-    "SQL reads like English: SELECT fields FROM table WHERE condition ORDER BY field.",
-  ]],
-  ["cs-boolean-logic", csVideos("logic gates truth tables", "10"), [
-    "Logic gates are tiny decision makers. **AND**: both inputs on. **OR**: at least one on. **NOT**: flips it. **NAND/NOR**: the opposite of AND/OR. **XOR**: exactly one on.",
-    "Truth tables list every input combination — with 3 inputs there are 8 rows. Count in binary down the inputs so you don't miss one.",
-  ]],
 ];
+
+const entries: Entry[] = [...mathsEntries, ...physicsEntries, ...chemistryEntries, ...computerScienceEntries, ...englishEntries, ...urduEntries];
 
 export const simpleExplanations: SimpleExplanation[] = entries.map(([noteId, videos, paragraphs]) => ({ noteId, videos, paragraphs }));
 export const simpleByNoteId = new Map(simpleExplanations.map((entry) => [entry.noteId, entry]));

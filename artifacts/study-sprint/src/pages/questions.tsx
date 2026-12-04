@@ -14,8 +14,10 @@ import {
   type QuestionDifficulty,
 } from '@workspace/study-core';
 import { clearScores, partKey, setPartScore, useStudyProgress, type StudyProgress } from '@/lib/study-progress';
-import { NOTE_SUBJECTS, Rich } from './notes';
+import { Rich } from './notes';
 import { Diagram } from '@/components/diagram';
+
+const QUESTION_SUBJECTS = ['maths', 'physics', 'chemistry', 'computer-science'] as const;
 
 const DIFFICULTY_LABEL: Record<QuestionDifficulty, string> = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 
@@ -46,12 +48,12 @@ export function QuestionsPage() {
 function QuestionsHome() {
   const progress = useStudyProgress();
   const query = new URLSearchParams(useSearch());
-  const subjectId = NOTE_SUBJECTS.includes(query.get('subject') as typeof NOTE_SUBJECTS[number]) ? query.get('subject')! : 'maths';
+  const subjectId = QUESTION_SUBJECTS.includes(query.get('subject') as typeof QUESTION_SUBJECTS[number]) ? query.get('subject')! : 'maths';
   const mathsTopics = topicsBySubject(subjectId).map((topic) => ({ topic, questions: questionsForTopic(subjectId, topic.id) })).filter((g) => g.questions.length);
   const subjectName = subjectById.get(subjectId)?.name ?? '';
   return <div className="page-in">
     <header className="mb-8"><p className="mono-font mb-3 text-[10px] uppercase tracking-[.2em] text-muted-foreground">Topic questions</p><h1 className="display-font text-4xl leading-tight tracking-[-.02em] md:text-5xl">Practise like it's the exam.</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Work each question on paper, then reveal the worked answer and mark yourself honestly. Your scores show where to go back to the notes.</p></header>
-    <div className="mb-8 flex flex-wrap gap-2" role="tablist">{NOTE_SUBJECTS.map((id) => <Link key={id} href={`/questions?subject=${id}`} role="tab" aria-selected={subjectId === id} data-testid={`tab-questions-${id}`} className={`rounded-full border px-4 py-2 text-sm font-semibold ${subjectId === id ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:bg-muted'}`}>{subjectById.get(id)?.name} <span className="ml-1 font-normal opacity-70">{questionsForSubjectCount(id)}</span></Link>)}</div>
+    <div className="mb-8 flex flex-wrap gap-2" role="tablist">{QUESTION_SUBJECTS.map((id) => <Link key={id} href={`/questions?subject=${id}`} role="tab" aria-selected={subjectId === id} data-testid={`tab-questions-${id}`} className={`rounded-full border px-4 py-2 text-sm font-semibold ${subjectId === id ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:bg-muted'}`}>{subjectById.get(id)?.name} <span className="ml-1 font-normal opacity-70">{questionsForSubjectCount(id)}</span></Link>)}</div>
     <h2 className="mb-3 text-lg font-semibold">{subjectId === 'maths' ? 'Your worksheets and drills' : 'Question sets'}</h2>
     <div className="mb-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="list-question-sets">{questionSets.filter((set) => set.subjectId === subjectId).map((set) => {
       const questions = questionsInSet(set.id);

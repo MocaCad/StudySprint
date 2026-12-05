@@ -18,7 +18,7 @@ export type { LectureVideo, SimpleExplanation } from "./video-links";
 const mathsEntries: Entry[] = [
   // ─────────────────────────── Maths 4024 ───────────────────────────
   ["maths-types-of-number", mathsVideos("HCF and LCM prime factors"), [
-    "Think of numbers as families. **Integers** are whole numbers (…, −2, −1, 0, 1, 2, …). **Prime** numbers have exactly two factors: 1 and themselves (2, 3, 5, 7, 11…). 1 is NOT prime because it only has one factor.",
+    "Think of numbers as families. **Integers** are whole numbers ⟦(…, −2, −1, 0, 1, 2, …)⟧. **Prime** numbers have exactly two factors: 1 and themselves (2, 3, 5, 7, 11…). 1 is NOT prime because it only has one factor.",
     "**Factors** go *into* a number (factors of 12: 1, 2, 3, 4, 6, 12). **Multiples** come *out of* a number's times table (multiples of 12: 12, 24, 36…). Easy way to remember: factors are few, multiples are many.",
     "To find HCF and LCM fast, break both numbers into primes (a factor tree), then draw a Venn diagram. The middle (shared primes) multiplied together = **HCF**. Everything in the whole diagram multiplied = **LCM**.",
     "Bigger families contain the smaller ones, like boxes inside boxes: natural numbers sit inside the integers, the integers sit inside the **rational** numbers (anything you can write as a fraction, including recurring decimals), and rational plus **irrational** (⟦√2, π⟧: decimals that go on forever with no pattern) make the **real** numbers. Always simplify first: ⟦√36 = 6⟧ is rational.",
@@ -39,8 +39,8 @@ const mathsEntries: Entry[] = [
     "⟦n(A)⟧ means \"how many are in A\" — it is a count, not the list.",
   ]],
   ["maths-powers-roots", mathsVideos("squares cubes roots"), [
-    "Squaring means a number times itself ⟦(5² = 25)⟧ — picture a square tile pattern 5 by 5. Cubing means three times ⟦(2³ = 8)⟧ — picture a 2×2×2 cube.",
-    "A **square root** undoes squaring: ⟦√49 = 7⟧ because 7 × 7 = 49. A **cube root** undoes cubing: ⟦∛27 = 3⟧.",
+    "Squaring means a number times itself ⟦(5² = 25)⟧ — picture a square tile pattern 5 by 5. Cubing means three times ⟦(2³ = 8)⟧ — picture a ⟦2×2×2⟧ cube.",
+    "A **square root** undoes squaring: ⟦√49 = 7⟧ because ⟦7 × 7 = 49⟧. A **cube root** undoes cubing: ⟦∛27 = 3⟧.",
     "Learn the squares up to ⟦15²⟧ and cubes ⟦1³⟧ to ⟦5³⟧ and ⟦10³⟧ by heart — non-calculator papers lean on them constantly.",
   ]],
   ["maths-fractions-decimals", mathsVideos("fractions decimals percentages recurring decimals to fractions"), [
@@ -49,8 +49,8 @@ const mathsEntries: Entry[] = [
     "Recurring decimal to fraction, the simple way: call it x. Multiply by 10 (one repeating digit) or 100 (two repeating digits) so the repeating parts line up. Subtract to kill the repeating tail, then divide. Example: ⟦x = 0.444…⟧, ⟦10x = 4.444…⟧, so ⟦9x = 4⟧ and ⟦x = 4/9⟧.",
   ]],
   ["maths-ordering-operations", mathsVideos("BIDMAS negative numbers ordering"), [
-    "**BIDMAS** is the queue order: Brackets, Indices, then Division and Multiplication (left to right), then Addition and Subtraction (left to right). 3 + 4 × 2 = 11, not 14.",
-    "Negative numbers: think of a thermometer. Going from −3 to 5 is a rise of 8. Two negatives multiplied or divided make a positive; different signs make a negative.",
+    "**BIDMAS** is the queue order: Brackets, Indices, then Division and Multiplication (left to right), then Addition and Subtraction (left to right). ⟦3 + 4 × 2 = 11⟧, not 14.",
+    "Negative numbers: think of a thermometer. Going from ⟦−3⟧ to 5 is a rise of 8. Two negatives multiplied or divided make a positive; different signs make a negative.",
     "To order mixed numbers (fractions, decimals, %), turn them all into decimals first, then line them up.",
   ]],
   ["maths-indices-1", mathsVideos("laws of indices negative fractional"), [
@@ -65,7 +65,7 @@ const mathsEntries: Entry[] = [
     "**Adding/subtracting**: you cannot just add the powers. Make the powers the same first (or write both as ordinary numbers), then add. ⟦(6 × 10⁷) + (4 × 10⁶) = 60 000 000 + 4 000 000 = 64 000 000⟧ = **⟦6.4 × 10⁷⟧**.",
   ]],
   ["maths-estimation", mathsVideos("estimation significant figures"), [
-    "To estimate, round every number to **1 significant figure** first, then do the easy sum. 48.7 × 0.312 ≈ 50 × 0.3 = 15.",
+    "To estimate, round every number to **1 significant figure** first, then do the easy sum. ⟦48.7 × 0.312 ≈ 50 × 0.3 = 15⟧.",
     "Significant figures start at the first non-zero digit. 0.004 82 to 2 s.f. is 0.0048. Decimal places count after the point only.",
     "Examiners want to see the rounded numbers written down — the working is where the marks are.",
   ]],
@@ -75,29 +75,29 @@ const mathsEntries: Entry[] = [
   ]],
   ["maths-ratio", mathsVideos("ratio sharing"), [
     "A ratio compares parts, like a recipe: 2 : 3 means for every 2 cups of one thing there are 3 of the other.",
-    "Sharing £40 in the ratio 2 : 3? Add the parts (5), find one part (40 ÷ 5 = 8), then multiply: 16 and 24. That three-step method works for every sharing question.",
+    "Sharing £40 in the ratio 2 : 3? Add the parts (5), find one part ⟦(40 ÷ 5 = 8)⟧, then multiply: 16 and 24. That three-step method works for every sharing question.",
     "Simplify ratios like fractions — divide both sides by the same number. Make units the same first (cm with cm).",
   ]],
   ["maths-rates", mathsVideos("speed distance time"), [
     "A rate is \"how much per one\" — km per hour, dollars per kg. Speed = distance ÷ time. Cover the one you want in the D/S×T triangle to see the formula.",
-    "**Average speed = total distance ÷ total time** — never average the two speeds. Change minutes to hours by dividing by 60 (45 min = 0.75 h).",
+    "**Average speed = total distance ÷ total time** — never average the two speeds. Change minutes to hours by dividing by 60 ⟦(45 min = 0.75 h)⟧.",
   ]],
   ["maths-percentages", mathsVideos("percentages compound interest reverse percentages"), [
     "The power move is the **multiplier**. Increase by 15% → × 1.15. Decrease by 15% → × 0.85. Then any percentage question is just one multiplication.",
-    "**Compound interest** is the multiplier repeated: amount = start × (multiplier)ⁿ. **Simple interest** is the same amount every year: P × r × t ÷ 100.",
-    "**Reverse percentage** (find the original): divide by the multiplier, don't subtract the percentage. A price after a 20% rise is $72 → original = 72 ÷ 1.2 = $60.",
-    "Percentage change = change ÷ ORIGINAL × 100.",
+    "**Compound interest** is the multiplier repeated: amount = start × (multiplier)ⁿ. **Simple interest** is the same amount every year: ⟦P × r × t ÷ 100⟧.",
+    "**Reverse percentage** (find the original): divide by the multiplier, don't subtract the percentage. A price after a 20% rise is $72 → original = ⟦72 ÷ 1.2 = $60⟧.",
+    "Percentage change = change ⟦÷ ORIGINAL × 100⟧.",
   ]],
   ["maths-finance", mathsVideos("profit and loss percentage wages overtime"), [
     "Think like a shopkeeper. **Cost price** is what you paid, **selling price** is what you got. The difference is your profit (or loss).",
-    "Percentage profit always compares the profit with what you **paid** (the cost price): profit ÷ cost × 100. Bought for $50, sold for $60 → $10 profit → ⟦10/50 = 20%⟧.",
-    "Going backwards (find the cost price from the selling price) is a reverse percentage: a 20% profit means selling price = cost × 1.2, so cost = selling ÷ 1.2.",
+    "Percentage profit always compares the profit with what you **paid** (the cost price): ⟦(profit/cost) × 100⟧. Bought for $50, sold for $60 → $10 profit → ⟦(10/50) × 100 = 20%⟧.",
+    "Going backwards (find the cost price from the selling price) is a reverse percentage: a 20% profit means selling price = ⟦cost × 1.2⟧, so cost = ⟦selling ÷ 1.2⟧.",
     "Wages: hours × rate. \"Time and a half\" means the overtime rate is 1.5 times the normal rate. Commission is a percentage of what you sell, added to your basic pay.",
     "Buying on credit: add the deposit and all the instalments, then compare with the cash price. The extra is what credit costs you.",
   ]],
   ["maths-calculator-time-money", mathsVideos("time calculations money conversions"), [
-    "Time is not decimal! 1.5 hours = 1 h 30 min, not 1 h 50 min. To convert 0.35 h to minutes, multiply by 60 (21 min).",
-    "For currency, write the rate as a sentence: $1 = 280 rupees. Going to rupees → multiply; going back to dollars → divide.",
+    "Time is not decimal! ⟦1.5 hours = 1 h 30 min⟧, not 1 h 50 min. To convert 0.35 h to minutes, multiply by 60 (21 min).",
+    "For currency, write the rate as a sentence: ⟦$1 = 280 rupees⟧. Going to rupees → multiply; going back to dollars → divide.",
     "Calculator: put brackets round tops and bottoms of fractions, and write down the full display before rounding.",
   ]],
   ["maths-exponential", mathsVideos("exponential growth and decay"), [
@@ -180,7 +180,7 @@ const mathsEntries: Entry[] = [
   ]],
   ["maths-similarity", mathsVideos("similar shapes area and volume scale factor"), [
     "Similar shapes are zoomed copies — same angles, sides all multiplied by the same **scale factor k**.",
-    "Areas scale by **⟦k²⟧** and volumes by **⟦k³⟧**. If lengths double, area is 4× and volume is 8×.",
+    "Areas scale by **⟦k²⟧** and volumes by **⟦k³⟧**. If lengths double, area is ⟦4⟧ × and volume is 8×.",
     "Going backwards: area factor → square-root it to get k; volume factor → cube-root it.",
   ]],
   ["maths-symmetry", mathsVideos("line symmetry rotational symmetry"), [
@@ -190,7 +190,7 @@ const mathsEntries: Entry[] = [
   ["maths-angles", mathsVideos("angles in polygons parallel lines"), [
     "The core facts: angles on a line = 180°, round a point = 360°, in a triangle = 180°.",
     "Parallel lines: **Z-shape → alternate angles equal**, **F-shape → corresponding equal**, **C/U-shape → co-interior add to 180°**.",
-    "Polygons: **exterior angles always total 360°**. Interior + exterior = 180°. For a regular polygon, exterior = 360 ÷ n.",
+    "Polygons: **exterior angles always total 360°**. Interior + exterior = 180°. For a regular polygon, exterior = ⟦360 ÷ n⟧.",
     "Always give a reason in words (\"alternate angles\") — reasons carry marks.",
   ]],
   ["maths-circle-theorems", mathsVideos("circle theorems"), [
@@ -199,15 +199,15 @@ const mathsEntries: Entry[] = [
     "**Cyclic quadrilateral** (all four corners on the circle): opposite angles add to 180°. Two tangents from one point are equal length. Alternate segment: the angle between tangent and chord equals the angle in the opposite segment.",
   ]],
   ["maths-units", mathsVideos("converting units area volume"), [
-    "1 m = 100 cm, but 1 m² = 100 × 100 = 10 000 cm² and 1 m³ = 1 000 000 cm³. Square the factor for area, cube it for volume.",
-    "1 cm³ = 1 ml, 1000 cm³ = 1 litre.",
+    "⟦1 m = 100 cm⟧, but ⟦1 m² = 100 × 100 = 10 000 cm²⟧ and ⟦1 m³ = 1 000 000 cm³⟧. Square the factor for area, cube it for volume.",
+    "⟦1 cm³ = 1 ml⟧, ⟦1000 cm³ = 1 litre⟧.",
   ]],
   ["maths-area-perimeter", mathsVideos("area of trapezium parallelogram"), [
     "Perimeter is the fence around the edge; area is the grass inside.",
-    "Triangle = ⟦½⟧ × base × height (the height must be at 90° to the base). Parallelogram = base × height. Trapezium = ⟦½(a + b)h⟧ — average the parallel sides, times the height.",
+    "⟦Triangle = ½ × base × height⟧ (the height must be at 90° to the base). ⟦Parallelogram = base × height⟧. Trapezium = ⟦½(a + b)h⟧ — average the parallel sides, times the height.",
   ]],
   ["maths-circles-arcs-sectors", mathsVideos("arc length sector area"), [
-    "Circumference = πd, area = ⟦πr²⟧. A **sector** is a pizza slice: it is just a fraction (angle ÷ 360) of the whole circle.",
+    "Circumference = πd, area = ⟦πr²⟧. A **sector** is a pizza slice: it is just a fraction ⟦(angle ÷ 360)⟧ of the whole circle.",
     "Arc length = ⟦(θ/360) × 2πr⟧. Sector area = ⟦(θ/360) × πr²⟧. Sector perimeter = arc + two radii — don't forget the straight edges.",
   ]],
   ["maths-surface-volume", mathsVideos("volume surface area cone sphere prism"), [
@@ -239,7 +239,7 @@ const mathsEntries: Entry[] = [
     "Negative scale factor: the shape flips through the centre and comes out upside-down on the other side.",
   ]],
   ["maths-vectors", mathsVideos("vectors column vectors geometry"), [
-    "A vector is a journey: how far across, how far up. Column vector (3, −2) means 3 right, 2 down.",
+    "A vector is a journey: how far across, how far up. Column vector ⟦(3, −2)⟧ means 3 right, 2 down.",
     "To find a route like AB, go **any way you can** through known vectors: ⟦AB = AO + OB = −a + b⟧. Going against an arrow makes it negative.",
     "Parallel vectors are multiples of each other. Magnitude (length) = Pythagoras on the two components.",
   ]],
@@ -263,7 +263,7 @@ const mathsEntries: Entry[] = [
     "From a frequency table, mean = Σfx ÷ Σf. For grouped data use the midpoint of each group as x — it's an estimate.",
   ]],
   ["maths-charts", mathsVideos("pie charts stem and leaf"), [
-    "Pie charts: each person or item is worth 360 ÷ total degrees. Stem-and-leaf: needs a key and the leaves in order.",
+    "Pie charts: each person or item is worth ⟦360⟧ ÷ total degrees. Stem-and-leaf: needs a key and the leaves in order.",
     "Always read axis labels and scales before reading values.",
   ]],
   ["maths-scatter", mathsVideos("scatter graphs line of best fit correlation"), [

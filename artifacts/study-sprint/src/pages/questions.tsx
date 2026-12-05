@@ -14,7 +14,7 @@ import {
   type QuestionDifficulty,
 } from '@workspace/study-core';
 import { clearScores, partKey, setPartScore, useStudyProgress, type StudyProgress } from '@/lib/study-progress';
-import { Rich } from './notes';
+import { Rich, Working } from './notes';
 import { Diagram } from '@/components/diagram';
 
 const QUESTION_SUBJECTS = ['maths', 'physics', 'chemistry', 'computer-science'] as const;
@@ -124,14 +124,14 @@ function QuestionCard({ question, revealAll, showSet }: { question: PracticeQues
         const isOpen = revealAll || open[key];
         return <div key={key} className={question.parts.length > 1 ? 'border-l-2 border-border pl-4' : ''} data-testid={`part-${question.id}-${p.label || 'main'}`}>
           {p.diagram && <Diagram spec={p.diagram} className="question-diagram" />}
-          <div className="flex gap-3"><p className="flex-1 leading-7">{p.label && <span className="mr-2 font-semibold">({p.label})</span>}<Rich text={p.prompt} /></p><span className="shrink-0 font-mono text-xs text-muted-foreground">[{p.marks}]</span></div>
+          <div className="flex gap-3"><p className="flex-1 leading-8">{p.label && <span className="mr-2 font-semibold">({p.label})</span>}<Rich text={p.prompt} /></p><span className="shrink-0 font-mono text-xs text-muted-foreground">[{p.marks}]</span></div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button onClick={() => setOpen((s) => ({ ...s, [key]: !s[key] }))} className="glass-button px-3 py-1.5 text-xs" data-testid={`button-answer-${question.id}-${p.label || 'main'}`}>{isOpen ? <><EyeOff size={13} /> Hide answer</> : <><Eye size={13} /> Show answer</>}</button>
             {scored !== undefined && <span className="text-xs font-semibold text-primary">You scored {scored}/{p.marks}</span>}
           </div>
           {isOpen && <div className="mt-3 rounded-xl border border-primary/30 bg-accent/40 p-4" data-testid={`answer-${question.id}-${p.label || 'main'}`}>
-            <p className="font-semibold">Answer: <Rich text={p.answer} /></p>
-            {p.working.length > 0 && <ol className="ml-5 mt-2 list-decimal space-y-1 text-sm text-muted-foreground">{p.working.map((step, i) => <li key={i}><Rich text={step} /></li>)}</ol>}
+            <p className="font-semibold leading-8">Answer: <Rich text={p.answer} /></p>
+            {p.working.length > 0 && <Working steps={p.working} />}
             <div className="mt-4 border-t border-border pt-3"><p className="mb-2 text-xs font-semibold">How many marks did you get?</p><div className="flex flex-wrap gap-1.5">{Array.from({ length: p.marks + 1 }, (_, m) => <button key={m} onClick={() => setPartScore(question.id, p.label, scored === m ? null : m)} data-testid={`button-score-${question.id}-${p.label || 'main'}-${m}`} className={`h-9 min-w-9 rounded-lg border px-2 text-sm font-semibold ${scored === m ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card'}`}>{m}</button>)}</div></div>
           </div>}
         </div>;

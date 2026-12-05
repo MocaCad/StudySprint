@@ -2,7 +2,7 @@
 // - API calls always go to the network (never cached), so progress is never stale.
 // - Page navigations are network-first, falling back to the cached app shell when offline.
 // - Built assets (hashed file names) are cache-first.
-const CACHE = 'study-sprint-v7';
+const CACHE = 'study-sprint-v8';
 const SHELL = ['./', './manifest.webmanifest', './favicon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

@@ -54,6 +54,22 @@ export function Rich({ text }: { text: string }) {
   return <>{parts.map((part, index) => part.startsWith('**') && part.endsWith('**') ? <strong key={index}><Inline text={part.slice(2, -2)} /></strong> : <Inline key={index} text={part} />)}</>;
 }
 
+const MATH_ONLY = /^⟦[^⟧]*⟧[.,;]?$/;
+
+/**
+ * Step-by-step working, set out like the formula box: one line per step, with lines that are
+ * pure maths shown at display size and without a trailing full stop (as in a mark scheme).
+ */
+export function Working({ steps, answer }: { steps: string[]; answer?: string }) {
+  return <div className="working" data-testid="working">
+    {steps.map((step, i) => {
+      const mathOnly = MATH_ONLY.test(step.trim());
+      return <div key={i} className={`working-line${mathOnly ? ' is-math' : ''}`}><Rich text={mathOnly ? step.trim().replace(/[.,;]$/, '') : step} /></div>;
+    })}
+    {answer !== undefined && <div className="working-answer"><span className="working-answer-label">Answer</span><span className="working-answer-value"><bdi><Rich text={answer} /></bdi></span></div>}
+  </div>;
+}
+
 /** Plain-text version of content (maths marks removed), for search and previews. */
 export const plainText = (value: string) => value.replace(/[⟦⟧]/g, '').replace(/\*\*/g, '');
 
@@ -66,7 +82,7 @@ function Block({ block }: { block: NoteBlock }) {
     case 'formula':
       return <div className="note-box note-formula"><div className="note-label"><Sigma size={13} /> {block.title ?? 'Key formulas'}{block.given && <span className="ml-auto rounded-full border border-current px-2 py-0.5 text-[9px]">Given in exam</span>}</div><ul className="space-y-1">{block.items.map((item, i) => <li key={i}><Rich text={item} /></li>)}</ul></div>;
     case 'example':
-      return <div className="note-box note-example"><div className="note-label"><PenLine size={13} /> {block.title ? <Rich text={block.title} /> : 'Worked example'}</div><p className="font-medium"><Rich text={block.question} /></p><ol className="ml-5 mt-3 list-decimal space-y-1 text-[0.95rem] text-muted-foreground">{block.steps.map((step, i) => <li key={i}><Rich text={step} /></li>)}</ol><p className="mt-3 font-semibold">Answer: <bdi><Rich text={block.answer} /></bdi></p></div>;
+      return <div className="note-box note-example"><div className="note-label"><PenLine size={13} /> {block.title ? <Rich text={block.title} /> : 'Worked example'}</div><p className="font-medium leading-8"><Rich text={block.question} /></p><Working steps={block.steps} answer={block.answer} /></div>;
     case 'tip':
       return <div className="note-box note-tip"><div className="note-label"><Lightbulb size={13} /> Exam tip</div><p><Rich text={block.text} /></p></div>;
     case 'mistake':
@@ -214,7 +230,7 @@ export function NotePage() {
       {simple && <section className="note-box note-simple mt-8" data-testid="section-explained-simply"><div className="note-label"><Smile size={13} /> Explained simply</div><div className="space-y-3 text-[1.02rem] leading-relaxed">{simple.paragraphs.map((para, i) => <p key={i}><Rich text={para} /></p>)}</div></section>}
       {(embeds.length > 0 || (simple && simple.videos.length > 0)) && <section className="mt-5 glass-card p-5" data-testid="section-videos">
         <p className="mb-3 flex items-center gap-2 text-sm font-semibold"><PlayCircle size={16} className="text-primary" /> Watch the lesson</p>
-        {embeds.length > 0 && <VideoPlayer videos={embeds} channel="Zainematics" />}
+        {embeds.length > 0 && <VideoPlayer key={noteId} videos={embeds} channel="Zainematics" />}
         {simple && simple.videos.length > 0 && <details className={embeds.length ? 'mt-4' : ''} open={embeds.length === 0}><summary className="cursor-pointer text-xs font-semibold text-muted-foreground">{embeds.length ? 'More teachers on YouTube' : 'Lessons on YouTube'}</summary><ul className="mt-2 space-y-2">{simple.videos.map((video, i) => <li key={i}><a href={video.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-lg border border-border px-3 py-2.5 text-sm hover:bg-muted" data-testid={`link-video-${i}`}><Youtube size={16} className="shrink-0 text-red-600" /><span className="min-w-0 flex-1"><span className="block font-semibold">{video.channel}</span><span className="block truncate text-xs text-muted-foreground">{video.kind === 'page' ? video.label : `Search YouTube: ${video.label.slice(video.channel.length + 2)}`}</span></span><ExternalLink size={14} className="shrink-0 text-muted-foreground" /></a></li>)}</ul></details>}
       </section>}
       <h2 className="mt-10 text-lg font-semibold">Exam-level notes</h2>

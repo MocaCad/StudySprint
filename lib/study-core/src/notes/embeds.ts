@@ -56,6 +56,7 @@ const v = {
   nets: { id: "pLHsr5P7Cmg", title: "Mensuration: nets of 3D shapes" },
   trigMensuration: { id: "a4WiV-EP8XU", title: "Paper 2 trigonometry and mensuration" },
   coordinate: { id: "pCQ87WQWaQg", title: "Coordinate geometry" },
+  vectors: { id: "OKmv6psjrIA", title: "Vectors masterclass" },
 } satisfies Record<string, EmbedVideo>;
 
 const arithmetic = full("Arithmetic", 1083);
@@ -87,6 +88,7 @@ export const lectureEmbeds: Record<string, EmbedVideo[]> = {
   "maths-finance": [v.percentages, dailySection],
   "maths-calculator-time-money": [v.dailyMaths, dailySection],
   "maths-exponential": [v.compound],
+  "maths-surds": [arithmetic],
   "maths-algebra-intro": [v.factorisation, expansionSection],
   "maths-algebraic-fractions": [algebraSection],
   "maths-indices-2": [indicesSection],
@@ -115,7 +117,7 @@ export const lectureEmbeds: Record<string, EmbedVideo[]> = {
   "maths-sine-cosine-rules": [v.sineRule, v.cosineRule, v.trigMarathon],
   "maths-trig-3d": [v.trigMensuration, trigSection],
   "maths-transformations": [v.transformations, v.transformations2],
-  "maths-vectors": [],
+  "maths-vectors": [v.vectors],
   "maths-probability-basics": [v.probability1, v.probabilityP1],
   "maths-combined-events": [v.probability2, v.probabilityP1],
   "maths-data-averages": [v.statsMarathon, statsSection],

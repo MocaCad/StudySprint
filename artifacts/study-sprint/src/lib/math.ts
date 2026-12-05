@@ -17,23 +17,24 @@ const SUB: Record<string, string> = { "₀": "0", "₁": "1", "₂": "2", "₃":
 const GREEK: Record<string, string> = { "π": "\\pi", "θ": "\\theta", "α": "\\alpha", "β": "\\beta", "γ": "\\gamma", "δ": "\\delta", "Δ": "\\Delta", "λ": "\\lambda", "μ": "\\mu", "ρ": "\\rho", "σ": "\\sigma", "Σ": "\\Sigma", "φ": "\\phi", "ω": "\\omega", "Ω": "\\Omega", "ε": "\\varepsilon", "ξ": "\\xi", "ℰ": "\\mathscr{E}" };
 const OPS: Record<string, string> = { "+": "+", "−": "-", "-": "-", "–": "-", "×": "\\times", "÷": "\\div", "=": "=", "≠": "\\neq", "<": "<", ">": ">", "≤": "\\leq", "≥": "\\geq", "⩽": "\\leqslant", "⩾": "\\geqslant", "±": "\\pm", "∝": "\\propto", "→": "\\rightarrow", "⇒": "\\Rightarrow", "≈": "\\approx", "≡": "\\equiv", "∩": "\\cap", "∪": "\\cup", "∈": "\\in", "∉": "\\notin", "⊂": "\\subset", "⊆": "\\subseteq", "⊄": "\\not\\subset", ":": ":", "|": "|", "∠": "\\angle", "∥": "\\parallel", "⊥": "\\perp", "·": "\\cdot", "∞": "\\infty", "∅": "\\varnothing", "…": "\\ldots", ",": ",", ";": ";", "!": "!", "{": "\\{", "}": "\\}", "[": "[", "]": "]", "'": "'", "′": "'", "″": "''", "*": "\\times", "&": "\\&" };
 const VULGAR: Record<string, [string, string]> = { "½": ["1", "2"], "⅓": ["1", "3"], "⅔": ["2", "3"], "¼": ["1", "4"], "¾": ["3", "4"], "⅕": ["1", "5"], "⅖": ["2", "5"], "⅗": ["3", "5"], "⅘": ["4", "5"], "⅙": ["1", "6"], "⅚": ["5", "6"], "⅛": ["1", "8"], "⅜": ["3", "8"], "⅝": ["5", "8"], "⅞": ["7", "8"] };
+const UNIT_LETTERS = new Set(["m", "g", "s", "h", "l"]);
 const FUNCTIONS = new Set(["sin", "cos", "tan", "log", "ln", "lg", "exp"]);
 /** Short lower-case runs that are words, not products of variables. */
-const SHORT_WORDS = new Set(["a", "an", "and", "or", "of", "the", "is", "in", "on", "to", "at", "by", "be", "if", "so", "as", "for", "per", "not", "are", "all", "any", "new", "old", "sum", "set", "odd", "add", "one", "two", "six", "ten", "few", "get", "let", "can", "put", "out", "off", "top", "end", "but", "yes", "no", "cm", "mm", "km", "kg", "mg", "ml", "min", "max", "mod", "div", "hcf", "lcm", "cos", "hr", "hrs", "day", "yr", "yrs", "rad", "deg", "tan", "use", "has", "its", "was", "way", "lot", "box", "bag", "pen", "red", "car", "men", "kmh", "mph", "lb", "oz", "ft", "in", "pa", "eg", "ie", "etc", "un", "dp", "sf", "up", "we", "me", "my", "it", "do", "go", "he", "us", "am", "arc", "run", "opp", "hyp", "adj", "rise", "area"]);
+const SHORT_WORDS = new Set(["a", "an", "and", "or", "of", "the", "is", "in", "on", "to", "at", "by", "be", "if", "so", "as", "for", "per", "not", "are", "all", "any", "new", "old", "sum", "set", "odd", "add", "one", "two", "six", "ten", "few", "get", "let", "can", "put", "out", "off", "top", "end", "but", "yes", "no", "cm", "mm", "km", "kg", "mg", "ml", "min", "max", "mod", "div", "hcf", "lcm", "cos", "hr", "hrs", "day", "yr", "yrs", "rad", "deg", "tan", "use", "has", "its", "was", "way", "lot", "box", "bag", "pen", "red", "car", "men", "kmh", "mph", "lb", "oz", "ft", "in", "pa", "eg", "ie", "etc", "un", "dp", "sf", "dm", "up", "we", "me", "my", "it", "do", "go", "he", "us", "am", "arc", "run", "opp", "hyp", "adj", "rise", "area"]);
 /** Upper-case abbreviations that are written upright. */
-const ABBREV = new Set(["HCF", "LCM", "LQ", "UQ", "IQR", "SA", "CSA", "TSA", "LB", "UB", "LHS", "RHS", "CF", "SF", "DP", "SD", "GCD", "USD", "PKR"]);
+const ABBREV = new Set(["HCF", "LCM", "LQ", "UQ", "IQR", "SA", "CSA", "TSA", "LB", "UB", "LHS", "RHS", "CF", "SF", "DP", "SD", "GCD", "USD", "PKR", "SAR", "AED", "NOT", "AND", "OR", "XOR", "NAND", "NOR"]);
 
 type Node =
   | { k: "atom"; tex: string; sp: boolean; group?: string; isFrac?: boolean; word?: boolean }
   | { k: "op"; tex: string; sp: boolean }
   | { k: "slash"; sp: boolean };
 
-export interface MathOptions { frac?: "frac" | "dfrac" }
+export interface MathOptions { /** Render at display size (full-size fractions); powers and subscripts still shrink. Default true. */ display?: boolean }
 
 export function plainToLatex(src: string, opts: MathOptions = {}): string {
   const s = src.trim();
   if (s.startsWith("tex:")) return s.slice(4);
-  const fracCmd = `\\${opts.frac ?? "dfrac"}`;
+  const fracCmd = "\\frac";
   const chars = [...s];
   let i = 0;
 
@@ -84,7 +85,7 @@ export function plainToLatex(src: string, opts: MathOptions = {}): string {
             let v: string;
             if (chars[i] === "(") v = toTex(readGroup("(", ")"));
             else { v = ""; if (chars[i] === "-" || chars[i] === "−") v += chars[i++] === "−" ? "-" : "-"; while (i < chars.length && /[0-9A-Za-z.]/.test(chars[i])) v += chars[i++]; }
-            prev.tex = `{${prev.tex}}^{${v}}`;
+            prev.tex = `{${prev.tex}}^{${v.replace(/\\frac/g, "\\tfrac")}}`; // fractional powers stay readable
           } else if (c === "_") {
             i++;
             let v: string;
@@ -132,7 +133,7 @@ export function plainToLatex(src: string, opts: MathOptions = {}): string {
         const innerNodes = parseSeq(inner);
         const innerTex = serialise(innerNodes);
         const singleFrac = innerNodes.length === 1 && innerNodes[0].k === "atom" && innerNodes[0].isFrac;
-        const big = /\\d?frac|\\sqrt/.test(innerTex);
+        const big = /\\frac/.test(innerTex);
         nodes.push({ k: "atom", tex: big ? `\\left(${innerTex}\\right)` : `(${innerTex})`, sp, group: innerTex, isFrac: false });
         if (singleFrac) (nodes[nodes.length - 1] as { singleFrac?: boolean }).singleFrac = true;
         sp = false; continue;
@@ -163,9 +164,11 @@ export function plainToLatex(src: string, opts: MathOptions = {}): string {
         const before = nodes[nodes.length - 1];
         const attached = !sp && !!before && before.k === "atom" && !before.word; // e.g. 4ac, 2πr, πrl
         let product = false; let word = false;
-        if (run.length === 1) product = true;
+        const afterNumber = sp && !!before && before.k === "atom" && /^[\d.,{}\\]+$/.test(before.tex);
+        if (run.length === 1 && afterNumber && UNIT_LETTERS.has(run) && !/[=+\-−×÷/]/.test(chars[i] ?? "")) word = true; // 3000 g, 3.75 h
+        else if (run.length === 1) product = true;
         else if (isUpper && run.length <= 3 && !ABBREV.has(run)) product = true; // AB, OA, ABC: line segments / points
-        else if (!isUpper && !isLower && run.length <= 3 && !["Mr", "Ms", "Dr", "Rs", "St", "No", "KiB", "MiB", "GiB", "TiB", "PiB", "EiB", "Hz", "kWh"].includes(run)) product = true; // IVt, Pt
+        else if (!isUpper && !isLower && run.length <= 3 && !/^[A-Z][a-z]{2,}$/.test(run) && !["Mr", "Ms", "Dr", "Rs", "St", "No", "KiB", "MiB", "GiB", "TiB", "PiB", "EiB", "Hz", "kWh"].includes(run)) product = true; // IVt, Pt
         else if (isLower && !SHORT_WORDS.has(run) && (attached ? run.length <= 4 : run.length === 2)) product = true; // ac, kx, 4ac, πrl
         else word = true;
         if (product) {
@@ -181,6 +184,7 @@ export function plainToLatex(src: string, opts: MathOptions = {}): string {
           nodes.push({ k: "atom", tex: run, sp, word: true }); sp = false; continue;
         }
       }
+      if (c === "$") { nodes.push({ k: "atom", tex: "\\$", sp }); sp = false; i++; continue; }
       if (c === "%") {
         const prev = nodes[nodes.length - 1];
         if (prev && prev.k === "atom" && !prev.word && !sp) prev.tex += "\\%";
@@ -247,5 +251,6 @@ export function plainToLatex(src: string, opts: MathOptions = {}): string {
 
   function toTex(text: string): string { return serialise(parseSeq(text)); }
 
-  return toTex(s);
+  const tex = toTex(s);
+  return opts.display === false ? tex : `\\displaystyle ${tex}`;
 }

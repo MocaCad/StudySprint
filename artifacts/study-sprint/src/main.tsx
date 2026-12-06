@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import { Capacitor } from '@capacitor/core';
 
 import App from './App';
 import { applyTheme, currentPreferences } from './lib/preferences';
@@ -9,7 +10,7 @@ import './index.css';
 
 applyTheme(currentPreferences().theme);
 // Offline shell for installing as an app. Skipped in development so it never fights Vite's hot reload.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+if (import.meta.env.PROD && 'serviceWorker' in navigator && !Capacitor.isNativePlatform()) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => undefined);
   });

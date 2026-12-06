@@ -7,7 +7,12 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { DesmosPage } from '@/components/desmos';
 import { StudyShell } from '@/components/study-shell';
-import { Dashboard, LanguagePage, ReminderNudge, ReviewPage, SettingsPage, SubjectDetailPage, SubjectsPage } from '@/pages/study-pages';
+import { Dashboard, GameBoot, LanguagePage, ReminderNudge, ReviewPage, SettingsPage, SubjectDetailPage, SubjectsPage } from '@/pages/study-pages';
+import { LearnPage, LessonPage } from '@/pages/learn';
+import { FocusPage } from '@/pages/focus';
+import { HowToLearnPage } from '@/pages/how-to-learn';
+import { CelebrationLayer } from '@/components/celebrate';
+import { AppBoot } from '@/components/app-boot';
 import { PastPapersPage } from '@/pages/past-papers';
 import { NotePage, NotesIndexPage } from '@/pages/notes';
 import { QuestionsPage } from '@/pages/questions';
@@ -28,6 +33,10 @@ function Router() {
       <StudyShell>
         <Switch>
           <Route path="/" component={Dashboard} />
+          <Route path="/learn" component={LearnPage} />
+          <Route path="/lesson" component={LessonPage} />
+          <Route path="/focus" component={FocusPage} />
+          <Route path="/how-to-learn" component={HowToLearnPage} />
           <Route path="/review" component={ReviewPage} />
           <Route path="/subjects" component={SubjectsPage} />
           <Route path="/subjects/:subjectId" component={SubjectDetailPage} />
@@ -59,7 +68,10 @@ function App() {
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
           <Router />
           <ReminderNudge />
+          <GameBoot />
+          <AppBoot />
         </WouterRouter>
+        <CelebrationLayer />
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>

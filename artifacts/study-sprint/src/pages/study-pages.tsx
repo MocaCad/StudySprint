@@ -33,6 +33,10 @@ import { desmos } from '@/components/desmos';
 import { Rich } from './notes';
 import { savePreferences, usePreferences, type DailyGoal, type Theme } from '@/lib/preferences';
 import { partKey, reloadStudyProgress, useStudyProgress } from '@/lib/study-progress';
+import { reconcileStreak, reloadGame, seedStreak, useGame } from '@/lib/gamify';
+import { earn } from '@/components/celebrate';
+import { GamePanel, useGameSummary } from '@/components/game-widgets';
+import { ReminderSettings } from '@/components/reminder-settings';
 import { notesForSubject, questionsInSet, revisionNotes, totalMarks } from '@workspace/study-core';
 import { secondsSince, userTimeZone } from '@/lib/time';
 import { counts as localCounts, exportBackup, importBackup, isStorageWorking } from '@/local-api';
@@ -73,7 +77,7 @@ function useInvalidateProgress() {
   };
 }
 
-function PageTitle({ eyebrow, title, note }: { eyebrow: string; title: ReactNode; note?: string }) {
+export function PageTitle({ eyebrow, title, note }: { eyebrow: string; title: ReactNode; note?: string }) {
   return <header className="mb-9 flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="mono-font mb-3 text-[10px] uppercase tracking-[.2em] text-muted-foreground">{eyebrow}</p><h1 className="display-font text-5xl leading-[.96] tracking-[-.04em] md:text-6xl">{title}</h1>{note && <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">{note}</p>}</div></header>;
 }
 
@@ -103,19 +107,51 @@ let reminderShown = false;
 export function ReminderNudge() {
   const prefs = usePreferences();
   const { toast } = useToast();
+  const { streak, doneToday } = useGameSummary();
   const { data } = useGetStudyOverview(overviewParams, { query: { enabled: prefs.reminders, queryKey: getGetStudyOverviewQueryKey(overviewParams) } });
   useEffect(() => {
     if (!prefs.reminders || reminderShown || !data || data.dueToday === 0) return;
     reminderShown = true;
-    toast({ title: `${plural(data.dueToday, 'review')} waiting`, description: data.streak ? `A short session keeps your ${data.streak}-day streak going.` : 'Ten focused minutes today starts a streak.' });
-  }, [data, prefs.reminders, toast]);
+    toast({ title: `${plural(data.dueToday, 'review')} waiting`, description: streak && !doneToday ? `A short session keeps your ${streak}-day streak going.` : streak ? `${streak}-day streak, safe for today.` : 'Ten focused minutes today starts a streak.' });
+  }, [data, prefs.reminders, toast, streak, doneToday]);
   return null;
+}
+
+/** Keeps the streak honest: spends freezes on missed days and carries over an older flashcard streak once. */
+export function GameBoot() {
+  const game = useGame();
+  const { data } = useGetStudyOverview(overviewParams, { query: { enabled: !game.seeded, queryKey: getGetStudyOverviewQueryKey(overviewParams) } });
+  useEffect(() => {
+    reconcileStreak();
+    const onVisible = () => { if (document.visibilityState === 'visible') reconcileStreak(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, []);
+  useEffect(() => { if (!game.seeded && data) seedStreak(data.streak, data.completedToday > 0); }, [data, game.seeded]);
+  return null;
+}
+
+/** Where to pick up: the first unfinished lesson on the maths path, or weak spots. */
+function ContinueCard() {
+  const { doneToday, goalMet } = useGameSummary();
+  return <div className="continue-card" data-testid="card-continue">
+    <div>
+      <p className="mono-font text-[10px] uppercase tracking-[.18em] opacity-80">{goalMet ? 'Goal done · bonus round' : doneToday ? 'Keep going' : 'Start today'}</p>
+      <h2 className="display-font mt-2 text-3xl leading-tight">{goalMet ? 'One more lesson?' : 'Pick up your path.'}</h2>
+      <p className="mt-2 max-w-sm text-sm opacity-85">Bite-size lessons: fill the gaps in worked solutions, then exam questions. Five minutes counts.</p>
+    </div>
+    <div className="flex flex-wrap gap-2">
+      <Link href="/learn" className="continue-button" data-testid="link-continue-learning">Continue learning <ArrowRight size={16} /></Link>
+      <Link href="/focus" className="continue-button is-ghost" data-testid="link-dashboard-focus"><Timer size={15} /> Focus session</Link>
+    </div>
+  </div>;
 }
 
 // ───────────────────────────── dashboard ─────────────────────────────
 
 export function Dashboard() {
   const prefs = usePreferences();
+  const { streak, doneToday } = useGameSummary();
   const { data, isLoading, isError, refetch } = useGetStudyOverview(overviewParams, { query: { queryKey: getGetStudyOverviewQueryKey(overviewParams) } });
   if (isLoading) return <LoadingBlocks count={5} />;
   if (isError || !data) return <ErrorState onRetry={() => refetch()} />;
@@ -124,8 +160,9 @@ export function Dashboard() {
   const goalProgress = Math.round((data.minutesToday / prefs.dailyGoal) * 100);
   return <div className="page-in">
     <PageTitle eyebrow="Today · O-level revision" title={<>Make the next<br /><span className="text-muted-foreground">idea stick.</span></>} note="A direct view of what is due, what needs attention, and where a focused session will pay off." />
+    <section className="mb-6 grid gap-5 lg:grid-cols-[1.1fr_.9fr]"><ContinueCard /><GamePanel compact /></section>
     <section className="mb-6 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-      <Metric label="Current streak" value={plural(data.streak, 'day')} detail={data.streak ? 'Keep the rhythm' : 'Study today to start one'} icon={Flame} />
+      <Metric label="Current streak" value={plural(streak, 'day')} detail={streak ? (doneToday ? 'Safe for today' : 'Study today to keep it') : 'Study today to start one'} icon={Flame} />
       <Metric label="Due reviews" value={data.dueToday} detail={`${data.completedToday} completed today`} icon={Target} />
       <Metric label="Study time" value={`${data.weeklyMinutes} min`} detail="Last 7 days" icon={Clock3} />
       <Metric label="Overall mastery" value={`${data.overallMastery}%`} detail="Across all six subjects" icon={TrendingUp} />
@@ -205,6 +242,7 @@ export function ReviewPage() {
     if (!card || submit.isPending) return;
     submit.mutate({ data: { cardId: card.id, rating, secondsSpent: secondsSince(shownAt.current) } }, {
       onSuccess: (result) => {
+        earn(2, 'flashcard');
         setLastResult(`${result.message} Next review ${result.nextIntervalLabel}.`);
         setRevealed(false);
         setCompleted((current) => [...current, { id: card.id, rating }]);
@@ -415,6 +453,7 @@ export function SettingsPage() {
     <section className="border border-border bg-card p-6 md:p-8" data-testid="card-name"><div className="flex items-start gap-4"><UserRound size={18} className="mt-1 text-muted-foreground" /><div className="flex-1"><h2 className="text-xl font-semibold">Your name</h2><p className="mt-1 text-sm text-muted-foreground">Shown in the header and sidebar.</p><input value={name} onChange={(e) => { setName(e.target.value); touch(); }} maxLength={40} placeholder="Learner" className="glass-input mt-6" data-testid="input-name" /></div></div></section>
     <section className="border border-border bg-card p-6 md:p-8" data-testid="card-daily-goal"><div className="flex items-start gap-4"><Timer size={18} className="mt-1 text-muted-foreground" /><div className="flex-1"><h2 className="text-xl font-semibold">Daily study goal</h2><p className="mt-1 text-sm text-muted-foreground">Tracked on the Today page from the time you spend on each question.</p><div className="mt-6 grid grid-cols-3 gap-2">{([15, 25, 40] as const).map((value) => <button key={value} onClick={() => { setGoal(value); touch(); }} data-testid={`button-goal-${value}`} className={`border py-3 text-sm font-semibold ${goal === value ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card'}`}>{value} min</button>)}</div></div></div></section>
     <section className="border border-border bg-card p-6 md:p-8" data-testid="card-reminders"><div className="flex items-start gap-4"><Moon size={18} className="mt-1 text-muted-foreground" /><div className="flex-1"><h2 className="text-xl font-semibold">Gentle reminders</h2><p className="mt-1 text-sm text-muted-foreground">A nudge when you open Study Sprint and reviews are waiting.</p><button onClick={() => { setReminders(!reminders); touch(); }} data-testid="button-toggle-reminders" aria-pressed={reminders} className={`mt-6 flex w-full items-center justify-between border px-4 py-3 text-left ${reminders ? 'border-primary bg-muted' : 'border-border'}`}><span className="text-sm font-semibold">{reminders ? 'Reminders are on' : 'Reminders are off'}</span><span className={`relative h-6 w-11 ${reminders ? 'bg-primary' : 'bg-muted'}`}><span className={`absolute top-1 h-4 w-4 bg-card transition-transform ${reminders ? 'translate-x-6' : 'translate-x-1'}`} /></span></button></div></div></section>
+    <ReminderSettings />
     <section className="border border-border bg-card p-6 md:p-8" data-testid="card-theme"><div className="flex items-start gap-4"><Sun size={18} className="mt-1 text-muted-foreground" /><div className="flex-1"><h2 className="text-xl font-semibold">Appearance</h2><p className="mt-1 text-sm text-muted-foreground">Light is easier for long reading sessions; dark is gentler at night.</p><div className="mt-6 grid grid-cols-2 gap-2">{(['light', 'dark'] as const).map((value) => <button key={value} onClick={() => { setTheme(value); touch(); }} data-testid={`button-theme-${value}`} className={`border py-3 text-sm font-semibold capitalize ${theme === value ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card'}`}>{value}</button>)}</div></div></div></section>
     <button onClick={save} disabled={!dirty && status !== 'idle'} data-testid="button-save-preferences" className="inline-flex items-center gap-2 border border-primary bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-60"><Check size={16} /> {status === 'idle' || dirty ? 'Save preferences' : `Saved · ${goal} minutes`}</button>
     {status === 'saved' && !dirty && <p className="text-xs text-muted-foreground" data-testid="status-preferences-saved">Saved on this device.</p>}
@@ -444,6 +483,7 @@ function BackupSection() {
     try {
       importBackup(await file.text());
       reloadStudyProgress();
+      reloadGame();
       await queryClient.invalidateQueries();
       setMessage('Backup restored.');
     } catch (error) {

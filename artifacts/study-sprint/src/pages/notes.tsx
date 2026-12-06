@@ -9,6 +9,7 @@ import { setNoteRead, useStudyProgress } from '@/lib/study-progress';
 import { Diagram } from '@/components/diagram';
 import { InteractiveBlock } from '@/components/interactive';
 import { VideoPlayer } from '@/components/video-player';
+import { LearnWithAI } from '@/components/ai-prompts';
 
 export const NOTE_SUBJECTS = ['maths', 'physics', 'chemistry', 'computer-science', 'english', 'urdu'] as const;
 
@@ -243,6 +244,7 @@ export function NotePage() {
           {isLanguage && <Link href={`/language?subject=${note.subjectId}`} className="glass-button" data-testid="link-note-language"><Languages size={15} /> {subject.name} practice</Link>}
         </div></div>}
       </div>
+      <div className="mt-6"><LearnWithAI context={{ subject: subject.name, code: subject.code, topic: note.title.toLowerCase() === topic.name.toLowerCase() ? topic.name : `${note.title} (${topic.name})` }} /></div>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {prev ? <Link href={`/notes/${prev.id}`} className="glass-card flex items-center gap-3 p-4 text-sm hover:ring-1 hover:ring-primary" data-testid="link-prev-note"><ArrowLeft size={16} className="shrink-0" /><span className="min-w-0"><span className="block text-xs text-muted-foreground">Previous</span><span className="block truncate font-semibold">{prev.ref} {prev.title}</span></span></Link> : <span />}
         {next && <Link href={`/notes/${next.id}`} className="glass-card flex items-center justify-end gap-3 p-4 text-right text-sm hover:ring-1 hover:ring-primary" data-testid="link-next-note"><span className="min-w-0"><span className="block text-xs text-muted-foreground">Next</span><span className="block truncate font-semibold">{next.ref} {next.title}</span></span><ArrowRight size={16} className="shrink-0" /></Link>}

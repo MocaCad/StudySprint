@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Study Sprint</string>
+    <string name="title_activity_main">Study Sprint</string>
+    <string name="package_name">com.mocacad.studysprint</string>
+    <string name="custom_url_scheme">com.mocacad.studysprint</string>
+    <string name="widget_day_streak">day streak</string>
+    <string name="widget_status_start">One lesson today starts a streak</string>
+    <string name="widget_next_default">Pick a lesson on your path</string>
+    <string name="widget_button">Start a lesson</string>
+    <string name="widget_description">Your streak, today\'s XP and the next lesson</string>
+</resources>

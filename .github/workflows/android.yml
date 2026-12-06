@@ -1,0 +1,102 @@
+# Builds the Android app (Capacitor: the standalone web app + native reminders + streak widget)
+# and publishes it as the latest GitHub release, so this link always gets the newest APK:
+# https://github.com/MocaCad/StudySprint/releases/latest/download/StudySprint.apk
+name: Build Android app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'artifacts/study-sprint/**'
+      - 'lib/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      APP: artifacts/study-sprint
+    steps:
+      # actions/checkout can't clone repositories that use SHA-256 object IDs (this one does).
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth 1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build the web app for the native shell
+        run: pnpm --filter @workspace/study-sprint run build:native
+        env:
+          NODE_ENV: production
+          PORT: "5173"
+          BASE_PATH: /
+      - name: Copy web app and plugins into the Android project
+        working-directory: ${{ env.APP }}
+        run: npx cap sync android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Android SDK packages
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          # A private key from repository secrets if one is set; otherwise the public update key in the
+          # repo, which keeps the signature the same between builds so updates install over the app.
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "ANDROID_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          else
+            echo "ANDROID_KEYSTORE_PATH=$GITHUB_WORKSPACE/$APP/android/app/update-key.keystore" >> "$GITHUB_ENV"
+            echo "ANDROID_KEYSTORE_PASSWORD=android" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_PASSWORD=android" >> "$GITHUB_ENV"
+          fi
+          echo "ANDROID_KEY_ALIAS=studysprint" >> "$GITHUB_ENV"
+      - name: Build APK
+        working-directory: ${{ env.APP }}/android
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+          APP_VERSION_NAME: 1.${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/StudySprint.apk"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.run_number }}
+        run: |
+          gh release create "app-$N" StudySprint.apk -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "Study Sprint for Android (build $N)" \
+            --notes "Install: download StudySprint.apk on the tablet, open it, and allow installs from this source when asked. Updates install over the previous version and keep your progress."
+          # keep the three newest builds
+          gh release list -R "$GITHUB_REPOSITORY" --limit 50 --json tagName --jq '.[].tagName' | grep '^app-' | tail -n +4 | while read -r tag; do
+            gh release delete "$tag" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          done

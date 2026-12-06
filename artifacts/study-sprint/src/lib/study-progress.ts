@@ -1,4 +1,7 @@
 import { useSyncExternalStore } from 'react';
+import { practiceQuestions } from '@workspace/study-core';
+import { earn } from '@/components/celebrate';
+import { recordAnswer } from './gamify';
 
 /**
  * Notes read and self-marked question scores. Stored on this device (localStorage) in both
@@ -42,6 +45,8 @@ function commit(next: StudyProgress) {
   listeners.forEach((listener) => listener());
 }
 
+export const getStudyProgress = () => current;
+
 export function reloadStudyProgress() {
   current = read();
   listeners.forEach((listener) => listener());
@@ -61,6 +66,7 @@ export function useStudyProgress(): StudyProgress {
 export const partKey = (questionId: string, label: string) => `${questionId}:${label || '-'}`;
 
 export function setNoteRead(noteId: string, isRead: boolean) {
+  if (isRead && !current.notesRead[noteId]) earn(5, 'note');
   const notesRead = { ...current.notesRead };
   if (isRead) notesRead[noteId] = new Date().toISOString();
   else delete notesRead[noteId];
@@ -68,6 +74,12 @@ export function setNoteRead(noteId: string, isRead: boolean) {
 }
 
 export function setPartScore(questionId: string, label: string, score: number | null) {
+  if (score !== null && current.partScores[partKey(questionId, label)] === undefined) {
+    earn(2, 'question');
+    const question = practiceQuestions.find((q) => q.id === questionId);
+    const part = question?.parts.find((p) => p.label === label);
+    if (question && part) recordAnswer(question.subjectId, question.topicId, score / part.marks >= 0.5);
+  }
   const partScores = { ...current.partScores };
   if (score === null) delete partScores[partKey(questionId, label)];
   else partScores[partKey(questionId, label)] = score;

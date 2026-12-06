@@ -1,4 +1,5 @@
-import { PanelLeftClose, PanelLeftOpen, BookOpen, BrainCircuit, Calculator, ChevronRight, CircleUserRound, FileText, FolderLock, LayoutDashboard, Library, PenLine, Settings2, Target, Languages } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen, BookOpen, BrainCircuit, Calculator, ChevronRight, CircleUserRound, FileText, FolderLock, LayoutDashboard, Library, Lightbulb, PenLine, Route, Settings2, Target, Timer, Languages } from 'lucide-react';
+import { GameChip } from '@/components/game-widgets';
 import { DesmosPanel, desmos, useDesmos } from '@/components/desmos';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
@@ -7,6 +8,7 @@ import { todayLabel } from '@/lib/time';
 
 const navItems = [
   { href: '/', label: 'Today', short: 'Today', icon: LayoutDashboard, mobile: true },
+  { href: '/learn', label: 'Learn', short: 'Learn', icon: Route, mobile: true },
   { href: '/notes', label: 'Revision notes', short: 'Notes', icon: Library, mobile: true },
   { href: '/questions', label: 'Topic questions', short: 'Questions', icon: PenLine, mobile: true },
   { href: '/review', label: 'Flashcards', short: 'Flashcards', icon: BrainCircuit, mobile: true },
@@ -14,9 +16,11 @@ const navItems = [
   { href: '/language', label: 'Language lab', short: 'Language', icon: Languages, mobile: true },
   { href: '/past-papers', label: 'Past papers', short: 'Papers', icon: FileText, mobile: false },
   { href: '/papers', label: 'My papers', short: 'My papers', icon: FolderLock, mobile: false },
+  { href: '/focus', label: 'Focus', short: 'Focus', icon: Timer, mobile: false },
+  { href: '/how-to-learn', label: 'How to learn', short: 'Method', icon: Lightbulb, mobile: false },
 ];
 
-const isActive = (href: string, location: string) => (href === '/' ? location === '/' : location === href || location.startsWith(`${href}/`) || location.startsWith(`${href}?`));
+const isActive = (href: string, location: string) => (href === '/' ? location === '/' : location === href || location.startsWith(`${href}/`) || location.startsWith(`${href}?`) || (href === '/learn' && location.startsWith('/lesson')));
 const slug = (label: string) => label.toLowerCase().replaceAll(' ', '-');
 
 const SIDEBAR_KEY = 'study-sprint:sidebar-collapsed';
@@ -68,13 +72,14 @@ export function StudyShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
       <div className={`transition-[padding] duration-200 ${collapsed ? 'md:pl-[76px]' : 'md:pl-[248px]'} ${desmosOpen ? 'lg:pr-[var(--desmos-width)]' : ''}`}>
-        <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between gap-3 border-b border-border/70 bg-background/85 px-5 backdrop-blur-md md:px-10">
+        <header className="app-header sticky top-0 z-30 flex h-[72px] items-center justify-between gap-3 border-b border-border/70 bg-background/85 px-5 backdrop-blur-md md:px-10">
           <div className="min-w-0"><p className="mono-font truncate text-[9px] uppercase tracking-[.2em] text-muted-foreground">{todayLabel()}</p><p className="mt-1 truncate text-sm text-foreground/75">{prefs.name.trim() ? `Make the next idea stick, ${prefs.name.trim()}.` : 'Make the next idea stick.'}</p></div>
           <div className="flex shrink-0 items-center gap-2">
+            <GameChip />
             <button type="button" onClick={() => desmos.toggle()} aria-label="Desmos calculator" data-testid="button-header-desmos" className={`flex h-10 w-10 items-center justify-center rounded-full border border-border md:hidden ${desmosOpen ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}><Calculator size={17} /></button>
             <Link href="/papers" aria-label="My papers" data-testid="button-header-papers" className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground md:hidden"><FolderLock size={17} /></Link>
             <Link href="/settings" aria-label="Preferences" data-testid="button-header-settings" className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground md:hidden"><Settings2 size={16} /></Link>
-            <Link href="/questions" data-testid="button-header-review" className="flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition-transform hover:scale-[1.02]"><PenLine size={15} /> Practise</Link>
+            <Link href="/learn" data-testid="button-header-review" className="flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition-transform hover:scale-[1.02]"><Route size={15} /> <span className="hidden sm:inline">Lesson</span></Link>
           </div>
         </header>
         <main className="mx-auto max-w-[1240px] px-5 pb-28 pt-8 md:px-10 md:py-10">{children}</main>

@@ -82,11 +82,11 @@ const attemptsFor = (subjectId: string, mode: LanguageMode) => data.attempts.fil
 export const isStorageWorking = () => storageWorks;
 
 const STUDY_PROGRESS_KEY = 'study-sprint:study-progress:v1';
+const GAME_KEY = 'study-sprint:game:v1';
+const readJson = (key: string): unknown => { try { return JSON.parse(window.localStorage.getItem(key) ?? 'null'); } catch { return null; } };
 
 export function exportBackup(): string {
-  let studyProgress: unknown = null;
-  try { studyProgress = JSON.parse(window.localStorage.getItem(STUDY_PROGRESS_KEY) ?? 'null'); } catch { studyProgress = null; }
-  return JSON.stringify({ format: FORMAT, version: 1, exportedAt: new Date().toISOString(), ...data, studyProgress }, null, 2);
+  return JSON.stringify({ format: FORMAT, version: 1, exportedAt: new Date().toISOString(), ...data, studyProgress: readJson(STUDY_PROGRESS_KEY), game: readJson(GAME_KEY) }, null, 2);
 }
 
 /** Replaces all local progress with a backup file's contents. Throws if the file isn't a Study Sprint backup. */
@@ -98,6 +98,10 @@ export function importBackup(text: string) {
   const extra = (parsed as { studyProgress?: unknown }).studyProgress;
   if (extra && typeof extra === 'object') {
     try { window.localStorage.setItem(STUDY_PROGRESS_KEY, JSON.stringify(extra)); } catch { /* storage blocked */ }
+  }
+  const game = (parsed as { game?: unknown }).game;
+  if (game && typeof game === 'object') {
+    try { window.localStorage.setItem(GAME_KEY, JSON.stringify(game)); } catch { /* storage blocked */ }
   }
 }
 

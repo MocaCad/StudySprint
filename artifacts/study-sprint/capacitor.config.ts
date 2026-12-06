@@ -1,12 +1,15 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
-// Optional: wrap the built web app as an Android/iOS app with Capacitor.
-// Requires `@capacitor/cli` and `@capacitor/core` to be installed, and the API server
-// to be deployed somewhere the device can reach (set it with setBaseUrl in main.tsx).
+// Android app: the same standalone web app, built with base "/" into dist/native
+// (pnpm run build:native), plus native reminders and a home-screen streak widget.
 const config: CapacitorConfig = {
-  appId: 'com.studysprint.app',
+  appId: 'com.mocacad.studysprint',
   appName: 'Study Sprint',
-  webDir: 'dist/public',
+  webDir: 'dist/native',
+  android: { allowMixedContent: false },
+  plugins: {
+    LocalNotifications: { smallIcon: 'ic_stat_notify', iconColor: '#1d8a7e' },
+  },
 };
 
 export default config;

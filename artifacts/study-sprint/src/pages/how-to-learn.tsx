@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ExternalLink, PlayCircle, ShieldBan } from 'lucide-react';
 import { Link } from 'wouter';
 import { LearnWithAI } from '@/components/ai-prompts';
+import { playVideo } from '@/components/video-overlay';
 import { PageTitle } from './study-pages';
 
 interface Video { id: string; title: string; channel: string }
@@ -30,7 +31,7 @@ const STEPS: { title: string; body: string; link?: { href: string; label: string
 const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 function VideoCard({ v, big = false }: { v: Video; big?: boolean }) {
-  return <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer" className={`video-card ${big ? 'is-big' : ''}`} data-testid={`video-${v.id}`}>
+  return <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer" onClick={(e) => { if (playVideo(e.currentTarget.href)) e.preventDefault(); }} className={`video-card ${big ? 'is-big' : ''}`} data-testid={`video-${v.id}`}>
     <span className="video-card-thumb"><img src={thumb(v.id)} alt="" loading="lazy" /><PlayCircle size={big ? 40 : 28} /></span>
     <span className="video-card-text"><strong>{v.title}</strong><span>{v.channel} · YouTube <ExternalLink size={11} /></span></span>
   </a>;

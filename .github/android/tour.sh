@@ -39,6 +39,9 @@ open "/how-to-learn?open-external=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dy1
 adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity" | head -2
 adb shell input keyevent KEYCODE_BACK; sleep 2
 open "/learn?subject=urdu";                        shot 18-learn-urdu
+# YouTube links play in the app's own focused player
+open "/notes/maths-percentages?play=hzOb2GGHt0o";  shot 19-video-player 14
+adb shell input keyevent KEYCODE_ESCAPE
 adb shell input keyevent KEYCODE_HOME;             shot 16-home 3
 
 # JavaScript errors from the app's web view, printed to the job log only (not published)

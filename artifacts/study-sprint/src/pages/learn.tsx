@@ -237,6 +237,7 @@ export function LessonPage() {
   const topicName = noteId ? noteById.get(noteId)?.title : topicId ? topicsBySubject(subjectId).find((t) => t.id === topicId)?.name : undefined;
   const item = items[index];
 
+  useEffect(() => { window.scrollTo({ top: 0 }); }, []);
   useEffect(() => { if (phase === 'answer') { shownAt.current = Date.now(); inputRef.current?.focus({ preventScroll: true }); } }, [index, phase]);
 
   const mark = (right: boolean) => {

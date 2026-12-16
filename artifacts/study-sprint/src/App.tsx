@@ -14,6 +14,7 @@ import { HowToLearnPage } from '@/pages/how-to-learn';
 import { NotebookPage } from '@/pages/notebook';
 import { CelebrationLayer } from '@/components/celebrate';
 import { AppBoot } from '@/components/app-boot';
+import { VideoOverlay } from '@/components/video-overlay';
 import { PastPapersPage } from '@/pages/past-papers';
 import { NotePage, NotesIndexPage } from '@/pages/notes';
 import { QuestionsPage } from '@/pages/questions';
@@ -74,6 +75,7 @@ function App() {
           <AppBoot />
         </WouterRouter>
         <CelebrationLayer />
+        <VideoOverlay />
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>

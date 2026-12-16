@@ -4,6 +4,7 @@ import { dayKey, getGame, reconcileStreak, reloadGame, streakOf } from '@/lib/ga
 import { seedDemoIfEmpty } from '@/lib/demo';
 import { refreshFeed } from '@/lib/feed';
 import { pushInbox } from '@/lib/inbox';
+import { playVideo } from '@/components/video-overlay';
 import { initNative, isNative, nativeNotifyAt, nativePermission, openExternal } from '@/lib/native';
 import { getReminderSettings, scheduleSync, showWebNotification, syncReminders } from '@/lib/reminders';
 
@@ -47,6 +48,8 @@ export function AppBoot() {
       if (isNative()) { await nativePermission(true); await nativeNotifyAt({ id: 998, at: new Date(Date.now() + 3000), title: 'Study Sprint reminders work ✅', body: 'This is how your daily reminder looks.', url: '/learn' }); }
       else await showWebNotification('Study Sprint reminders work ✅', 'This is how your daily reminder looks.');
     })();
+    const play = params.get('play');
+    if (play && /^[\w-]{11}$/.test(play)) playVideo(`https://www.youtube.com/watch?v=${play}`);
     const ext = params.get('open-external');
     if (ext && /^https:\/\//.test(ext) && isNative()) void openExternal(ext);
   }, [search, location]);

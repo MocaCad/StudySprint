@@ -2,6 +2,7 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { App } from '@capacitor/app';
 import { DefaultWebViewOptions, InAppBrowser, ToolbarPosition } from '@capacitor/inappbrowser';
+import { playVideo } from '@/components/video-overlay';
 
 /** True inside the Android app; false on the website. */
 export const isNative = () => Capacitor.isNativePlatform();
@@ -71,6 +72,8 @@ function interceptExternalLinks() {
     if (!/^https?:/i.test(href)) return;
     if (new URL(href).origin === window.location.origin) return;
     e.preventDefault();
+    // YouTube videos play in the app's own player (no recommendations); other sites in the in-app browser
+    if (!a.hasAttribute('data-external-ok') && playVideo(href)) return;
     void openExternal(href);
   };
   document.addEventListener('click', onClick, true);

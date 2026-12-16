@@ -726,3 +726,6 @@
 .continue-plane { position: absolute; right: -10px; top: 4px; opacity: .95; pointer-events: none; }
 .continue-plane .mascot-cloud { fill: hsl(0 0% 100% / .35); }
 .continue-plane .paper-plane-trail { stroke: hsl(0 0% 100% / .8); }
+
+.video-overlay { position: fixed; inset: 0; z-index: 150; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgb(0 0 0 / .82); animation: fade .15s ease-out; }
+.video-overlay-box { width: min(1100px, 100%); }

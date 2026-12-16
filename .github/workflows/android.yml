@@ -52,7 +52,7 @@ jobs:
       - name: Copy web app and plugins into the Android project
         working-directory: ${{ env.APP }}
         run: npx cap sync android
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -88,6 +88,11 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/StudySprint.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: StudySprint.apk
+          retention-days: 7
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -100,3 +105,50 @@ jobs:
           gh release list -R "$GITHUB_REPOSITORY" --limit 50 --json tagName --jq '.[].tagName' | grep '^app-' | tail -n +4 | while read -r tag; do
             gh release delete "$tag" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
           done
+
+  # Installs the APK on a tablet emulator, opens every screen through deep links, fires a test
+  # notification, and publishes the screenshots + console log to the "android-preview" pre-release:
+  # https://github.com/MocaCad/StudySprint/releases/tag/android-preview
+  preview:
+    needs: apk
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth 1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Tour the app on a tablet emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 31
+          arch: x86_64
+          target: google_apis
+          profile: pixel_c
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash .github/android/tour.sh StudySprint.apk preview
+      - name: Publish screenshots
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls preview || exit 0
+          gh release view android-preview -R "$GITHUB_REPOSITORY" > /dev/null 2>&1 || \
+            gh release create android-preview -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+              --title "Android app preview (emulator screenshots)" --notes "Screenshots of the latest APK on a tablet emulator, replaced on every build."
+          # drop old screenshots so the release only shows this build
+          gh release view android-preview -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | while read -r a; do gh release delete-asset android-preview "$a" -R "$GITHUB_REPOSITORY" --yes; done
+          echo "build ${{ github.run_number }} at $(date -u)" > preview/build.txt
+          gh release upload android-preview preview/* -R "$GITHUB_REPOSITORY" --clobber

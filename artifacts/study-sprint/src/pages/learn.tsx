@@ -84,7 +84,7 @@ function SnakeTrail({ path, onPick, selected }: { path: Path; onPick: (i: number
     {placed.map(({ x, y, stop, index }) => {
       const isNext = index === nextIndex; const ch = path.chapters[stop.chapter];
       return <div key={stop.key}>
-        {chapterStarts.has(index) && <span className="snake-chapter" style={{ left: x, top: y - 58 }}>Chapter {stop.chapter + 1} · {ch.name}</span>}
+        {chapterStarts.has(index) && <span className="snake-chapter" style={{ left: x, top: y - 66 }}>Chapter {stop.chapter + 1} · {ch.name}</span>}
         <button type="button" onClick={() => onPick(index)} className={`snake-stop is-${stop.kind} ${stop.done ? 'is-done' : ''} ${isNext ? 'is-next' : ''} ${stop.read && !stop.done ? 'is-half' : ''} ${selected === index ? 'is-selected' : ''}`} style={{ left: x, top: y }} data-testid={`stop-${index}`} aria-label={`${stop.title}${stop.done ? ', done' : isNext ? ', next' : ''}`}>
           {stop.done ? <Check size={20} strokeWidth={3} /> : stop.kind === 'checkpoint' ? <Flag size={18} strokeWidth={2.4} /> : <span className="snake-stop-n">{index + 1}</span>}
         </button>
@@ -416,7 +416,7 @@ function LessonDone({ result, back, subjectId, hadMistakes }: { result: { xp: nu
   const accuracy = result.total ? Math.round((result.correct / result.total) * 100) : 100;
   const mins = Math.floor(result.seconds / 60); const secs = result.seconds % 60;
   return <div className="lesson mx-auto max-w-xl py-10 text-center page-in" data-testid="lesson-done">
-    <div className="lesson-done-emoji">{accuracy === 100 ? '🏆' : accuracy >= 70 ? '🎉' : '💪'}</div>
+    <div className="flex justify-center"><FlyingPlane size={190} /></div>
     <h1 className="display-font mt-4 text-4xl">{accuracy === 100 ? 'Perfect lesson!' : 'Lesson complete!'}</h1>
     <p className="mt-2 text-sm text-muted-foreground">{accuracy === 100 ? 'No mistakes. That topic is sticking.' : 'Every mistake you fixed today is one you are less likely to make in the exam.'}</p>
     <div className="mt-8 grid grid-cols-3 gap-3">

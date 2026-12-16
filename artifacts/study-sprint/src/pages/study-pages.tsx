@@ -36,6 +36,7 @@ import { partKey, reloadStudyProgress, useStudyProgress } from '@/lib/study-prog
 import { reconcileStreak, reloadGame, seedStreak, useGame } from '@/lib/gamify';
 import { earn } from '@/components/celebrate';
 import { GamePanel, useGameSummary } from '@/components/game-widgets';
+import { FlyingPlane } from '@/components/mascots';
 import { ReminderSettings } from '@/components/reminder-settings';
 import { notesForSubject, questionsInSet, revisionNotes, totalMarks } from '@workspace/study-core';
 import { secondsSince, userTimeZone } from '@/lib/time';
@@ -134,7 +135,8 @@ export function GameBoot() {
 /** Where to pick up: the first unfinished lesson on the maths path, or weak spots. */
 function ContinueCard() {
   const { doneToday, goalMet } = useGameSummary();
-  return <div className="continue-card" data-testid="card-continue">
+  return <div className="continue-card relative overflow-hidden" data-testid="card-continue">
+    <FlyingPlane size={170} className="continue-plane" />
     <div>
       <p className="mono-font text-[10px] uppercase tracking-[.18em] opacity-80">{goalMet ? 'Goal done · bonus round' : doneToday ? 'Keep going' : 'Start today'}</p>
       <h2 className="display-font mt-2 text-3xl leading-tight">{goalMet ? 'One more lesson?' : 'Pick up your path.'}</h2>

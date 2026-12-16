@@ -39,7 +39,6 @@ export function BookStack({ count, max = 12, size = 120, className = '', showNex
     {showNext && <g className="book-stack-next" transform={`translate(0 ${-6})`}>
       <rect x="27" y={base - (n + 1) * (bookH + gap) - 2} width="46" height={bookH} rx="1.8" fill="none" strokeDasharray="3 3" />
     </g>}
-    {n === 0 && <text x="50" y="96" textAnchor="middle" className="book-stack-empty">first book</text>}
   </svg>;
 }
 

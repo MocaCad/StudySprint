@@ -23,7 +23,9 @@ export async function nativePermission(request: boolean): Promise<'granted' | 'd
   return status.display === 'granted' ? 'granted' : status.display === 'denied' ? 'denied' : 'prompt';
 }
 
-const toNative = (n: Scheduled) => ({ id: n.id, title: n.title, body: n.body, channelId: 'reminders', smallIcon: 'ic_stat_notify', schedule: { at: n.at, allowWhileIdle: true }, extra: { url: n.url ?? '/learn' } });
+// Inexact alarms: a reminder a few minutes late is fine, and exact ones would make Android open its
+// "Alarms & reminders" settings screen the first time.
+const toNative = (n: Scheduled) => ({ id: n.id, title: n.title, body: n.body, channelId: 'reminders', smallIcon: 'ic_stat_notify', isExactNotification: false, schedule: { at: n.at, allowWhileIdle: true }, extra: { url: n.url ?? '/learn' } });
 let channelReady = false;
 async function ensureChannel() {
   if (channelReady) return;

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Naskh+Arabic:wght@400;600&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -655,7 +654,7 @@
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; pointer-events: none; }
 .snake-label.is-next { color: hsl(var(--foreground)); }
 .snake-chapter { position: absolute; z-index: 3; transform: translateX(-50%); white-space: nowrap; max-width: 15rem; overflow: hidden; text-overflow: ellipsis; border-radius: 999px; background: hsl(var(--foreground)); color: hsl(var(--background)); font-size: .64rem; font-weight: 700; padding: .2rem .6rem; }
-.snake-head { position: absolute; z-index: 4; transform: translate(-50%, -115%); pointer-events: none; animation: hover-plane 2.4s ease-in-out infinite; }
+.snake-head { position: absolute; z-index: 4; transform: translate(-128%, -98%); pointer-events: none; animation: hover-plane 2.4s ease-in-out infinite; }
 @keyframes hover-plane { 50% { margin-top: -6px; } }
 .path-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1rem; border: 1px solid hsl(var(--border)); background: hsl(var(--card)); border-radius: 1.2rem; padding: .8rem 1.1rem; }
 .path-progress { margin-top: .5rem; height: .65rem; border-radius: 999px; background: hsl(var(--muted)); overflow: hidden; }
@@ -723,3 +722,7 @@
 /* Android app: no text-selection flashes or grey tap highlights on buttons */
 .is-native button, .is-native a { -webkit-tap-highlight-color: transparent; }
 .is-native .snake-board, .is-native nav { -webkit-user-select: none; user-select: none; }
+
+.continue-plane { position: absolute; right: -10px; top: 4px; opacity: .95; pointer-events: none; }
+.continue-plane .mascot-cloud { fill: hsl(0 0% 100% / .35); }
+.continue-plane .paper-plane-trail { stroke: hsl(0 0% 100% / .8); }

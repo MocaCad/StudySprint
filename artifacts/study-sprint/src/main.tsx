@@ -1,5 +1,16 @@
 import { createRoot } from 'react-dom/client';
 import { Capacitor } from '@capacitor/core';
+// Fonts are bundled with the app (no Google Fonts request), so the Android app looks right offline.
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
+import '@fontsource/dm-sans/700.css';
+import '@fontsource/dm-mono/400.css';
+import '@fontsource/dm-mono/500.css';
+import '@fontsource/fraunces/600.css';
+import '@fontsource/fraunces/700.css';
+import '@fontsource/noto-naskh-arabic/400.css';
+import '@fontsource/noto-naskh-arabic/600.css';
 
 import App from './App';
 import { applyTheme, currentPreferences } from './lib/preferences';

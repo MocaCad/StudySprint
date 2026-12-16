@@ -36,6 +36,7 @@ export const topics: TopicMeta[] = [
     ["electromagnetic-effects", "Electromagnetic effects"],
     ["nuclear-physics", "Nuclear physics"],
     ["space-physics", "Space physics"],
+    ["practical-skills", "Practical skills (Paper 4)"],
   ]),
   ...t("chemistry", [
     ["particulate-nature", "States of matter"],

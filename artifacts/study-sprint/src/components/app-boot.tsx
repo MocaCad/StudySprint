@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'wouter';
+import { useLocation, useSearch } from 'wouter';
 import { dayKey, getGame, reconcileStreak, reloadGame, streakOf } from '@/lib/gamify';
 import { seedDemoIfEmpty } from '@/lib/demo';
 import { refreshFeed } from '@/lib/feed';
 import { pushInbox } from '@/lib/inbox';
-import { initNative, isNative, nativeNotifyAt, nativePermission } from '@/lib/native';
+import { initNative, isNative, nativeNotifyAt, nativePermission, openExternal } from '@/lib/native';
 import { getReminderSettings, scheduleSync, showWebNotification, syncReminders } from '@/lib/reminders';
 
 /** In-app notifications that don't need any system permission. Run on start and when the app comes back. */
@@ -23,12 +23,6 @@ export function AppBoot() {
   const [location, navigate] = useLocation();
   const [oldEngine, setOldEngine] = useState(false);
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('demo') === '1') seedDemoIfEmpty();
-    if (params.get('preview-notify') === '1') void (async () => {
-      if (isNative()) { await nativePermission(true); await nativeNotifyAt({ id: 998, at: new Date(Date.now() + 3000), title: 'Study Sprint reminders work ✅', body: 'This is how your daily reminder looks.', url: '/learn' }); }
-      else await showWebNotification('Study Sprint reminders work ✅', 'This is how your daily reminder looks.');
-    })();
     // cascade layers are what the app's styles are built on; very old built-in browsers lack them
     setOldEngine(typeof window !== 'undefined' && !('CSSLayerBlockRule' in window));
     // first launch of the app: ask once for notification permission so reminders just work
@@ -44,7 +38,18 @@ export function AppBoot() {
     });
     return () => { window.removeEventListener('study-sprint:game-changed', onChange); window.clearInterval(tick); stopNative(); };
   }, [navigate]);
-  useEffect(() => { void location; }, [location]);
+  // one-off actions passed in a link (also used by the automated screenshot tour of the app)
+  const search = useSearch();
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    if (params.get('demo') === '1') seedDemoIfEmpty();
+    if (params.get('preview-notify') === '1') void (async () => {
+      if (isNative()) { await nativePermission(true); await nativeNotifyAt({ id: 998, at: new Date(Date.now() + 3000), title: 'Study Sprint reminders work ✅', body: 'This is how your daily reminder looks.', url: '/learn' }); }
+      else await showWebNotification('Study Sprint reminders work ✅', 'This is how your daily reminder looks.');
+    })();
+    const ext = params.get('open-external');
+    if (ext && /^https:\/\//.test(ext) && isNative()) void openExternal(ext);
+  }, [search, location]);
   if (!oldEngine) return null;
   return <div className="old-engine" role="alert" data-testid="old-engine-banner">
     {isNative()

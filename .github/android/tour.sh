@@ -34,6 +34,11 @@ sleep 8
 adb shell cmd statusbar expand-notifications;      shot 14-notification-shade 3
 adb shell cmd statusbar collapse
 adb shell am start -W -n "$PKG/.WidgetPreviewActivity" > /dev/null 2>&1 && shot 15-widget 4
+# links to other sites must open inside the app, not in Chrome
+open "/how-to-learn?open-external=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dy1JMaJ_OkWM"; shot 17-in-app-browser 12
+adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity" | head -2
+adb shell input keyevent KEYCODE_BACK; sleep 2
+open "/learn?subject=urdu";                        shot 18-learn-urdu
 adb shell input keyevent KEYCODE_HOME;             shot 16-home 3
 
 # JavaScript errors from the app's web view, printed to the job log only (not published)

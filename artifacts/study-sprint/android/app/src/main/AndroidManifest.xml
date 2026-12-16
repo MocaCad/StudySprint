@@ -32,6 +32,12 @@
 
         </activity>
 
+        <activity
+            android:name=".WidgetPreviewActivity"
+            android:exported="true"
+            android:label="Study Sprint widget preview"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+
         <receiver
             android:name=".StreakWidgetProvider"
             android:exported="false"

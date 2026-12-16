@@ -1,5 +1,6 @@
-import { PanelLeftClose, PanelLeftOpen, BookOpen, BrainCircuit, Calculator, ChevronRight, CircleUserRound, FileText, FolderLock, LayoutDashboard, Library, Lightbulb, PenLine, Route, Settings2, Target, Timer, Languages } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen, BookOpen, BrainCircuit, Calculator, ChevronRight, CircleUserRound, FileText, FolderLock, LayoutDashboard, Library, Lightbulb, PenLine, PenTool, Route, Settings2, Target, Timer, Languages } from 'lucide-react';
 import { GameChip } from '@/components/game-widgets';
+import { InboxBell } from '@/components/inbox-bell';
 import { DesmosPanel, desmos, useDesmos } from '@/components/desmos';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
@@ -10,12 +11,13 @@ const navItems = [
   { href: '/', label: 'Today', short: 'Today', icon: LayoutDashboard, mobile: true },
   { href: '/learn', label: 'Learn', short: 'Learn', icon: Route, mobile: true },
   { href: '/notes', label: 'Revision notes', short: 'Notes', icon: Library, mobile: true },
-  { href: '/questions', label: 'Topic questions', short: 'Questions', icon: PenLine, mobile: true },
+  { href: '/questions', label: 'Topic questions', short: 'Questions', icon: PenLine, mobile: false },
   { href: '/review', label: 'Flashcards', short: 'Flashcards', icon: BrainCircuit, mobile: true },
   { href: '/subjects', label: 'Subjects', short: 'Subjects', icon: BookOpen, mobile: false },
   { href: '/language', label: 'Language lab', short: 'Language', icon: Languages, mobile: true },
   { href: '/past-papers', label: 'Past papers', short: 'Papers', icon: FileText, mobile: false },
   { href: '/papers', label: 'My papers', short: 'My papers', icon: FolderLock, mobile: false },
+  { href: '/notebook', label: 'Notebook', short: 'Notebook', icon: PenTool, mobile: true },
   { href: '/focus', label: 'Focus', short: 'Focus', icon: Timer, mobile: false },
   { href: '/how-to-learn', label: 'How to learn', short: 'Method', icon: Lightbulb, mobile: false },
 ];
@@ -76,6 +78,7 @@ export function StudyShell({ children }: { children: ReactNode }) {
           <div className="min-w-0"><p className="mono-font truncate text-[9px] uppercase tracking-[.2em] text-muted-foreground">{todayLabel()}</p><p className="mt-1 truncate text-sm text-foreground/75">{prefs.name.trim() ? `Make the next idea stick, ${prefs.name.trim()}.` : 'Make the next idea stick.'}</p></div>
           <div className="flex shrink-0 items-center gap-2">
             <GameChip />
+            <InboxBell />
             <button type="button" onClick={() => desmos.toggle()} aria-label="Desmos calculator" data-testid="button-header-desmos" className={`flex h-10 w-10 items-center justify-center rounded-full border border-border md:hidden ${desmosOpen ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}><Calculator size={17} /></button>
             <Link href="/papers" aria-label="My papers" data-testid="button-header-papers" className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground md:hidden"><FolderLock size={17} /></Link>
             <Link href="/settings" aria-label="Preferences" data-testid="button-header-settings" className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground md:hidden"><Settings2 size={16} /></Link>

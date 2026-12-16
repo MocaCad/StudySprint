@@ -11,6 +11,7 @@ import { Dashboard, GameBoot, LanguagePage, ReminderNudge, ReviewPage, SettingsP
 import { LearnPage, LessonPage } from '@/pages/learn';
 import { FocusPage } from '@/pages/focus';
 import { HowToLearnPage } from '@/pages/how-to-learn';
+import { NotebookPage } from '@/pages/notebook';
 import { CelebrationLayer } from '@/components/celebrate';
 import { AppBoot } from '@/components/app-boot';
 import { PastPapersPage } from '@/pages/past-papers';
@@ -37,6 +38,7 @@ function Router() {
           <Route path="/lesson" component={LessonPage} />
           <Route path="/focus" component={FocusPage} />
           <Route path="/how-to-learn" component={HowToLearnPage} />
+          <Route path="/notebook" component={NotebookPage} />
           <Route path="/review" component={ReviewPage} />
           <Route path="/subjects" component={SubjectsPage} />
           <Route path="/subjects/:subjectId" component={SubjectDetailPage} />

@@ -54,11 +54,12 @@ export function ReminderSettings() {
         <label className="text-sm"><span className="mb-1 flex items-center justify-between font-semibold">Evening streak check <input type="checkbox" checked={s.streakSaver} onChange={(e) => saveReminderSettings({ ...s, streakSaver: e.target.checked })} aria-label="Evening streak check" /></span><input type="time" value={s.saverTime} disabled={!s.streakSaver} onChange={(e) => saveReminderSettings({ ...s, saverTime: e.target.value || '21:00' })} className="search-input w-full disabled:opacity-50" data-testid="input-saver-time" /></label>
       </div>
       {note && <p className="mt-4 text-sm" data-testid="status-reminders">{note}</p>}
-      {!native && s.enabled && permission === 'granted' && <p className="mt-2 text-xs leading-5 text-muted-foreground">{background ? 'This browser will also check in the background a few times a day.' : 'On the website, reminders only appear while Study Sprint is open in a tab. For reminders when it is closed, use the Android app or add them to your calendar.'}</p>}
-      <div className="mt-5 flex flex-wrap gap-2 border-t border-border pt-5">
+      {!native && <p className="mt-3 rounded-xl bg-muted/60 p-3 text-xs leading-5 text-muted-foreground" data-testid="web-reminder-note"><strong className="text-foreground">On the website</strong>, reminders always appear in the bell at the top{s.enabled && permission === 'granted' ? (background ? ', and this browser will also check a few times a day in the background' : ', and as phone notifications only while this page is open') : ''}. Most phone browsers can't wake a closed web page, so for reminders that arrive when Study Sprint is closed, use the Android app.</p>}
+      {native && <p className="mt-3 rounded-xl bg-muted/60 p-3 text-xs leading-5 text-muted-foreground">Reminders are scheduled on this device for the next two weeks and rebuilt every time you open the app. They also appear in the bell at the top.</p>}
+      {!native && <div className="mt-5 flex flex-wrap gap-2 border-t border-border pt-5">
+        <a href={APK_URL} className="lesson-check" data-testid="link-get-app"><Smartphone size={15} /> Get the Android app <Download size={13} /></a>
         <button type="button" onClick={downloadCalendar} className="glass-button" data-testid="button-calendar"><CalendarPlus size={15} /> Add reminders to my calendar (.ics)</button>
-        {!native && <a href={APK_URL} className="glass-button" data-testid="link-get-app"><Smartphone size={15} /> Get the Android app <Download size={13} /></a>}
-      </div>
+      </div>}
       {native && <p className="mt-4 text-xs leading-5 text-muted-foreground">On Huawei and some other phones, reminders can be stopped by battery saving. If they don't arrive, open Settings → Battery → App launch, find Study Sprint and allow it to run in the background.</p>}
     </div></div>
   </section>;

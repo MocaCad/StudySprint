@@ -1,6 +1,7 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { App } from '@capacitor/app';
+import { DefaultWebViewOptions, InAppBrowser, ToolbarPosition } from '@capacitor/inappbrowser';
 
 /** True inside the Android app; false on the website. */
 export const isNative = () => Capacitor.isNativePlatform();
@@ -47,14 +48,52 @@ export async function nativeNotifyAt(n: Scheduled) {
 }
 export async function nativeCancel(id: number) { await LocalNotifications.cancel({ notifications: [{ id }] }).catch(() => undefined); }
 
+/**
+ * Open a web page inside the app (an in-app browser window with a Close button), never by
+ * handing the user over to Chrome. On the website it opens a new tab as usual.
+ */
+export async function openExternal(url: string) {
+  if (!isNative()) { window.open(url, '_blank', 'noopener'); return; }
+  try {
+    await InAppBrowser.openInWebView({ url, options: { ...DefaultWebViewOptions, showURL: true, showToolbar: true, toolbarPosition: ToolbarPosition.TOP, showNavigationButtons: true, closeButtonText: 'Back to Study Sprint', mediaPlaybackRequiresUserAction: false } });
+  } catch { window.open(url, '_blank'); }
+}
+
+/** In the app, catch taps on links to other websites and open them in the in-app browser. */
+function interceptExternalLinks() {
+  const onClick = (e: MouseEvent) => {
+    if (e.defaultPrevented || e.button !== 0) return;
+    const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+    if (!a) return;
+    const href = a.href;
+    if (!/^https?:/i.test(href)) return;
+    if (new URL(href).origin === window.location.origin) return;
+    e.preventDefault();
+    void openExternal(href);
+  };
+  document.addEventListener('click', onClick, true);
+  const open = window.open.bind(window);
+  window.open = ((url?: string | URL, target?: string, features?: string) => {
+    const href = url ? String(url) : '';
+    if (/^https?:/i.test(href) && new URL(href, window.location.href).origin !== window.location.origin) { void openExternal(href); return null; }
+    return open(url, target, features);
+  }) as typeof window.open;
+  return () => document.removeEventListener('click', onClick, true);
+}
+
 /** Open the right page when a reminder or the widget is tapped, and refresh state when the app comes back. */
-export function initNative(navigate: (url: string) => void, onResume: () => void) {
+export function initNative(navigate: (url: string) => void, onResume: () => void, onDelivered?: (n: { id: number; title: string; body: string; url?: string }) => void) {
   if (!isNative()) return () => {};
+  const stopLinks = interceptExternalLinks();
+  document.documentElement.classList.add('is-native');
   const subs: Promise<{ remove: () => Promise<void> }>[] = [
-    LocalNotifications.addListener('localNotificationActionPerformed', (e) => { const url = (e.notification.extra as { url?: string } | undefined)?.url; if (url) navigate(url); }),
+    LocalNotifications.addListener('localNotificationReceived', (n) => onDelivered?.({ id: n.id, title: n.title ?? '', body: n.body ?? '', url: (n.extra as { url?: string } | undefined)?.url })),
+    LocalNotifications.addListener('localNotificationActionPerformed', (e) => { const url = (e.notification.extra as { url?: string } | undefined)?.url; onDelivered?.({ id: e.notification.id, title: e.notification.title ?? '', body: e.notification.body ?? '', url }); if (url) navigate(url); }),
     App.addListener('resume', onResume),
     App.addListener('appUrlOpen', (e) => { try { const u = new URL(e.url); navigate(`${u.pathname}${u.search}`); } catch { /* ignore */ } }),
   ];
   App.getLaunchUrl().then((launch) => { if (!launch?.url) return; try { const u = new URL(launch.url); navigate(`${u.pathname}${u.search}`); } catch { /* ignore */ } }).catch(() => {});
-  return () => { subs.forEach((s) => s.then((h) => h.remove())); };
+  // reminders that fired while the app was closed go into the in-app inbox too
+  LocalNotifications.getDeliveredNotifications().then((d) => d.notifications.forEach((n) => onDelivered?.({ id: n.id, title: n.title ?? '', body: n.body ?? '', url: (n.data as { url?: string } | undefined)?.url }))).catch(() => undefined);
+  return () => { stopLinks(); subs.forEach((s) => s.then((h) => h.remove())); };
 }

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, ArrowRight, BarChart3, BookMarked, Calculator, Download, Library, PenLine, Sun, Upload, Check, CheckCircle2, ChevronRight, CircleHelp, Clock3, ExternalLink, FileText, Flame, Languages, Moon, Plus, RotateCcw, Target, Timer, Trash2, TrendingUp, UserRound, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BarChart3, BookMarked, Calculator, Download, Library, PenLine, Sun, Upload, Check, CheckCircle2, ChevronRight, CircleHelp, Clock3, ExternalLink, FileText, Flame, Languages, Moon, Plus, RotateCcw, Target, Timer, Trash2, TrendingUp, UserRound, X , BrainCircuit } from 'lucide-react';
 import { Link, useParams, useSearch } from 'wouter';
 import {
   getGetReviewCardsQueryKey,
@@ -287,7 +287,7 @@ export function ReviewPage() {
       <h1 className="display-font mt-3 text-5xl">Clear desk.</h1>
       <p className="mx-auto mt-4 max-w-md px-6 text-sm leading-6 text-muted-foreground">{lastResult || (difficulty === 'all' ? 'There are no due questions here right now. New questions unlock each day, or pick a topic from Subjects to study it in full.' : 'Nothing at this difficulty. Try another level.')}</p>
       {tally.length > 0 && <div className="mt-6 flex flex-wrap justify-center gap-2">{tally.map(([label, count]) => <span key={label} className="glass-chip">{label} · {count}</span>)}</div>}
-      <div className="mt-8 flex flex-wrap justify-center gap-2"><button onClick={startNewSession} className="glass-button" data-testid="button-check-more"><RotateCcw size={15} /> Check for more</button><Link href="/" className="glass-button">Back to today <ArrowRight size={16} /></Link></div>
+      <div className="mt-8 flex flex-wrap justify-center gap-2">{subjectFilter && topicFilter && <Link href={`/lesson?type=cards&subject=${subjectFilter}&topic=${topicFilter}`} className="lesson-check" data-testid="link-practise-cards-anyway"><BrainCircuit size={15} /> Practise all of them anyway</Link>}<button onClick={startNewSession} className="glass-button" data-testid="button-check-more"><RotateCcw size={15} /> Check for more</button><Link href="/" className="glass-button">Back to today <ArrowRight size={16} /></Link></div>
     </div> : <>
       <div className="mb-5 flex items-center gap-3"><div className="h-1.5 flex-1 rounded-full bg-muted"><div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(doneInFilter / Math.max(filtered.length, 1)) * 100}%` }} /></div><span className="font-mono text-[10px] text-muted-foreground">{card.dueLabel}</span></div>
       {lastResult && <p className="mb-4 text-xs text-muted-foreground" data-testid="status-last-result">{lastResult}</p>}

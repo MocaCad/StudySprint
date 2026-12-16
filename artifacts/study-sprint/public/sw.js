@@ -2,7 +2,7 @@
 // - API calls always go to the network (never cached), so progress is never stale.
 // - Page navigations are network-first, falling back to the cached app shell when offline.
 // - Built assets (hashed file names) are cache-first.
-const CACHE = 'study-sprint-v9';
+const CACHE = 'study-sprint-v10';
 const STATE = 'study-sprint-state';
 const SHELL = ['./', './manifest.webmanifest', './favicon.svg', './icon-192.png', './icon-512.png'];
 
@@ -23,6 +23,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
+  // the online question feed changes every day: always ask the network (the app keeps its own copy)
+  if (url.pathname.includes('/feed/')) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(

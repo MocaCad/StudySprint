@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { dayKey, getGame, streakOf } from './gamify';
-import { lastSubject, nextStepFor } from './lessons';
+import { lastSubject } from './lessons';
+import { nextStepFor } from './path';
 import { getStudyProgress } from './study-progress';
 import { isNative, nativePermission, nativeSchedule, updateWidget, type Scheduled } from './native';
 
@@ -15,7 +16,8 @@ const KEY = 'study-sprint:reminders:v1';
 const DEFAULTS: ReminderSettings = { enabled: false, time: '17:00', streakSaver: true, saverTime: '21:00' };
 
 const listeners = new Set<() => void>();
-const read = (): ReminderSettings => { try { return { ...DEFAULTS, ...JSON.parse(window.localStorage.getItem(KEY) ?? '{}') }; } catch { return DEFAULTS; } };
+// In the Android app reminders are on from the start; on the website they're opt-in.
+const read = (): ReminderSettings => { try { return { ...DEFAULTS, enabled: isNative(), ...JSON.parse(window.localStorage.getItem(KEY) ?? '{}') }; } catch { return { ...DEFAULTS, enabled: isNative() }; } };
 let settings: ReminderSettings = typeof window === 'undefined' ? DEFAULTS : read();
 export const useReminderSettings = () => useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => settings, () => DEFAULTS);
 export const getReminderSettings = () => settings;

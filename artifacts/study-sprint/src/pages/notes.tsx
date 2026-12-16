@@ -237,10 +237,14 @@ export function NotePage() {
       <h2 className="mt-10 text-lg font-semibold">Exam-level notes</h2>
       <div className="note-body mt-4 space-y-5">{note.blocks.map((block, i) => <Block key={i} block={block} />)}</div>
       <div className="mt-10 glass-card p-5 md:p-6" data-testid="section-note-actions">
+        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl bg-accent/60 p-3" data-testid="note-path-next">
+          <p className="min-w-0 flex-1 text-sm"><strong>Done reading?</strong> Practise this note now: recall, fill the gaps, fresh questions.</p>
+          <Link href={`/lesson?type=stop&subject=${note.subjectId}&topic=${note.topicId}&note=${note.id}`} onClick={() => { if (!isRead) setNoteRead(note.id, true); }} className="lesson-check" data-testid="link-practise-note">Practise this note</Link>
+        </div>
         <button onClick={() => setNoteRead(note.id, !isRead)} data-testid="button-mark-read" className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold sm:w-auto ${isRead ? 'border-primary bg-accent text-accent-foreground' : 'border-primary bg-primary text-primary-foreground'}`}>{isRead ? <><CheckCircle2 size={16} /> Read — tap to undo</> : <><Check size={16} /> Mark as read</>}</button>
         {(questionCount > 0 || hasFlashcards || isLanguage) && <div className="mt-5 border-t border-border pt-5"><p className="mb-3 text-sm font-semibold">Now test yourself on {topic.name.toLowerCase()}</p><div className="flex flex-wrap gap-2">
           {questionCount > 0 && <Link href={`/questions?topic=${note.subjectId}.${note.topicId}`} className="glass-button" data-testid="link-note-questions"><PenLine size={15} /> {questionCount} exam-style questions</Link>}
-          {hasFlashcards && <Link href={`/review?subject=${note.subjectId}&topic=${note.topicId}`} className="glass-button" data-testid="link-note-flashcards"><BrainCircuit size={15} /> Recall flashcards</Link>}
+          {hasFlashcards && <Link href={`/lesson?type=cards&subject=${note.subjectId}&topic=${note.topicId}`} className="glass-button" data-testid="link-note-flashcards"><BrainCircuit size={15} /> Recall flashcards</Link>}
           {isLanguage && <Link href={`/language?subject=${note.subjectId}`} className="glass-button" data-testid="link-note-language"><Languages size={15} /> {subject.name} practice</Link>}
         </div></div>}
       </div>

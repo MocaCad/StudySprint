@@ -1,18 +1,54 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
-import { reconcileStreak, reloadGame } from '@/lib/gamify';
-import { initNative } from '@/lib/native';
-import { scheduleSync, syncReminders } from '@/lib/reminders';
+import { dayKey, getGame, reconcileStreak, reloadGame, streakOf } from '@/lib/gamify';
+import { seedDemoIfEmpty } from '@/lib/demo';
+import { refreshFeed } from '@/lib/feed';
+import { pushInbox } from '@/lib/inbox';
+import { initNative, isNative, nativeNotifyAt, nativePermission } from '@/lib/native';
+import { getReminderSettings, scheduleSync, showWebNotification, syncReminders } from '@/lib/reminders';
 
-/** Keeps reminders and the home-screen widget in step with progress, and handles taps on them. */
+/** In-app notifications that don't need any system permission. Run on start and when the app comes back. */
+function inboxTick() {
+  const now = new Date(); const today = dayKey(now); const game = getGame();
+  const studied = (game.xpByDay[today] ?? 0) > 0; const streak = streakOf(game, today);
+  const r = getReminderSettings();
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const at = (hhmm: string) => { const [h, m] = hhmm.split(':').map(Number); return (h || 0) * 60 + (m || 0); };
+  if (!studied && mins >= at(r.time)) pushInbox({ id: `remind:${today}`, icon: '📚', title: 'Time for today\'s lesson', body: streak ? `Five minutes keeps your ${streak}-day streak going.` : 'One short lesson starts a streak.', url: '/learn' });
+  if (!studied && streak > 0 && mins >= at(r.saverTime)) pushInbox({ id: `risk:${today}`, icon: '🔥', title: `Your ${streak}-day streak ends at midnight`, body: 'One quick lesson saves it.', url: '/learn' });
+}
+
+/** Keeps reminders, the widget, the online feed and the inbox up to date, and handles taps on notifications. */
 export function AppBoot() {
-  const [, navigate] = useLocation();
+  const [location, navigate] = useLocation();
+  const [oldEngine, setOldEngine] = useState(false);
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('demo') === '1') seedDemoIfEmpty();
+    if (params.get('preview-notify') === '1') void (async () => {
+      if (isNative()) { await nativePermission(true); await nativeNotifyAt({ id: 998, at: new Date(Date.now() + 3000), title: 'Study Sprint reminders work ✅', body: 'This is how your daily reminder looks.', url: '/learn' }); }
+      else await showWebNotification('Study Sprint reminders work ✅', 'This is how your daily reminder looks.');
+    })();
+    // cascade layers are what the app's styles are built on; very old built-in browsers lack them
+    setOldEngine(typeof window !== 'undefined' && !('CSSLayerBlockRule' in window));
+    // first launch of the app: ask once for notification permission so reminders just work
+    if (isNative()) { try { if (!window.localStorage.getItem('study-sprint:asked-notify')) { window.localStorage.setItem('study-sprint:asked-notify', '1'); void nativePermission(true).then(() => syncReminders()); } } catch { /* ignore */ } }
     void syncReminders();
+    inboxTick();
+    void refreshFeed();
     const onChange = () => scheduleSync();
     window.addEventListener('study-sprint:game-changed', onChange);
-    const stopNative = initNative(navigate, () => { reloadGame(); reconcileStreak(); scheduleSync(); });
-    return () => { window.removeEventListener('study-sprint:game-changed', onChange); stopNative(); };
+    const tick = window.setInterval(inboxTick, 5 * 60_000);
+    const stopNative = initNative(navigate, () => { reloadGame(); reconcileStreak(); scheduleSync(); inboxTick(); void refreshFeed(); }, (n) => {
+      pushInbox({ id: `ln:${n.id}:${dayKey()}`, icon: '🔔', title: n.title, body: n.body, url: n.url });
+    });
+    return () => { window.removeEventListener('study-sprint:game-changed', onChange); window.clearInterval(tick); stopNative(); };
   }, [navigate]);
-  return null;
+  useEffect(() => { void location; }, [location]);
+  if (!oldEngine) return null;
+  return <div className="old-engine" role="alert" data-testid="old-engine-banner">
+    {isNative()
+      ? <>This device's built-in web engine is too old to show Study Sprint properly. Update <strong>Android System WebView</strong> (on Huawei: <strong>Huawei WebView</strong> in AppGallery), then reopen the app.</>
+      : <>This browser is too old to show Study Sprint properly. Please update it, or use a current browser such as Firefox.</>}
+  </div>;
 }

@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react';
+import { pushInbox } from '@/lib/inbox';
 import { award, dayKey, getGame, type AwardResult, type Badge, type XpSource } from '@/lib/gamify';
 
 /** Full-screen moments: daily goal met, streak extended, badge earned. */
@@ -15,11 +16,13 @@ const useQueue = () => useSyncExternalStore((l) => { listeners.add(l); return ()
 
 /** Turn the result of an XP award into celebrations. */
 export function celebrateAward(result: AwardResult, previousStreakToday: boolean) {
+  if (result.goalJustMet) pushInbox({ id: `goal:${new Date().toDateString()}`, icon: '🎯', title: 'Daily goal reached', body: `${result.streak}-day streak. Nice work.`, url: '/learn' });
   if (result.goalJustMet) celebrate({ emoji: '🎯', title: 'Daily goal reached', detail: `${result.streak}-day streak. Same time tomorrow?`, confetti: true });
   else if (!previousStreakToday && result.streak > 1) celebrate({ emoji: '🔥', title: `${result.streak}-day streak`, detail: 'Today counts. Keep it going tomorrow.' });
   celebrateBadges(result.newBadges);
 }
 export function celebrateBadges(badges: Badge[]) {
+  for (const b of badges) pushInbox({ id: `badge:${b.id}`, icon: b.icon, title: `Badge earned: ${b.title}`, body: b.detail, url: '/learn' });
   for (const b of badges) celebrate({ emoji: b.icon, title: `Badge: ${b.title}`, detail: b.detail, confetti: true });
 }
 

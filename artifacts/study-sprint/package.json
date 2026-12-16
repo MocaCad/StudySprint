@@ -85,6 +85,7 @@
     "@capacitor/android": "~8.3.8",
     "@capacitor/app": "~8.1.2",
     "@capacitor/core": "~8.3.8",
+    "@capacitor/inappbrowser": "4.1.1",
     "@capacitor/local-notifications": "~8.3.1",
     "pdfjs-dist": "^4.10.38"
   }

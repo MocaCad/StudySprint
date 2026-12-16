@@ -89,6 +89,7 @@ export function parseNumber(raw: string): number | null {
     return Number.isFinite(value) ? value : null;
   }
   let s = raw.trim().replace(/[−–]/g, '-').replace(/\$/g, '').replace(/…/g, '').replace(/\s+/g, ' ');
+  s = s.replace(/^\+\s*/, ''); // a signed change such as +7.5 °C
   s = s.replace(/(\d)[ ,](?=\d{3}\b)/g, '$1').replace(/(\.\d+) (\d)/g, '$1$2');
   const pct = s.endsWith('%');
   if (pct) s = s.slice(0, -1);
@@ -225,6 +226,8 @@ export function recallItemsFor(note: RevisionNote, max = 2): QItem[] {
     const desc = inSpan ? item.replace(/⟦[^⟧]*⟧/g, '').replace(/^[\s:,–-]+|[\s:,–-]+$/g, '') : '';
     out.push({ ...base, id: `recall:${note.id}:formula`, prompt: `Without looking: complete the formula for ${lhs}${desc ? ` (${desc})` : ''}.`, answer: item });
   }
+  const line = note.blocks.find((b): b is Extract<NoteBlock, { kind: 'exam' }> => b.kind === 'exam' && Boolean(b.cue));
+  if (line) out.push({ ...base, id: `recall:${note.id}:exam`, prompt: `Write the exam line, as you would in the paper: ${line.cue}`, answer: line.text });
   const pts = note.blocks.find((b): b is Extract<NoteBlock, { kind: 'points' }> => b.kind === 'points' && b.items.length >= 2);
   if (pts) out.push({ ...base, id: `recall:${note.id}:points`, prompt: `From memory, write down the key points${pts.title ? ` about **${pts.title.replace(/\*\*/g, '')}**` : ` of **${note.title}**`}. Then compare.`, answer: '', points: pts.items.slice(0, 8) });
   const trap = note.blocks.find((b): b is Extract<NoteBlock, { kind: 'mistake' }> => b.kind === 'mistake');

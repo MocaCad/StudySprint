@@ -469,6 +469,27 @@
 .note-interactive { background: hsl(265 70% 55% / .06); border-color: hsl(265 60% 50% / .3); }
 .note-interactive .note-label { color: hsl(265 55% 42%); }
 .dark .note-interactive .note-label { color: hsl(265 70% 75%); }
+.note-exam { background: hsl(152 55% 42% / .1); border-color: hsl(152 55% 36% / .35); border-left-width: 4px; }
+.note-exam .note-label { color: hsl(152 60% 26%); }
+.dark .note-exam .note-label { color: hsl(152 60% 66%); }
+.note-exam-cue { font-size: .85rem; color: hsl(var(--muted-foreground)); margin-bottom: .3rem; }
+.note-exam-line { font-weight: 500; }
+.note-flow { background: hsl(var(--muted) / .55); }
+.note-flow .note-label { color: hsl(var(--primary)); }
+.note-flow li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .35rem; line-height: 1.45; }
+.flow-step { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: .55rem; padding: .18rem .5rem; font-size: .9rem; }
+.flow-arrow { color: hsl(var(--primary)); font-weight: 700; }
+.note-figure { margin: 0; }
+.note-figure-open { position: relative; display: block; width: 100%; padding: .6rem; background: #fff; border: 1px solid hsl(var(--border)); border-radius: .9rem; cursor: zoom-in; }
+.note-figure-open img { display: block; width: 100%; height: auto; }
+.note-figure-hint { position: absolute; right: .55rem; bottom: .55rem; display: inline-flex; align-items: center; gap: .25rem; font-size: .7rem; font-weight: 600; color: #333; background: rgb(255 255 255 / .9); border: 1px solid rgb(0 0 0 / .12); border-radius: 999px; padding: .15rem .5rem; }
+.note-figure figcaption { margin-top: .4rem; font-size: .85rem; color: hsl(var(--muted-foreground)); }
+.figure-viewer { position: fixed; inset: 0; z-index: 1000; background: rgb(10 10 12 / .92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem .75rem 2.5rem; }
+.figure-viewer-scroll { max-width: 100%; max-height: calc(100dvh - 6rem); overflow: auto; background: #fff; border-radius: .6rem; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.figure-viewer-scroll img { display: block; width: min(100vw - 1.5rem, 1100px); height: auto; cursor: zoom-in; }
+.figure-viewer-scroll.is-zoomed img { width: auto; max-width: none; cursor: zoom-out; }
+.figure-viewer-close { position: absolute; top: .7rem; right: .7rem; color: #fff; background: rgb(255 255 255 / .14); border-radius: 999px; padding: .45rem; }
+.figure-viewer-hint { margin-top: .6rem; color: rgb(255 255 255 / .75); font-size: .8rem; }
 .question-diagram svg text { fill: hsl(var(--foreground)); }
 .note-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .note-table th { text-align: left; font-weight: 600; background: hsl(var(--muted)); }

@@ -51,6 +51,7 @@ export const topics: TopicMeta[] = [
     ["air-water", "Chemistry of the environment"],
     ["organic", "Organic chemistry"],
     ["experimental-techniques", "Experimental techniques and chemical analysis"],
+    ["practical-skills", "Practical skills (Paper 4)"],
   ]),
   ...t("maths", [
     ["number", "Number"],

@@ -42,6 +42,11 @@ open "/learn?subject=urdu";                        shot 18-learn-urdu
 # YouTube links play in the app's own focused player
 open "/notes/maths-percentages?play=hzOb2GGHt0o";  shot 19-video-player 14
 adb shell input keyevent KEYCODE_ESCAPE
+# Paper 4 notes: drawn figures (bundled .webp), exam lines and arrow chains
+open "/notes/physics-practical-timing";            shot 20-p4-physics-note 8
+adb shell input swipe 1200 1500 1200 300 600;      shot 21-p4-physics-note-scrolled 3
+open "/notes/chemistry-practical-cation-tests";    shot 22-p4-chemistry-note 8
+open "/notes/cs-hardware";                         shot 23-cs-note-figure 8
 adb shell input keyevent KEYCODE_HOME;             shot 16-home 3
 
 # JavaScript errors from the app's web view, printed to the job log only (not published)

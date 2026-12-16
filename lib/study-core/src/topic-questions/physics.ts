@@ -255,4 +255,51 @@ export const physicsTopicQuestions = [
     part("b", "What causes day and night on Earth?", 1, "The Earth spinning on its axis once every 24 hours.", []),
     part("c", "What causes the seasons?", 1, "The tilt of the Earth's axis, so each hemisphere leans towards the Sun for part of the year.", []),
   ]),
+
+  // ───────────── Practical skills (Paper 4) ─────────────
+  q("practical-skills", "1", "easy", "Readings from instruments.", [
+    part("a", "A micrometer sleeve shows 3.5 mm and the thimble shows 41. With the jaws closed it read +0.02 mm. Find the diameter.", 2, "3.89 mm", ["Reading = 3.5 + 0.41 = 3.91 mm.", "Subtract the zero error: 3.91 − 0.02."]),
+    part("b", "Why is the thickness of 50 sheets of paper measured instead of one?", 1, "One sheet is too thin to measure precisely with a ruler; measuring 50 and dividing by 50 reduces the effect of the reading error.", []),
+    part("c", "A force meter reads 0.2 N with nothing hanging on it. With a mass on it, it reads 3.6 N. Find the weight of the mass.", 1, "3.4 N", ["Subtract the zero error: 3.6 − 0.2."]),
+  ]),
+  q("practical-skills", "2", "easy", "A pendulum experiment.", [
+    part("a", "A pendulum takes 28.6 s for 20 oscillations. Calculate the period.", 1, "1.43 s", ["T = 28.6 ÷ 20."]),
+    part("b", "Why is the fiducial marker placed at the lowest point of the swing?", 1, "The bob moves fastest there, so it is easiest to judge exactly when it passes, making the timing more accurate.", []),
+    part("c", "State one variable kept constant when investigating how l affects T, and how it is kept constant.", 1, "The amplitude (release from the same small angle each time), or the mass of the bob (use the same bob).", []),
+  ]),
+  q("practical-skills", "3", "medium", "Density by displacement.", [
+    part("a", "A stone of mass 81.0 g raises the water level in a measuring cylinder from 40 cm³ to 70 cm³. Calculate its density.", 2, "2.7 g/cm³", ["Volume = 70 − 40 = 30 cm³.", "Density = 81.0 ÷ 30."]),
+    part("b", "Two students get 1.18 g/cm³ and 1.25 g/cm³ for the same liquid. Do they agree within the limits of experimental accuracy? Show the calculation.", 2, "Yes: the difference, 0.07 g/cm³, is about 6% of the mean (1.2 g/cm³), which is less than 10%.", ["Difference = 1.25 − 1.18 = 0.07.", "0.07 ÷ 1.215 × 100 ≈ 5.8%, under 10%."]),
+    part("c", "Suggest why the stone is lowered on a thread rather than dropped in.", 1, "Dropping it would splash water out of the cylinder (or could crack it), so the measured volume would be wrong.", []),
+  ]),
+  q("practical-skills", "4", "medium", "Springs and moments.", [
+    part("a", "A spring is 4.8 cm long with no load and 7.3 cm long with a 2.0 N load. Calculate the extension per unit load.", 2, "1.25 cm/N", ["Extension = 7.3 − 4.8 = 2.5 cm.", "2.5 ÷ 2.0."]),
+    part("b", "A metre rule balances with 2.0 N hanging 30 cm from the pivot on one side. What force 20 cm from the pivot on the other side balances it?", 2, "3.0 N", ["2.0 × 30 = F × 20.", "F = 60 ÷ 20."]),
+    part("c", "How does the extension–load graph show that the spring has passed its limit of proportionality?", 1, "The line stops being straight: it curves away from the straight line through the origin.", []),
+  ]),
+  q("practical-skills", "5", "easy", "A cooling experiment.", [
+    part("a", "Why is the water stirred before each temperature reading?", 1, "So all the water is at the same temperature and the reading represents the whole of the water.", []),
+    part("b", "Explain why the temperature falls fastest at the start.", 1, "The temperature difference between the water and the surroundings is largest at the start, so energy is lost fastest.", []),
+    part("c", "Two beakers are compared, but one starts at 80 °C and the other at 70 °C. Why is this not a fair test?", 1, "The rate of cooling depends on the temperature difference with the room, so both must start at the same temperature.", []),
+  ]),
+  q("practical-skills", "6", "easy", "Optics with pins and lenses.", [
+    part("a", "Why should pins P1 and P2 be placed far apart?", 1, "A small error in placing a pin then causes a smaller error in the direction of the line drawn through them.", []),
+    part("b", "The angle between a ray and the surface of a glass block is 60°. What is the angle of incidence?", 1, "30°", ["Angles are measured from the normal: 90 − 60."]),
+    part("c", "Describe a quick way to find the focal length of a converging lens.", 2, "Focus a distant object (e.g. a window) onto a screen using the lens; the distance from the centre of the lens to the screen is f.", []),
+  ]),
+  q("practical-skills", "7", "easy", "Finding the resistance of a wire.", [
+    part("a", "The voltmeter reads 1.8 V and the ammeter reads 0.30 A. Calculate the resistance.", 1, "6.0 Ω", ["R = V ÷ I = 1.8 ÷ 0.30."]),
+    part("b", "Why is the circuit switched off between readings?", 1, "To stop the wire heating up, which would change its resistance.", []),
+    part("c", "Describe how the voltmeter is connected to measure the p.d. across the wire.", 1, "In parallel, with its leads connected to each end of the wire (the two crocodile clips).", []),
+  ]),
+  q("practical-skills", "8", "medium", "Graphs and gradients.", [
+    part("a", "A best-fit line passes through (10 cm, 0.20 s²) and (90 cm, 3.40 s²). Calculate the gradient.", 2, "0.040 s²/cm", ["Δy = 3.40 − 0.20 = 3.20 s²; Δx = 90 − 10 = 80 cm.", "Gradient = 3.20 ÷ 80."]),
+    part("b", "A graph of V against l is a straight line that does not pass through the origin. Is V proportional to l? Explain.", 1, "No: for proportionality the straight line must pass through the origin.", []),
+    part("c", "Why should the gradient triangle be large?", 1, "Reading errors are then a smaller fraction of Δy and Δx, so the gradient is more accurate.", []),
+  ]),
+  q("practical-skills", "9", "hard", "Errors and planning.", [
+    part("a", "A ruler is worn at the end, so every length reads 2 mm too long. Is this a random or a systematic error, and how is it corrected?", 2, "Systematic. Subtract 2 mm from every reading, or measure from a clear mark such as 10.0 cm and subtract.", []),
+    part("b", "How many values of the independent variable should be used, and how should they be chosen?", 2, "At least 5 values, spread evenly over a wide range.", []),
+    part("c", "Plan an experiment to find how the length of a wire affects its resistance.", 4, "Change the length between crocodile clips, measured with a metre rule (e.g. 20 to 100 cm in 20 cm steps). Measure V with a voltmeter in parallel and I with an ammeter in series; R = V ÷ I. Keep the same wire material and diameter, and switch off between readings so the temperature stays the same. Plot R against l: a straight line through the origin shows R is proportional to l.", []),
+  ]),
 ];

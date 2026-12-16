@@ -76,6 +76,8 @@ Run `pnpm --filter @workspace/db run push` after pulling schema changes (the pos
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
 
 ## Explained simply, videos, My papers
+- Note blocks (`lib/study-core/src/notes/types.ts`): besides text/points/formula/example/tip/mistake/table/diagram/interactive there are `image` (a figure in `artifacts/study-sprint/public/notes-img/<subject>/*.webp`, src relative to the site root, with its pixel size; rendered with a tap-to-zoom viewer), `exam` (an exam line plus the `cue` it answers; lessons turn it into a recall question) and `flow` (a topic as chains of arrows, one chain per item).
+- Paper 4 practice: `physics:practical-skills` and `chemistry:practical-skills` have notes, topic questions, flashcards and fresh-number generators (`artifacts/study-sprint/src/lib/generators.ts`).
 - Maths markup: content strings wrap maths in `⟦ … ⟧` using plain notation (`a/b`, `√(…)`, `x²`, `sin A`); `artifacts/study-sprint/src/lib/math.ts` converts it to LaTeX and `Rich` (pages/notes.tsx) renders it with KaTeX. Mark maths this way in any new content.
 - `artifacts/study-sprint/src/components/desmos.tsx`: Desmos panel (sidebar button, mobile header button) and the `/desmos` page; iframes of desmos.com/calculator and /scientific, kept mounted once opened.
 - `lib/study-core/src/notes/simple.ts` (+ `simple-sciences.ts`, `simple-languages.ts`, helpers in `video-links.ts`): plain-language explanation and lecture video links for every note (`simpleByNoteId`). Every note id must have an entry. Video links are verified topic pages or YouTube search URLs for a named teacher plus topic.

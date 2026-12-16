@@ -242,4 +242,92 @@ export const csTopicQuestions = [
   q("boolean-logic", "6", "medium", "X = (A XOR B) AND C", [
     part("", "For which inputs is X = 1?", 2, "A = 0, B = 1, C = 1 and A = 1, B = 0, C = 1", []),
   ]),
+
+  // ───────────── Exam-style questions in the style of the expert notes ─────────────
+  q("data-representation", "7", "easy", undefined, [
+    part("", "Convert denary 201 into 8-bit binary and into hexadecimal.", 2, "11001001; C9", ["201 = 128 + 64 + 8 + 1 → 11001001.", "Split into 1100 1001 → C and 9."]),
+  ]),
+  q("data-representation", "8", "easy", undefined, [
+    part("", "Give two reasons why programmers use hexadecimal instead of binary.", 2, "It is shorter (fewer digits to write); it is easier for people to read and remember, so fewer errors are made when copying; it converts easily because one hex digit = 4 bits. Not: “it uses less memory”.", []),
+  ]),
+  q("data-representation", "9", "medium", undefined, [
+    part("", "An image is 512 × 256 pixels with a colour depth of 8 bits. Calculate its size in KiB, showing the working.", 2, "128 KiB", ["512 × 256 × 8 = 1 048 576 bits; ÷ 8 = 131 072 bytes.", "131 072 ÷ 1024 = 128 KiB."]),
+  ]),
+  q("data-transmission", "7", "easy", undefined, [
+    part("", "Describe the structure of a data packet.", 3, "Header: the destination address, the originator's (source) address and the packet number. Payload: the actual data. Trailer: an error check and an end-of-packet marker.", []),
+  ]),
+  q("data-transmission", "8", "medium", undefined, [
+    part("", "Describe how an automatic repeat query (ARQ) makes sure data is received without error.", 4, "The sender starts a timer when it sends the data. The receiver checks the data for errors. If there is no error it sends a positive acknowledgement; if there is an error it sends a negative acknowledgement. If no acknowledgement arrives before the timeout, or a negative one arrives, the data is resent.", []),
+  ]),
+  q("data-transmission", "9", "medium", undefined, [
+    part("", "Explain why USB uses serial rather than parallel transmission.", 2, "Serial sends one bit at a time down one wire, so the bits can't arrive out of sync (no skew); this makes it reliable over longer cables, with less interference and a cheaper cable.", []),
+  ]),
+  q("hardware", "7", "medium", undefined, [
+    part("", "Describe how the PC, MAR, MDR and CIR are used in the fetch stage.", 4, "The PC holds the address of the next instruction. The address is copied to the MAR. The PC is incremented. The instruction at that address is fetched along the data bus into the MDR, then copied into the CIR.", []),
+  ]),
+  q("hardware", "8", "medium", undefined, [
+    part("", "Explain why a computer needs both RAM and ROM.", 4, "ROM is non-volatile, so it keeps the start-up instructions when the power is off; RAM is volatile and empty at start-up, so it can't hold them. RAM is read/write, so it can hold the programs and data currently in use, which change constantly.", []),
+  ]),
+  q("hardware", "9", "easy", undefined, [
+    part("", "A greenhouse waters its plants automatically. Identify two sensors it could use and what each one measures.", 4, "Moisture sensor: how wet the soil is. Humidity sensor: water vapour in the air. (Also: temperature sensor, air temperature; light sensor, light intensity.)", []),
+  ]),
+  q("software", "7", "medium", undefined, [
+    part("", "Describe how the CPU handles an interrupt.", 4, "The CPU checks for interrupts at the end of each FDE cycle and checks the interrupt's priority. If it is higher, the current task's state is saved, the interrupt service routine is run, then the saved state is restored and the original task continues.", []),
+  ]),
+  q("software", "8", "easy", undefined, [
+    part("", "Give two differences between a compiler and an interpreter.", 4, "A compiler translates the whole program in one go; an interpreter translates one line at a time. A compiler produces an executable file; an interpreter does not. (Also: a compiler reports all errors at the end; an interpreter stops at the first error.)", []),
+  ]),
+  q("software", "9", "medium", undefined, [
+    part("", "Explain two benefits of using a high-level language rather than a low-level language.", 4, "Easier to read and write, because it is close to English. Easier to debug, so errors are found and fixed faster. (Also: machine independent, so the program can run on different types of computer.)", []),
+  ]),
+  q("internet", "7", "medium", undefined, [
+    part("", "Describe how a web page is located, retrieved and displayed when a user enters a URL.", 5, "The browser sends the domain name to a DNS server. The DNS finds the matching IP address and sends it back to the browser. The browser sends a request to the web server at that IP address. The web server sends the page as HTML. The browser renders the HTML and displays the page.", []),
+  ]),
+  q("internet", "8", "medium", undefined, [
+    part("", "Explain the difference between phishing and pharming.", 4, "Phishing: a fake email or message is sent to the user, containing a link to a fake website that the user has to click. Pharming: malicious code is installed on the computer or a DNS server, which redirects the user to a fake website even when they type the correct URL.", []),
+  ]),
+  q("internet", "9", "easy", undefined, [
+    part("", "Describe how two-step verification helps protect an online bank account.", 3, "After the password is entered, a second check is needed, e.g. a one-time code sent to the user's phone or email. A hacker who has stolen or guessed the password still can't log in without the phone.", []),
+  ]),
+  q("emerging-tech", "7", "medium", undefined, [
+    part("", "Describe how sensors, a microprocessor and actuators keep a greenhouse at the right temperature.", 5, "A temperature sensor measures the temperature and an ADC converts the reading to digital. The microprocessor compares it with a preset value. If it is too high, it sends a signal to an actuator to open a window or turn on a fan; if too low, it turns on a heater. The process repeats continuously.", []),
+  ]),
+  q("emerging-tech", "8", "easy", undefined, [
+    part("", "State the three characteristics of a robot.", 3, "A mechanical structure or framework; electrical components such as sensors, microprocessors and actuators; it is programmable.", []),
+  ]),
+  q("emerging-tech", "9", "medium", undefined, [
+    part("", "Name the four components of an expert system, and describe the role of the inference engine.", 5, "Knowledge base, rule base, inference engine and interface. The inference engine applies the rules in the rule base to the facts in the knowledge base to reach a conclusion, and decides which question to ask the user next.", []),
+  ]),
+  q("algorithms", "7", "easy", undefined, [
+    part("", "A program accepts ages from 16 to 65. Give two sets of boundary test data.", 2, "16 and 15; 65 and 66.", []),
+  ]),
+  q("algorithms", "8", "easy", undefined, [
+    part("", "Explain the difference between validation and verification.", 2, "Validation is an automatic check that the data is reasonable and follows set rules. Verification checks that the data has been entered or copied accurately from the original.", []),
+  ]),
+  q("algorithms", "9", "medium", undefined, [
+    part("", "Write pseudocode to input 10 numbers and output the largest.", 4, "INPUT the first number and store it as Max. FOR Count ← 2 TO 10: INPUT Number; IF Number > Max THEN Max ← Number. After the loop, OUTPUT Max.", []),
+  ]),
+  q("programming", "7", "easy", undefined, [
+    part("", "Explain the difference between a procedure and a function.", 2, "A function returns a single value to where it was called; a procedure does not return a value and is called as a statement with CALL.", []),
+  ]),
+  q("programming", "8", "medium", undefined, [
+    part("", "Write pseudocode that inputs a word and outputs how many times the letter 'a' appears in it.", 4, "INPUT Word; Count ← 0. FOR Position ← 1 TO LENGTH(Word): IF SUBSTRING(Word, Position, 1) = 'a' THEN Count ← Count + 1. After the loop, OUTPUT Count.", []),
+  ]),
+  q("programming", "9", "easy", undefined, [
+    part("", "Which loop would be used to validate an input, and why?", 2, "A REPEAT … UNTIL (post-condition) loop, because it always runs at least once, so the input is always asked for before it is checked.", []),
+  ]),
+  q("databases", "7", "easy", "The table PRODUCT.", [
+    part("a", "Identify the primary key of PRODUCT and explain why it is suitable.", 2, "ProductID: each product has a different value, so it uniquely identifies each record.", []),
+    part("b", "Write an SQL query to show the Name and Stock of every product priced under 5.00, in alphabetical order of Name.", 4, "SELECT Name, Stock FROM PRODUCT WHERE Price < 5.00 ORDER BY Name; (Output: Notebook 50, Pen 200.)", []),
+    part("c", "Give the output of: SELECT COUNT(*) FROM PRODUCT WHERE Price > 1.00;", 1, "3", ["Notebook, Mouse and Cable cost more than 1.00."]),
+  ], { diagram: { kind: "table", head: ["ProductID", "Name", "Category", "Price", "Stock"], rows: [["P01", "Pen", "Stationery", "0.50", "200"], ["P02", "Notebook", "Stationery", "2.00", "50"], ["P03", "Mouse", "Electronics", "12.00", "15"], ["P04", "Cable", "Electronics", "5.00", "0"]] } }),
+  q("boolean-logic", "7", "medium", "X = (A OR B) AND NOT C", [
+    part("", "Give the output X for each row, in the order A B C = 000 to 111.", 4, "0, 0, 1, 0, 1, 0, 1, 0", ["X is 1 only when A or B is 1 and C is 0: rows 010, 100 and 110."]),
+  ]),
+  q("boolean-logic", "8", "easy", undefined, [
+    part("", "Which single logic gate outputs 1 only when its two inputs are different?", 1, "XOR (EOR)", []),
+  ]),
+  q("boolean-logic", "9", "medium", undefined, [
+    part("", "A pump P switches on if the level sensor L is 1 and the manual switch M is 0, or if the emergency switch E is 1. Write the logic expression.", 3, "P = (L AND NOT M) OR E", []),
+  ]),
 ];

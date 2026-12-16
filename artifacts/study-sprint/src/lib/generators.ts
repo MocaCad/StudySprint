@@ -462,6 +462,169 @@ const transmissionTime: Gen = (r) => {
 };
 
 /** Fresh-question makers by subject and topic. Topics without one just don't get fresh questions. */
+// ───────────────────────────── Paper 4 practical skills ─────────────────────────────
+
+/** Readings written the way Paper 4 wants them: fixed decimal places. */
+const fixed = (x: number, dp: number) => num(x, dp);
+/** A calculated physics result, written to 3 significant figures. */
+const sf3 = (v: number): [Target, string] => [to3sf(v), fmt3(v)];
+
+const micrometer: Gen = (r) => {
+  const sleeve = int(r, 2, 14) / 2; const thimble = int(r, 1, 49); const zero = pick(r, [0.01, 0.02, 0.03, -0.01, -0.02]);
+  const reading = round(sleeve + thimble / 100, 2); const d = round(reading - zero, 2);
+  return {
+    prompt: `A micrometer sleeve shows ${fixed(sleeve, 1)} mm and the thimble shows ${thimble}. With the jaws closed it read ${zero > 0 ? '+' : '−'}${fixed(Math.abs(zero), 2)} mm. Find the diameter.`,
+    steps: [`Reading = ${fixed(sleeve, 1)} + ${fixed(thimble / 100, 2)} = ${fixed(reading, 2)} mm`, `Subtract the zero error: ${fixed(reading, 2)} − (${zero > 0 ? '+' : '−'}${fixed(Math.abs(zero), 2)}) = ${fixed(d, 2)} mm`],
+    answer: `${fixed(d, 2)} mm`, target: toDp(d, 2), unit: 'mm',
+  };
+};
+
+const pendulumPeriod: Gen = (r) => {
+  const n = pick(r, [10, 20, 20, 25]); const T = int(r, 80, 220) / 100; const total = round(T * n + (int(r, -2, 2)) / 10, 1);
+  const t = total / n;
+  const [target, shown] = sf3(t);
+  return {
+    prompt: `A pendulum takes ${fixed(total, 1)} s for ${n} oscillations. Calculate the period.`,
+    steps: ['T = total time ÷ number of oscillations', `T = ${fixed(total, 1)} ÷ ${n} = ${shown} s`],
+    answer: `${shown} s`, target, unit: 's',
+  };
+};
+
+const displacementDensity: Gen = (r) => {
+  const v1 = int(r, 3, 8) * 10; const v = int(r, 8, 40); const rho = pick(r, [2.4, 2.5, 2.6, 2.7, 2.8, 3.0, 7.9, 8.9]);
+  const m = round(rho * v, 1); const dens = m / v;
+  const [target, shown] = sf3(dens);
+  return {
+    prompt: `A stone of mass ${fixed(m, 1)} g raises the water level in a measuring cylinder from ${v1} cm³ to ${v1 + v} cm³. Calculate the density of the stone.`,
+    steps: [`Volume = ${v1 + v} − ${v1} = ${v} cm³`, `Density = mass ÷ volume = ${fixed(m, 1)} ÷ ${v} = ${shown} g/cm³`],
+    answer: `${shown} g/cm³`, target, unit: 'g/cm³',
+  };
+};
+
+const extensionPerLoad: Gen = (r) => {
+  const l0 = int(r, 30, 120) / 10; const load = pick(r, [1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0]); const k = pick(r, [0.4, 0.5, 0.6, 0.8, 1.2, 1.25, 1.5, 2.0]);
+  const ext = round(load * k, 1); const l1 = round(l0 + ext, 1); const per = ext / load;
+  const [target, shown] = sf3(per);
+  return {
+    prompt: `A spring is ${fixed(l0, 1)} cm long with no load and ${fixed(l1, 1)} cm long with a ${fixed(load, 1)} N load. Calculate the extension per unit load.`,
+    steps: [`Extension = ${fixed(l1, 1)} − ${fixed(l0, 1)} = ${fixed(ext, 1)} cm`, `Extension per unit load = ${fixed(ext, 1)} ÷ ${fixed(load, 1)} = ${shown} cm/N`],
+    answer: `${shown} cm/N`, target, unit: 'cm/N',
+  };
+};
+
+const tenPercent: Gen = (r) => {
+  const a = int(r, 110, 300) / 100; const b = round(a * (1 + pick(r, [0.03, 0.05, 0.06, 0.08, 0.12, 0.15, 0.2])), 2);
+  const diff = round(b - a, 2); const mean = (a + b) / 2; const pct = (diff / mean) * 100;
+  return {
+    prompt: `Two results for the density of the same liquid are ${fixed(a, 2)} g/cm³ and ${fixed(b, 2)} g/cm³. Calculate the percentage difference (difference ÷ mean × 100). Do they agree within the limits of experimental accuracy?`,
+    steps: [`Difference = ${fixed(b, 2)} − ${fixed(a, 2)} = ${fixed(diff, 2)}; mean = ${fmt3(mean)}`, `${fixed(diff, 2)} ÷ ${fmt3(mean)} × 100 = ${num(Number(pct.toPrecision(2)))}%`, pct < 10 ? 'Under 10%, so the results agree.' : '10% or more, so the results do not agree.'],
+    answer: `${num(Number(pct.toPrecision(2)))}% (${pct < 10 ? 'they agree' : 'they do not agree'})`, target: { value: pct, display: num(Number(pct.toPrecision(2))), decimals: 0, approx: true, sf: 2 }, unit: '%',
+  };
+};
+
+const meterResistance: Gen = (r) => {
+  const i = int(r, 4, 24) * 0.05; const rr = pick(r, [2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10]); const v = round(i * rr, 1); const res = v / round(i, 2);
+  const [target, shown] = sf3(res);
+  return {
+    prompt: `The voltmeter across a wire reads ${fixed(v, 1)} V and the ammeter reads ${fixed(i, 2)} A. Calculate the resistance of the wire.`,
+    steps: ['R = V ÷ I', `R = ${fixed(v, 1)} ÷ ${fixed(i, 2)} = ${shown} Ω`],
+    answer: `${shown} Ω`, target, unit: 'Ω',
+  };
+};
+
+const balanceRule: Gen = (r) => {
+  const f1 = pick(r, [1.0, 1.5, 2.0, 2.5, 3.0, 4.0]); const d1 = int(r, 2, 9) * 5; const f2 = pick(r, [1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0]);
+  const d2 = (f1 * d1) / f2; const [target, shown] = sf3(d2);
+  return {
+    prompt: `A metre rule balances on a pivot. A ${fixed(f1, 1)} N load hangs ${d1} cm from the pivot on one side. How far from the pivot on the other side must a ${fixed(f2, 1)} N load hang?`,
+    steps: ['At balance, F₁ × d₁ = F₂ × d₂', `${fixed(f1, 1)} × ${d1} = ${fixed(f2, 1)} × d`, `d = ${num(f1 * d1)} ÷ ${fixed(f2, 1)} = ${shown} cm`],
+    answer: `${shown} cm`, target, unit: 'cm',
+  };
+};
+
+const gradientTriangle: Gen = (r) => {
+  const x1 = int(r, 1, 3) * 10; const x2 = x1 + int(r, 5, 8) * 10; const g = pick(r, [0.02, 0.025, 0.04, 0.05, 0.08, 0.1]); const c = int(r, 0, 5) / 10;
+  const y1 = round(c + g * x1, 2); const y2 = round(c + g * x2, 2); const grad = (y2 - y1) / (x2 - x1);
+  const [target, shown] = sf3(grad);
+  return {
+    prompt: `A best-fit line on a graph of T² / s² against l / cm passes through (${x1} cm, ${fixed(y1, 2)} s²) and (${x2} cm, ${fixed(y2, 2)} s²). Calculate the gradient.`,
+    steps: [`Δy = ${fixed(y2, 2)} − ${fixed(y1, 2)} = ${fixed(y2 - y1, 2)} s²`, `Δx = ${x2} − ${x1} = ${x2 - x1} cm`, `Gradient = ${fixed(y2 - y1, 2)} ÷ ${x2 - x1} = ${shown} s²/cm`],
+    answer: `${shown} s²/cm`, target, unit: 's²/cm',
+  };
+};
+
+const zeroErrorForce: Gen = (r) => {
+  const z = pick(r, [0.1, 0.2, 0.3, 0.4]); const w = int(r, 10, 60) / 10; const reading = round(w + z, 1);
+  return {
+    prompt: `A force meter reads ${fixed(z, 1)} N with nothing hanging on it. With a load on it, it reads ${fixed(reading, 1)} N. What is the weight of the load?`,
+    steps: ['Every reading is too high by the zero error.', `${fixed(reading, 1)} − ${fixed(z, 1)} = ${fixed(w, 1)} N`],
+    answer: `${fixed(w, 1)} N`, target: toDp(w, 1), unit: 'N',
+  };
+};
+
+/** A burette reading: two decimal places ending in 0 or 5. */
+const buretteReading = (r: Rand, lo: number, hi: number) => int(r, lo * 20, hi * 20) / 20;
+
+const titre: Gen = (r) => {
+  const start = buretteReading(r, 0, 2); const vol = buretteReading(r, 15, 30); const end = round(start + vol, 2);
+  return {
+    prompt: `A burette reads ${fixed(start, 2)} cm³ at the start of a titration and ${fixed(end, 2)} cm³ at the end. Calculate the titre.`,
+    steps: ['Titre = final reading − initial reading', `${fixed(end, 2)} − ${fixed(start, 2)} = ${fixed(vol, 2)} cm³ (two decimal places)`],
+    answer: `${fixed(vol, 2)} cm³`, target: toDp(vol, 2), unit: 'cm³',
+  };
+};
+
+const concordantMean: Gen = (r) => {
+  const base = buretteReading(r, 18, 28); const other = round(base + pick(r, [0.10, -0.10, 0.10, 0]), 2);
+  const off = round(base + pick(r, [0.35, 0.40, 0.50, -0.40]), 2); const rough = round(base + pick(r, [0.60, 0.75, 0.90]), 2);
+  const titres = pick(r, [[base, off, other], [off, base, other], [base, other, off]]);
+  const mean = round((base + other) / 2, 2);
+  return {
+    prompt: `The titres in a titration are: rough ${fixed(rough, 2)} cm³, then ${titres.map((t) => fixed(t, 2)).join(', ')} cm³. Calculate the mean titre.`,
+    steps: ['Use only the concordant titres (within 0.10 cm³ of each other); leave out the rough one.', `Concordant: ${fixed(base, 2)} and ${fixed(other, 2)}`, `Mean = (${fixed(base, 2)} + ${fixed(other, 2)}) ÷ 2 = ${fixed(mean, 2)} cm³`],
+    answer: `${fixed(mean, 2)} cm³`, target: toDp(mean, 2), unit: 'cm³',
+  };
+};
+
+const titrationConc: Gen = (r) => {
+  const diprotic = r() < 0.35; const cAcid = pick(r, [0.050, 0.100, 0.150, 0.200]); const vAcid = buretteReading(r, 10, 28);
+  const molAcid = (cAcid * vAcid) / 1000; const molBase = diprotic ? molAcid * 2 : molAcid; const c = molBase / 0.025;
+  const acid = diprotic ? 'sulfuric acid, H₂SO₄' : 'hydrochloric acid, HCl';
+  return {
+    prompt: `25.0 cm³ of sodium hydroxide is neutralised by ${fixed(vAcid, 2)} cm³ of ${fixed(cAcid, 3)} mol/dm³ ${acid}. ${diprotic ? 'H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O.' : 'HCl + NaOH → NaCl + H₂O.'} Calculate the concentration of the sodium hydroxide.`,
+    steps: [`Moles of acid = ${fixed(cAcid, 3)} × ${fixed(vAcid, 2)} ÷ 1000 = ${fmt3(molAcid)} mol`, diprotic ? `Ratio 1 : 2, so moles of NaOH = 2 × ${fmt3(molAcid)} = ${fmt3(molBase)} mol` : `Ratio 1 : 1, so moles of NaOH = ${fmt3(molBase)} mol`, `Concentration = ${fmt3(molBase)} ÷ 0.0250 = ${fmt3(c)} mol/dm³`],
+    answer: `${fmt3(c)} mol/dm³`, target: to3sf(c), unit: 'mol/dm³',
+  };
+};
+
+const rfValue: Gen = (r) => {
+  const front = pick(r, [6.0, 8.0, 10.0, 12.0]); const rf = int(r, 2, 18) / 20; const spot = round(rf * front, 1);
+  return {
+    prompt: `On a chromatogram a dye moves ${fixed(spot, 1)} cm and the solvent front moves ${fixed(front, 1)} cm from the baseline. Calculate the Rf value.`,
+    steps: ['Rf = distance moved by the substance ÷ distance moved by the solvent front', `Rf = ${fixed(spot, 1)} ÷ ${fixed(front, 1)} = ${fixed(rf, 2)} (no units)`],
+    answer: fixed(rf, 2), target: toDp(rf, 2),
+  };
+};
+
+const temperatureChange: Gen = (r) => {
+  const start = int(r, 36, 50) / 2; const up = r() < 0.6; const d = int(r, 3, 30) / 2; const end = up ? start + d : start - d; const change = end - start;
+  return {
+    prompt: `The initial temperature of a reaction mixture is ${fixed(start, 1)} °C and the ${up ? 'highest' : 'lowest'} temperature reached is ${fixed(end, 1)} °C. Calculate the temperature change, with its sign.`,
+    steps: ['Temperature change = final − initial', `${fixed(end, 1)} − ${fixed(start, 1)} = ${change > 0 ? '+' : '−'}${fixed(Math.abs(change), 1)} °C`, up ? 'The temperature rose, so the reaction is exothermic.' : 'The temperature fell, so the reaction is endothermic.'],
+    answer: `${change > 0 ? '+' : '−'}${fixed(Math.abs(change), 1)} °C (${up ? 'exothermic' : 'endothermic'})`, target: toDp(change, 1), unit: '°C',
+  };
+};
+
+const crossRate: Gen = (r) => {
+  const t = pick(r, [16, 20, 25, 32, 40, 50, 64, 80, 125]); const rate = 1 / t;
+  const [target, shown] = niceOr3sf(rate);
+  return {
+    prompt: `In a disappearing-cross experiment the cross can no longer be seen after ${t} s. Calculate the rate, using rate = 1 ÷ time.`,
+    steps: ['rate = 1 ÷ time', `rate = 1 ÷ ${t} = ${shown} s⁻¹`],
+    answer: `${shown} s⁻¹`, target, unit: 's⁻¹',
+  };
+};
+
 export const GENERATORS: Record<string, Gen[]> = {
   'maths:number': [percentChange, reversePercent, ratioShare, compoundInterest, hcfLcm, standardForm],
   'maths:algebra': [linearEquation, simultaneous, substitution, quadraticRoot, fractionalIndex],
@@ -478,8 +641,10 @@ export const GENERATORS: Record<string, Gen[]> = {
   'physics:electric-circuits': [resistorsCombo, ohmsLaw],
   'physics:electromagnetic-effects': [transformer],
   'physics:nuclear-physics': [halfLife],
+  'physics:practical-skills': [micrometer, pendulumPeriod, displacementDensity, extensionPerLoad, tenPercent, meterResistance, balanceRule, gradientTriangle, zeroErrorForce],
   'chemistry:stoichiometry': [molesFromMass, massFromMoles, gasVolume, concentration, percentYield, relativeFormulaMass],
   'chemistry:atoms-elements-compounds': [subatomic, relativeFormulaMass],
+  'chemistry:practical-skills': [titre, concordantMean, titrationConc, rfValue, temperatureChange, crossRate],
   'computer-science:data-representation': [binaryToDenary, denaryToHexValue, imageFileSize, soundFileSize],
   'computer-science:data-transmission': [transmissionTime],
   'computer-science:boolean-logic': [logicGate],

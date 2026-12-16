@@ -1,8 +1,9 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import katex from 'katex';
 import { plainToLatex } from '@/lib/math';
-import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Check, CheckCircle2, ChevronDown, ChevronRight, Circle, ExternalLink, Languages, Lightbulb, ListChecks, PenLine, PlayCircle, Search, Sigma, Smile, X, Youtube } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Maximize2, Quote, Route, ArrowRight, BookOpen, BrainCircuit, Check, CheckCircle2, ChevronDown, ChevronRight, Circle, ExternalLink, Languages, Lightbulb, ListChecks, PenLine, PlayCircle, Search, Sigma, Smile, X, Youtube } from 'lucide-react';
 import { Link, useParams, useSearch } from 'wouter';
 import { lectureEmbeds, noteById, notesForSubject, simpleByNoteId, questionsForTopic, subjectById, topicsBySubject, type NoteBlock, type RevisionNote } from '@workspace/study-core';
 import { setNoteRead, useStudyProgress } from '@/lib/study-progress';
@@ -92,6 +93,12 @@ function Block({ block }: { block: NoteBlock }) {
       return <Diagram spec={block.spec} />;
     case 'interactive':
       return <InteractiveBlock widget={block.widget} />;
+    case 'image':
+      return <NoteFigure block={block} />;
+    case 'exam':
+      return <div className="note-box note-exam"><div className="note-label"><Quote size={13} /> Exam line</div>{block.cue && <p className="note-exam-cue"><Rich text={block.cue} /></p>}<p className="note-exam-line">“<Rich text={block.text} />”</p></div>;
+    case 'flow':
+      return <div className="note-box note-flow"><div className="note-label"><Route size={13} /> {block.title ?? 'In arrows'}</div><ul className="space-y-2">{block.items.map((item, i) => <li key={i}>{item.split(/\s*→\s*/).map((step, k) => <Fragment key={k}>{k > 0 && <span className="flow-arrow" aria-label="then">→</span>}<span className="flow-step"><Rich text={step} /></span></Fragment>)}</li>)}</ul></div>;
     case 'table':
       return <div>{block.title && <h3 className="mb-2 text-base font-semibold"><Rich text={block.title} /></h3>}<div className="overflow-x-auto"><table className="note-table"><thead><tr>{block.header.map((h, i) => <th key={i} dir="auto"><Rich text={h} /></th>)}</tr></thead><tbody>{block.rows.map((row, r) => <tr key={r}>{row.map((cell, i) => <td key={i} dir="auto"><Rich text={cell} /></td>)}</tr>)}</tbody></table></div></div>;
   }
@@ -105,7 +112,39 @@ function blockText(block: NoteBlock): string {
     case 'table': return `${block.title ?? ''} ${block.header.join(' ')} ${block.rows.flat().join(' ')}`;
     case 'diagram': return `${block.caption ?? ''} ${block.spec.kind === 'code' ? block.spec.lines.join(' ') : block.spec.kind === 'table' ? block.spec.rows.flat().join(' ') : ''}`;
     case 'interactive': return block.title ?? '';
+    case 'image': return `${block.alt} ${block.caption ?? ''}`;
+    case 'exam': return `${block.cue ?? ''} ${block.text}`;
+    case 'flow': return `${block.title ?? ''} ${block.items.join(' ')}`;
   }
+}
+
+/** A drawn figure. Tap to open it full screen; tap again to zoom in and pan around. */
+function NoteFigure({ block }: { block: Extract<NoteBlock, { kind: 'image' }> }) {
+  const [open, setOpen] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
+  const src = `${import.meta.env.BASE_URL}${block.src}`;
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; };
+  }, [open]);
+  return <figure className="note-figure">
+    <button type="button" className="note-figure-open" onClick={() => { setZoomed(false); setOpen(true); }} aria-label={`Enlarge: ${block.alt}`}>
+      <img src={src} alt={block.alt} width={block.w} height={block.h} loading="lazy" decoding="async" />
+      <span className="note-figure-hint"><Maximize2 size={12} /> Enlarge</span>
+    </button>
+    {block.caption && <figcaption><Rich text={block.caption} /></figcaption>}
+    {open && createPortal(<div className="figure-viewer" role="dialog" aria-modal="true" aria-label={block.alt} onClick={() => setOpen(false)}>
+      <button type="button" className="figure-viewer-close" onClick={() => setOpen(false)} aria-label="Close"><X size={20} /></button>
+      <div className={`figure-viewer-scroll ${zoomed ? 'is-zoomed' : ''}`} onClick={(e) => e.stopPropagation()}>
+        <img src={src} alt={block.alt} width={block.w} height={block.h} onClick={() => setZoomed((z) => !z)} />
+      </div>
+      <p className="figure-viewer-hint">{zoomed ? 'Drag to move around · tap to fit' : 'Tap the picture to zoom in'}</p>
+    </div>, document.body)}
+  </figure>;
 }
 
 function SubjectTabs({ active, hrefFor }: { active: string; hrefFor: (id: string) => string }) {

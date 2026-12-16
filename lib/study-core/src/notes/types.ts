@@ -18,7 +18,13 @@ export type NoteBlock =
   | { kind: "mistake"; text: string }
   | { kind: "table"; title?: string; header: string[]; rows: string[][] }
   | { kind: "diagram"; spec: DiagramSpec; caption?: string }
-  | { kind: "interactive"; widget: InteractiveWidget; title?: string };
+  | { kind: "interactive"; widget: InteractiveWidget; title?: string }
+  /** A drawn figure kept in public/ (src is relative to the site root, e.g. "notes-img/physics/pendulum.webp"). */
+  | { kind: "image"; src: string; alt: string; w: number; h: number; caption?: string }
+  /** A sentence that can be written in the exam as it stands; `cue` is the situation it answers. */
+  | { kind: "exam"; text: string; cue?: string }
+  /** A topic squeezed into chains of arrows ("A → B → C"), one chain per item. */
+  | { kind: "flow"; title?: string; items: string[] };
 
 export interface RevisionNote {
   id: string;
@@ -41,3 +47,6 @@ export const mistake = (t: string): NoteBlock => ({ kind: "mistake", text: t });
 export const table = (header: string[], rows: string[][], title?: string): NoteBlock => ({ kind: "table", header, rows, title });
 export const diagram = (spec: DiagramSpec, caption?: string): NoteBlock => ({ kind: "diagram", spec, caption });
 export const interactive = (widget: InteractiveWidget, title?: string): NoteBlock => ({ kind: "interactive", widget, title });
+export const image = (src: string, alt: string, size: [number, number], caption?: string): NoteBlock => ({ kind: "image", src, alt, w: size[0], h: size[1], ...(caption ? { caption } : {}) });
+export const exam = (text: string, cue?: string): NoteBlock => ({ kind: "exam", text, ...(cue ? { cue } : {}) });
+export const flow = (items: string[], title = "In arrows"): NoteBlock => ({ kind: "flow", items, title });

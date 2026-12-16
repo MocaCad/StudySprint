@@ -332,4 +332,56 @@ export const chemistryTopicQuestions = [
     part("b", "Which ion gives a red-brown precipitate?", 1, "Fe³⁺", []),
     part("c", "Two ions give white precipitates that dissolve in excess. Name them.", 2, "Zn²⁺ and Al³⁺", []),
   ]),
+
+  // ───────────── Practical skills (Paper 4) ─────────────
+  q("practical-skills", "1", "easy", "Apparatus and readings.", [
+    part("a", "Name the apparatus used to put exactly 25.0 cm³ of sodium hydroxide solution into a conical flask.", 1, "A (volumetric) pipette. Not a burette alone or a measuring cylinder.", []),
+    part("b", "A burette reads 1.20 cm³ at the start and 24.65 cm³ at the end. Calculate the volume added.", 1, "23.45 cm³", ["Titre = 24.65 − 1.20, written to two decimal places."]),
+    part("c", "Suggest why a gas syringe is better than collecting carbon dioxide over water.", 1, "Carbon dioxide is slightly soluble in water, so some would dissolve and the measured volume would be too low.", []),
+  ]),
+  q("practical-skills", "2", "medium", "A titration. H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O", [
+    part("a", "The titres are: rough 25.40 cm³, then 24.70, 25.10 and 24.60 cm³. Calculate the mean titre.", 2, "24.65 cm³", ["Use only the concordant titres (within 0.10 cm³): 24.70 and 24.60.", "(24.70 + 24.60) ÷ 2."]),
+    part("b", "Why is the burette rinsed with the acid, and not with water, before it is filled?", 1, "Water left inside would dilute the acid, so its concentration would be lower and the titre too large.", []),
+    part("c", "25.0 cm³ of NaOH is neutralised by 12.50 cm³ of 0.100 mol/dm³ H₂SO₄. Calculate the concentration of the NaOH.", 3, "0.100 mol/dm³", ["Moles H₂SO₄ = 0.100 × 12.50 ÷ 1000 = 0.00125.", "Moles NaOH = 2 × 0.00125 = 0.00250.", "Concentration = 0.00250 ÷ 0.0250."]),
+  ]),
+  q("practical-skills", "3", "medium", "Rate of reaction experiments.", [
+    part("a", "Why does the graph of gas volume against time become horizontal?", 1, "The reaction has stopped because one reactant (e.g. the magnesium or the acid) has been used up.", []),
+    part("b", "The same mass of marble is used as a powder instead of lumps. Describe how the graph changes.", 2, "It is steeper at the start and the reaction finishes sooner, but it levels off at the same final volume.", []),
+    part("c", "In the mass-loss experiment, why is a cotton wool plug put in the neck of the flask?", 1, "It lets the carbon dioxide escape but stops acid spray escaping, so the mass lost is only gas.", []),
+  ]),
+  q("practical-skills", "4", "easy", "Temperature change experiments.", [
+    part("a", "The initial temperature is 21.0 °C and the highest temperature is 28.5 °C. Give the temperature change and the type of reaction.", 2, "+7.5 °C; exothermic, because the temperature rose.", ["28.5 − 21.0 = +7.5 °C."]),
+    part("b", "Why is the reaction done in a polystyrene cup with a lid instead of a glass beaker?", 1, "Polystyrene is an insulator, so less heat is lost to the surroundings, giving a more accurate temperature change.", []),
+    part("c", "In a thermometric titration, the temperature falls after 25 cm³ of alkali has been added. Explain why.", 2, "All the acid has been neutralised, so no more heat is produced; the extra alkali added is cooler, so it lowers the temperature of the mixture.", []),
+  ]),
+  q("practical-skills", "5", "easy", "Tables and graphs.", [
+    part("a", "A graph uses only the bottom-left quarter of the grid. Which mark is lost, and how is it fixed?", 2, "The scale mark. Choose a larger scale so the points cover more than half the grid in both directions.", []),
+    part("b", "One point on a rates graph is well below the curve. What should be done with it?", 2, "Identify it as anomalous (circle it), ignore it when drawing the line of best fit, and repeat that reading.", []),
+    part("c", "Describe how the graph is used to find the volume of gas at 45 s.", 1, "Draw a vertical line from 45 s on the x-axis to the curve, then a horizontal line across to the y-axis, and read the volume.", []),
+  ]),
+  q("practical-skills", "6", "medium", "Tests for cations.", [
+    part("a", "Solution X gives a white precipitate with aqueous sodium hydroxide that dissolves in excess. With aqueous ammonia, the white precipitate does not dissolve in excess. Identify the cation.", 1, "Aluminium ion, Al³⁺.", []),
+    part("b", "Describe how aqueous sodium hydroxide distinguishes iron(II) ions from iron(III) ions.", 2, "Iron(II) gives a green precipitate; iron(III) gives a red-brown precipitate. Both are insoluble in excess.", []),
+    part("c", "Describe the test for the ammonium ion and give the result.", 2, "Add aqueous sodium hydroxide and warm; ammonia gas is given off, which turns damp red litmus paper blue.", []),
+  ]),
+  q("practical-skills", "7", "medium", "Tests for anions and gases.", [
+    part("a", "Describe a test for sulfate ions and give the positive result.", 3, "Add dilute nitric acid, then aqueous barium nitrate: a white precipitate forms.", []),
+    part("b", "Why is dilute nitric acid used, and not dilute hydrochloric acid, before adding silver nitrate?", 1, "Hydrochloric acid contains chloride ions, which would give a white precipitate with silver nitrate even if the sample had none.", []),
+    part("c", "Solid Y fizzes with dilute acid and the gas turns limewater milky. Y gives a yellow flame test. Identify Y.", 2, "Sodium carbonate, Na₂CO₃: carbonate from the gas test, sodium from the yellow flame.", []),
+  ]),
+  q("practical-skills", "8", "easy", "Chromatography and purity.", [
+    part("a", "A dye travels 3.6 cm and the solvent front travels 9.0 cm from the baseline. Calculate the Rf value.", 1, "0.40", ["Rf = 3.6 ÷ 9.0 (no units)."]),
+    part("b", "Why is the baseline drawn in pencil and not in pen?", 1, "Pencil (graphite) does not dissolve in the solvent, but ink would dissolve and move up the paper, mixing with the spots.", []),
+    part("c", "Pure compound Z melts at 80 °C. A sample melts between 76 °C and 79 °C. What does this show?", 1, "The sample is impure: it melts below 80 °C and over a range.", []),
+  ]),
+  q("practical-skills", "9", "hard", "Preparing salts and collecting gases.", [
+    part("a", "Describe how to make pure, dry crystals of copper(II) sulfate from copper(II) oxide and dilute sulfuric acid.", 4, "Add copper(II) oxide to warm sulfuric acid until no more dissolves (it is in excess). Filter to remove the excess copper(II) oxide. Heat the filtrate until it is saturated (crystals form on a cold glass rod), then leave to cool. Filter off the crystals, wash with a little cold water and dry between filter papers.", []),
+    part("b", "Which method is used to make barium sulfate, and why?", 2, "Precipitation, because barium sulfate is insoluble in water.", []),
+    part("c", "How is ammonia collected, and why is it not collected over water?", 2, "By downward delivery (upward displacement of air), because it is less dense than air; it is very soluble in water, so it would dissolve.", []),
+  ]),
+  q("practical-skills", "10", "hard", "Errors, safety and planning.", [
+    part("a", "Carbon dioxide is collected over water and the volume is lower than expected. Suggest one reason and one improvement.", 2, "Some carbon dioxide dissolves in the water (or escaped before the bung was put in). Use a gas syringe, or put the solid in a small tube and tip it over after sealing the flask.", []),
+    part("b", "Why is ethanol heated in a water bath and not directly over a Bunsen flame?", 1, "Ethanol is flammable, so a naked flame could set it alight.", []),
+    part("c", "Plan an experiment to find how temperature affects the rate of reaction between magnesium ribbon and dilute hydrochloric acid.", 4, "Use the same volume and concentration of acid each time (e.g. 50 cm³ of 1.0 mol/dm³). Warm the acid to different temperatures in a water bath and measure each with a thermometer. Add the same length or mass of magnesium and time how long it takes to disappear (or measure the gas volume over time). Repeat at each temperature and compare: the shortest time means the fastest rate.", []),
+  ]),
 ];

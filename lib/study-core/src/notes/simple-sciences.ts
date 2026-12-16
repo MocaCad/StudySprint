@@ -146,6 +146,43 @@ export const physicsEntries: Entry[] = [
     "Stars are born when gravity squeezes clouds of dust and gas until hydrogen starts fusing. A star like the Sun ends as a red giant then a white dwarf; a much bigger star explodes as a supernova and leaves a neutron star or black hole.",
     "Light from distant galaxies is stretched to longer wavelengths (redshift), which means they're moving away. The further away, the faster they move — the Universe is expanding, which points back to a Big Bang.",
   ]],
+  ["physics-practical-measurement", physicsVideos("measuring instruments micrometer precision"), [
+    "Paper 4 is a paper about experiments that are only described. The marks go to whoever writes readings the way a careful scientist would: the right number of decimal places, the right unit, and any zero error taken off.",
+    "Think of every instrument as having its own ‘smallest step’. A ruler steps in millimetres, a micrometer in hundredths of a millimetre, a stop-watch realistically in tenths of a second because your thumb is slow. Write the reading to that step, and no further.",
+    "Too small to measure? Measure lots and divide. One sheet of paper is impossible with a ruler; fifty sheets are easy, and the answer is fifty times more precise.",
+  ]],
+  ["physics-practical-timing", physicsVideos("simple pendulum period experiment"), [
+    "Your reaction time is about a fifth of a second. If one swing takes 1.5 s, that's a big slice of error. Time twenty swings and the same reaction-time slip is shared over all twenty, so it hardly matters.",
+    "Start and stop timing where the bob is fastest, at the bottom, next to a fixed marker. It's much easier to see exactly when something whizzes past a line than when it hangs at the top of the swing.",
+  ]],
+  ["physics-practical-density", physicsVideos("density displacement measuring cylinder"), [
+    "For a lumpy stone you can't use a ruler, so let the water measure it: the level rises by exactly the stone's volume. Mass from the balance, divided by that volume, is the density.",
+    "When two answers differ a little, the 10% rule decides: find the difference as a percentage of their average. Under 10%, they count as the same result.",
+  ]],
+  ["physics-practical-springs-moments", physicsVideos("hooke's law spring experiment moments metre rule"), [
+    "With a spring, what matters is how much longer it got (the extension), not how long it is. Plot extension against load and a good spring gives a straight line through the origin until you overload it.",
+    "A balanced metre rule is a see-saw: force times distance on one side equals force times distance on the other. Always measure distances from the pivot.",
+  ]],
+  ["physics-practical-thermal", physicsVideos("cooling curve experiment insulation"), [
+    "Hot tea cools quickly at first and then slowly, because the bigger the difference from the room, the faster heat escapes. That's why every cooling curve is steepest at the start.",
+    "To compare a lid with no lid fairly, everything else must match: same starting temperature, same amount of water, same room. Change one thing only.",
+  ]],
+  ["physics-practical-optics", physicsVideos("refraction glass block pins experiment"), [
+    "Pins mark where a ray of light goes. Two pins close together are like drawing a line through two dots a millimetre apart: tiny mistakes send the line way off. Spread them out and the direction is much more trustworthy.",
+    "Every angle in optics is measured from the normal, the dashed line at 90° to the surface, never from the surface itself.",
+  ]],
+  ["physics-practical-electricity-experiments", physicsVideos("resistance of a wire experiment ammeter voltmeter"), [
+    "The ammeter counts the current flowing through, so it sits in the line of the circuit (series). The voltmeter compares two points, so it sits across the component (parallel). Then R = V ÷ I.",
+    "A longer wire is a longer, narrower corridor for the current, so resistance goes up in proportion. Switch off between readings, or the wire warms up and its resistance changes.",
+  ]],
+  ["physics-practical-tables-graphs", physicsVideos("gradient of a graph practical skills"), [
+    "Most Paper 4 marks are presentation marks: headings with units, a scale that fills the grid, neat crosses, and one thin best-fit line.",
+    "For a gradient, draw the biggest triangle you can on the line. A big triangle means your small reading errors are a tiny fraction of the answer.",
+  ]],
+  ["physics-practical-planning", physicsVideos("random and systematic errors experiment planning"), [
+    "Random errors scatter readings both ways, so repeating and averaging helps. Systematic errors push every reading the same way (a bent pointer, a worn ruler), so repeating does nothing; you have to correct them.",
+    "A plan is a recipe someone else could follow: what you change, what you measure and with what, what you keep the same, at least five values, a table, a graph, and one sensible safety point.",
+  ]],
 ];
 
 export const chemistryEntries: Entry[] = [
@@ -293,6 +330,46 @@ export const chemistryEntries: Entry[] = [
     "Then the ‘does it dissolve in excess?’ question separates the white ones: aluminium and zinc dissolve in excess NaOH, calcium doesn't; only zinc also dissolves in excess ammonia.",
     "Halides with silver nitrate: chloride white, bromide cream, iodide yellow. Gases: hydrogen pops, oxygen relights a glowing splint, CO₂ turns limewater milky.",
   ]],
+  ["chemistry-practical-apparatus", chemistryVideos("laboratory apparatus burette pipette"), [
+    "Chemistry glassware comes in two kinds: rough (beakers, measuring cylinders) and exact (pipettes, burettes, volumetric flasks). Exam questions ask which one, and why: the exact ones are more precise.",
+    "A burette is read from the top down and always to two decimal places ending in 0 or 5, like 23.45 cm³. Write it any other way and the mark goes.",
+  ]],
+  ["chemistry-practical-titration", chemistryVideos("titration method concordant results"), [
+    "A titration is careful pouring: add acid from a burette to a fixed amount of alkali until the indicator just changes colour. That exact volume lets you calculate an unknown concentration.",
+    "Do a quick rough run first, then careful runs until two agree to within 0.10 cm³. Average only those two.",
+  ]],
+  ["chemistry-practical-rates", chemistryVideos("rate of reaction gas syringe experiment"), [
+    "Collect the gas and watch how fast it comes. Fast at the start when there's plenty to react, slower as things get used up, and flat once one reactant runs out.",
+    "Anything that makes particles bump into each other more often per second (more concentrated, hotter, more surface area) makes the curve steeper.",
+  ]],
+  ["chemistry-practical-energy", chemistryVideos("temperature change exothermic endothermic experiment"), [
+    "If the thermometer goes up, the reaction is giving heat out (exothermic). If it goes down, the reaction is soaking heat in (endothermic).",
+    "Heat leaking away makes your temperature change look smaller than it really is, so use a polystyrene cup with a lid and stir.",
+  ]],
+  ["chemistry-practical-graphs", chemistryVideos("drawing graphs practical results"), [
+    "The graph marks are almost free: label both axes with units, choose a scale that fills more than half the grid, plot neat crosses, and draw one smooth line through the middle of them.",
+    "If one point sits well away from the rest, circle it and ignore it for the line; it's anomalous.",
+  ]],
+  ["chemistry-practical-cation-tests", chemistryVideos("testing for cations sodium hydroxide ammonia"), [
+    "Add sodium hydroxide a drop at a time: the colour of the solid that appears names most metal ions straight away (light blue copper, green iron(II), red-brown iron(III)).",
+    "White solids need one more step. Add more NaOH: if it dissolves, it's aluminium or zinc. Then ammonia splits those two: zinc's dissolves, aluminium's stays.",
+  ]],
+  ["chemistry-practical-anion-gas-tests", chemistryVideos("testing for anions and gases"), [
+    "For negative ions, add dilute nitric acid first to clear away carbonate, then silver nitrate (white, cream or yellow for chloride, bromide, iodide) or barium nitrate (white for sulfate).",
+    "Each gas has one signature test: hydrogen squeaky pop, oxygen relights a glowing splint, carbon dioxide turns limewater milky, ammonia turns damp red litmus blue, chlorine bleaches it.",
+  ]],
+  ["chemistry-practical-separation", chemistryVideos("filtration crystallisation distillation chromatography"), [
+    "Pick the method by asking what you want to keep: an insoluble solid (filter), a dissolved solid (crystallise), the liquid (distil), or coloured dyes (chromatography).",
+    "Pure substances melt and boil at one sharp temperature. Impurities make them melt lower and over a range.",
+  ]],
+  ["chemistry-practical-salts-gases", chemistryVideos("preparing soluble and insoluble salts"), [
+    "Two questions choose the recipe: is the salt soluble, and is the other starting material soluble? Insoluble salt: mix two solutions and filter. Soluble salt from a solid: add excess solid to acid, filter, crystallise. Two solutions: titrate.",
+    "Collect a gas by asking whether it dissolves in water and whether it is heavier or lighter than air.",
+  ]],
+  ["chemistry-practical-planning", chemistryVideos("experimental errors accuracy precision"), [
+    "Accurate means close to the true answer; precise means your repeats agree with each other. You can be precise but wrong if every reading has the same error.",
+    "Every improvement must name the exact problem and the exact fix, such as ‘use a gas syringe because carbon dioxide dissolves in water’, never ‘be more careful’.",
+  ]],
 ];
 
 export const computerScienceEntries: Entry[] = [
@@ -416,5 +493,9 @@ export const computerScienceEntries: Entry[] = [
     "Logic gates are tiny decision-makers. **AND**: both inputs on. **OR**: at least one on. **NOT**: flips it. **NAND/NOR**: the opposite of AND/OR. **XOR**: exactly one on.",
     "Truth tables list every possible input — 3 inputs means 8 rows. Count 000 to 111 in binary so you don't miss one.",
     "Turning words into logic: ‘and’ → AND, ‘or’ → OR, ‘not’ → NOT. Use brackets to show what goes together.",
+  ]],
+  ["cs-exam-technique", csVideos("exam technique", "1–10"), [
+    "Two papers, equal weight: Paper 1 is how computers work, Paper 2 is algorithms, programming, databases and logic. No calculators in either.",
+    "The command word is an instruction: ‘state’ wants a word or phrase, ‘describe’ wants the steps, ‘explain’ wants a reason joined with ‘because’. Count the marks and give that many separate points.",
   ]],
 ];

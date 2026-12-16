@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T12:00:00Z",
+ "updatedAt": "2026-12-16T23:38:29Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -562,6 +562,207 @@
     "یہاں کام ‘کھیلنا’ ہے، جو جاری ہے۔"
    ],
    "addedAt": "2026-12-16"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "set-language",
+   "marks": 2,
+   "prompt": "In a group of 40 students, 23 take Art, 18 take Music and 7 take neither subject. How many students take both Art and Music?",
+   "answer": "8",
+   "working": [
+    "⟦n(A ∪ M) = 40 − 7 = 33⟧",
+    "⟦n(A ∩ M) = 23 + 18 − 33 = 8⟧"
+   ],
+   "target": {
+    "value": 8,
+    "display": "8"
+   },
+   "id": "f20261217-1",
+   "addedAt": "2026-12-17"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "coordinate-geometry",
+   "marks": 2,
+   "prompt": "Find the length of the line joining ⟦P(-3, 4)⟧ and ⟦Q(5, -2)⟧.",
+   "answer": "10 units",
+   "working": [
+    "⟦Δx = 8, Δy = -6⟧",
+    "⟦PQ = √(8^2 + (-6)^2) = √100 = 10⟧"
+   ],
+   "target": {
+    "value": 10.0,
+    "display": "10"
+   },
+   "unit": "units",
+   "id": "f20261217-2",
+   "addedAt": "2026-12-17"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "vectors-transformations",
+   "marks": 3,
+   "prompt": "Given ⟦a = (3, −1)⟧ and ⟦b = (−2, 5)⟧ as column vectors, find ⟦|2a + b|⟧.",
+   "answer": "5",
+   "working": [
+    "⟦2a + b = (6 + (−2), −2 + 5) = (4, 3)⟧",
+    "⟦|2a + b| = √(4^2 + 3^2) = √25 = 5⟧"
+   ],
+   "target": {
+    "value": 5.0,
+    "display": "5"
+   },
+   "id": "f20261217-3",
+   "addedAt": "2026-12-17"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "electromagnetic-effects",
+   "marks": 2,
+   "prompt": "An ideal transformer has 1200 turns on the primary coil and 60 turns on the secondary coil. The primary is connected to a 240 V alternating supply. Calculate the output voltage.",
+   "answer": "12 V",
+   "working": [
+    "⟦V_s/V_p = N_s/N_p⟧",
+    "⟦V_s = 240 × 60/1200 = 12⟧ V"
+   ],
+   "target": {
+    "value": 12.0,
+    "display": "12"
+   },
+   "unit": "V",
+   "id": "f20261217-4",
+   "addedAt": "2026-12-17"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "space-physics",
+   "marks": 3,
+   "prompt": "A satellite moves in a circular orbit of radius 7.0 × 10⁶ m around the Earth and takes 5900 s to complete one orbit. Calculate its orbital speed, giving the answer to 3 significant figures.",
+   "answer": "7450 m/s",
+   "working": [
+    "⟦v = 2πr/T⟧",
+    "⟦v = 2π × 7000000 ÷ 5900 = 7454.6⟧",
+    "≈ 7450 m/s (3 s.f.)"
+   ],
+   "target": {
+    "value": 7450.0,
+    "display": "7450",
+    "sf": 3
+   },
+   "unit": "m/s",
+   "id": "f20261217-5",
+   "addedAt": "2026-12-17"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "chemical-energetics",
+   "marks": 3,
+   "prompt": "Use the bond energies H–H = 436 kJ/mol, Cl–Cl = 242 kJ/mol and H–Cl = 431 kJ/mol to calculate the enthalpy change for ⟦H_2 + Cl_2 → 2HCl⟧, in kJ/mol.",
+   "answer": "-184 kJ/mol (exothermic)",
+   "working": [
+    "Bonds broken: ⟦436 + 242 = 678⟧ kJ",
+    "Bonds made: ⟦2 × 431 = 862⟧ kJ",
+    "⟦ΔH = 678 − 862 = -184⟧ kJ/mol"
+   ],
+   "target": {
+    "value": -184,
+    "display": "-184"
+   },
+   "unit": "kJ/mol",
+   "id": "f20261217-6",
+   "addedAt": "2026-12-17"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "atoms-elements-compounds",
+   "marks": 2,
+   "prompt": "A sample of element X contains 60.1% of the isotope ⁶⁹X and 39.9% of the isotope ⁷¹X. Calculate the relative atomic mass of X to 3 significant figures.",
+   "answer": "69.8",
+   "working": [
+    "⟦A_r = (60.1 × 69 + 39.9 × 71) ÷ 100⟧",
+    "⟦= 6979.8 ÷ 100 = 69.798⟧",
+    "≈ 69.8 (3 s.f.)"
+   ],
+   "target": {
+    "value": 69.8,
+    "display": "69.8",
+    "sf": 3
+   },
+   "id": "f20261217-7",
+   "addedAt": "2026-12-17"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "particulate-nature",
+   "marks": 3,
+   "prompt": "A gas is sealed in a rigid container and heated. Explain, in terms of particles, why the pressure of the gas increases.",
+   "answer": "Heating gives the particles more kinetic energy, so they move faster. They collide with the container walls more often and with greater force, so the force per unit area (pressure) increases. The volume cannot change because the container is rigid.",
+   "working": [
+    "Particles gain kinetic energy and move faster.",
+    "Collisions with the walls become more frequent.",
+    "Each collision is harder, so the force on the walls per unit area rises."
+   ],
+   "id": "f20261217-8",
+   "addedAt": "2026-12-17"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "boolean-logic",
+   "marks": 2,
+   "prompt": "For the logic expression X = (A AND B) OR (NOT C), how many of the 8 rows of the truth table give X = 1?",
+   "answer": "5",
+   "working": [
+    "NOT C = 1 whenever C = 0: 4 rows, all give X = 1.",
+    "When C = 1, X = 1 only if A = 1 and B = 1: 1 more row.",
+    "Total = 4 + 1 = 5"
+   ],
+   "target": {
+    "value": 5,
+    "display": "5"
+   },
+   "unit": "rows",
+   "id": "f20261217-9",
+   "addedAt": "2026-12-17"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "hardware",
+   "marks": 3,
+   "prompt": "Explain how increasing the size of cache memory can improve the performance of a CPU.",
+   "answer": "Cache is small, very fast memory close to the CPU that stores frequently used instructions and data. A larger cache can hold more of these, so the CPU finds what it needs in cache more often instead of fetching it from slower RAM. Fewer slow memory accesses means more instructions are processed per second.",
+   "working": [
+    "State what cache is: fast memory on or near the CPU holding frequently used data/instructions.",
+    "Larger cache → more data held → more cache hits.",
+    "Less waiting for RAM → faster fetch–execute cycle."
+   ],
+   "id": "f20261217-10",
+   "addedAt": "2026-12-17"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "vocabulary-usage",
+   "marks": 2,
+   "prompt": "In the sentence ‘The announcement was met with a muted response from the crowd’, explain what the word ‘muted’ suggests and give one word that could replace it without changing the meaning.",
+   "answer": "‘Muted’ suggests the reaction was quiet and restrained, showing little enthusiasm. A suitable replacement is ‘subdued’ (or ‘restrained’).",
+   "working": [
+    "Meaning in context: quiet, low-key, lacking excitement.",
+    "Synonym that fits the sentence: subdued / restrained."
+   ],
+   "id": "f20261217-11",
+   "addedAt": "2026-12-17"
+  },
+  {
+   "subjectId": "urdu",
+   "topicId": "vocabulary",
+   "marks": 3,
+   "prompt": "مندرجہ ذیل الفاظ کے متضاد لکھیں: آسان، روشنی، قریب",
+   "answer": "آسان ← مشکل؛ روشنی ← اندھیرا؛ قریب ← دور",
+   "working": [
+    "متضاد وہ لفظ ہے جو الٹا مطلب دے۔",
+    "آسان کا الٹ مشکل، روشنی کا الٹ اندھیرا، قریب کا الٹ دور ہے۔"
+   ],
+   "id": "f20261217-12",
+   "addedAt": "2026-12-17"
   }
  ]
 }

@@ -9,7 +9,7 @@ adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
 
 shot() { sleep "${2:-5}"; adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1"; }
-open() { adb shell "am start -W -a android.intent.action.VIEW -d 'studysprint://app$1' $PKG" > /dev/null; }
+open() { adb shell "am start -W -a android.intent.action.VIEW -d 'studysprint://app$1' $PKG" | grep -E "Status|Warning|Error" ; }
 
 adb logcat -c
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null
@@ -43,5 +43,5 @@ adb shell input keyevent KEYCODE_HOME;             shot 16-home 3
 
 # JavaScript errors from the app's web view, printed to the job log only (not published)
 echo "── app console errors ──"
-adb logcat -d -v brief 'Capacitor/Console:E' 'AndroidRuntime:E' '*:S' | tail -60
+adb logcat -d -v brief 'Capacitor/Console:*' 'Capacitor:W' 'AndroidRuntime:E' '*:S' | tail -80
 ls -la "$OUT"

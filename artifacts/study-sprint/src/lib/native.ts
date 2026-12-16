@@ -83,6 +83,12 @@ function interceptExternalLinks() {
   return () => document.removeEventListener('click', onClick, true);
 }
 
+/** studysprint://app/learn?subject=maths → /learn?subject=maths (parsed by hand: URL() is unreliable for custom schemes in older web views). */
+export function deepLinkPath(url: string): string | null {
+  const m = /^studysprint:\/\/app(\/[^#]*)?/i.exec(url);
+  return m ? (m[1] || '/') : null;
+}
+
 /** Open the right page when a reminder or the widget is tapped, and refresh state when the app comes back. */
 export function initNative(navigate: (url: string) => void, onResume: () => void, onDelivered?: (n: { id: number; title: string; body: string; url?: string }) => void) {
   if (!isNative()) return () => {};
@@ -92,9 +98,9 @@ export function initNative(navigate: (url: string) => void, onResume: () => void
     LocalNotifications.addListener('localNotificationReceived', (n) => onDelivered?.({ id: n.id, title: n.title ?? '', body: n.body ?? '', url: (n.extra as { url?: string } | undefined)?.url })),
     LocalNotifications.addListener('localNotificationActionPerformed', (e) => { const url = (e.notification.extra as { url?: string } | undefined)?.url; onDelivered?.({ id: e.notification.id, title: e.notification.title ?? '', body: e.notification.body ?? '', url }); if (url) navigate(url); }),
     App.addListener('resume', onResume),
-    App.addListener('appUrlOpen', (e) => { try { const u = new URL(e.url); navigate(`${u.pathname}${u.search}`); } catch { /* ignore */ } }),
+    App.addListener('appUrlOpen', (e) => { console.info('[study-sprint] open', e.url); const path = deepLinkPath(e.url); if (path) navigate(path); }),
   ];
-  App.getLaunchUrl().then((launch) => { if (!launch?.url) return; try { const u = new URL(launch.url); navigate(`${u.pathname}${u.search}`); } catch { /* ignore */ } }).catch(() => {});
+  App.getLaunchUrl().then((launch) => { const path = launch?.url ? deepLinkPath(launch.url) : null; if (path) navigate(path); }).catch(() => {});
   // reminders that fired while the app was closed go into the in-app inbox too
   LocalNotifications.getDeliveredNotifications().then((d) => d.notifications.forEach((n) => onDelivered?.({ id: n.id, title: n.title ?? '', body: n.body ?? '', url: (n.data as { url?: string } | undefined)?.url }))).catch(() => undefined);
   return () => { stopLinks(); subs.forEach((s) => s.then((h) => h.remove())); };

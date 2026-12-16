@@ -40,7 +40,7 @@ function layout(count: number, width: number) {
   const x0 = (width - (cols - 1) * gapX) / 2; const top = 78;
   const pos = (i: number) => { const row = Math.floor(i / cols); const c = i % cols; const col = row % 2 === 0 ? c : cols - 1 - c; return { x: x0 + col * gapX, y: top + row * rowH, row }; };
   const rows = Math.ceil(count / cols);
-  return { pos, cols, rowH, bulge, height: top + Math.max(rows - 1, 0) * rowH + 110 };
+  return { pos, cols, rowH, bulge, gapX, height: top + Math.max(rows - 1, 0) * rowH + 110 };
 }
 
 /** SVG path through stops a..b (inclusive): straight along a row, a U-turn between rows. */
@@ -84,11 +84,11 @@ function SnakeTrail({ path, onPick, selected }: { path: Path; onPick: (i: number
     {placed.map(({ x, y, stop, index }) => {
       const isNext = index === nextIndex; const ch = path.chapters[stop.chapter];
       return <div key={stop.key}>
-        {chapterStarts.has(index) && <span className="snake-chapter" style={{ left: x, top: y - 66 }}>Chapter {stop.chapter + 1} · {ch.name}</span>}
+        {chapterStarts.has(index) && <span className="snake-chapter" style={{ left: Math.max(8, Math.min(x - 40, width - 230)), top: y - 66 }}>Chapter {stop.chapter + 1} · {ch.name}</span>}
         <button type="button" onClick={() => onPick(index)} className={`snake-stop is-${stop.kind} ${stop.done ? 'is-done' : ''} ${isNext ? 'is-next' : ''} ${stop.read && !stop.done ? 'is-half' : ''} ${selected === index ? 'is-selected' : ''}`} style={{ left: x, top: y }} data-testid={`stop-${index}`} aria-label={`${stop.title}${stop.done ? ', done' : isNext ? ', next' : ''}`}>
           {stop.done ? <Check size={20} strokeWidth={3} /> : stop.kind === 'checkpoint' ? <Flag size={18} strokeWidth={2.4} /> : <span className="snake-stop-n">{index + 1}</span>}
         </button>
-        <span className={`snake-label ${isNext ? 'is-next' : ''}`} style={{ left: x, top: y + 30 }}>{stop.kind === 'checkpoint' ? 'Checkpoint' : stop.title}</span>
+        <span className={`snake-label ${isNext ? 'is-next' : ''}`} style={{ left: x, top: y + 30, width: L.gapX - 8 }}>{stop.kind === 'checkpoint' ? 'Checkpoint' : stop.title}</span>
       </div>;
     })}
     {head && nextIndex < stops.length && <div className="snake-head" style={{ left: head.x, top: head.y }}><PaperPlane size={40} angle={angle - 20} /></div>}

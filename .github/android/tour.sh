@@ -14,11 +14,20 @@ open() { adb shell "am start -W -a android.intent.action.VIEW -d 'studysprint://
 # Finds the writing area through the accessibility tree, then writes in it with an emulated stylus.
 pad_box() {
   adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
-  adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'Writing area' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/'
+  adb shell cat /sdcard/ui.xml | tr '>' '\n' > /tmp/ui-nodes.txt
+  local hit; hit=$(grep -m1 'Writing area' /tmp/ui-nodes.txt)
+  if [ -n "$hit" ]; then echo "$hit" | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/'; return; fi
+  # Otherwise anchor on the pad's header: the writing area sits right under it, about 260 px tall here.
+  hit=$(grep -m1 'Work it out here' /tmp/ui-nodes.txt)
+  [ -n "$hit" ] && echo "$hit" | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \4 2190 \4/' | awk '{print $1-20, $2+30, $1+1200, $2+270}'
+}
+calm() {  # closes system "not responding" dialogs and any open video before a stylus check
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
+  adb shell input keyevent KEYCODE_ESCAPE; sleep 1
 }
 pen_write() {
   local box; box=$(pad_box); read -r L T R B <<< "$box"
-  if [ -z "${B:-}" ]; then echo "writing area not found, using the usual spot"; L=870; T=690; R=2190; B=954; fi
+  if [ -z "${B:-}" ]; then echo "writing area not found ($(wc -l < /tmp/ui-nodes.txt) nodes), using the usual spot"; L=870; T=690; R=2190; B=954; fi
   echo "writing area: $L $T $R $B"
   local top=$((T+22)) bot=$((B-22)) mid=$(((T+B)/2)) x=$((L+90))
   # "H": two long downstrokes (these were cut short before) and a crossbar, then a 7
@@ -71,10 +80,13 @@ open "/learn?subject=physics&theme=dark";           shot 24-learn-dark 8
 open "/notes/chemistry-practical-titration";       shot 25-lab-titration 8
 adb shell input swipe 1200 1500 1200 500 600;      shot 26-lab-titration-scrolled 3
 open "/notes/physics-practical-timing?theme=light"; shot 27-lab-pendulum 8
+calm
 open "/lesson?type=fresh&subject=physics&topic=practical-skills&reader=1"; shot 28-writing-bar 50
+calm
 adb shell input swipe 2450 1400 2450 900 500;      shot 28b-writing-bar-scrolled 3
 pen_write;                                         shot 28c-stylus-writing 2
 shot 28d-stylus-read 6
+calm
 open "/review?theme=dark";                         shot 31-review 8
 adb shell input swipe 2450 1400 2450 1000 500;     sleep 2
 pen_write;                                         shot 32-review-stylus 2

@@ -47,6 +47,17 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/
       - name: Let direct links to inner pages work
         run: cp artifacts/study-sprint/dist/public/index.html artifacts/study-sprint/dist/public/404.html
+      # The handwriting reader's model, served from this site so the app and website can download it.
+      - name: Cache the handwriting model
+        uses: actions/cache@v4
+        with:
+          path: .model-cache
+          key: trocr-small-handwritten-q8-v1
+      - name: Handwriting model
+        run: |
+          bash .github/scripts/fetch-handwriting-model.sh .model-cache
+          mkdir -p artifacts/study-sprint/dist/public/models
+          cp -r .model-cache/trocr-small-handwritten artifacts/study-sprint/dist/public/models/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: artifacts/study-sprint/dist/public

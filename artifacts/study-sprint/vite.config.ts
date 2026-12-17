@@ -1,6 +1,7 @@
 import path from 'path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { createRequire } from 'module';
 import { defineConfig } from 'vite';
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
@@ -20,6 +21,11 @@ if (Number.isNaN(port) || port <= 0) {
 }
 
 const basePath = process.env.BASE_PATH;
+
+// The ONNX Runtime build that transformers.js uses, so the handwriting reader can load its
+// WebAssembly from our own files (works offline in the app) instead of a CDN.
+const requireHere = createRequire(import.meta.url);
+const ortDist = path.dirname(createRequire(requireHere.resolve('@huggingface/transformers')).resolve('onnxruntime-web'));
 
 if (!basePath) {
   throw new Error(
@@ -50,6 +56,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, 'src'),
+      'ort-dist': ortDist,
       '@assets': path.resolve(
         import.meta.dirname,
         '..',

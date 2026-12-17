@@ -8,9 +8,12 @@ const config: CapacitorConfig = {
   webDir: 'dist/native',
   // log the web view's console to Android's log, so the automated emulator tour can show errors
   loggingBehavior: 'production',
-  android: { allowMixedContent: false },
+  // dark behind the web view while it starts, matching the launch screen
+  backgroundColor: '#0b0b0d',
+  android: { allowMixedContent: false, backgroundColor: '#0b0b0d' },
   plugins: {
     LocalNotifications: { smallIcon: 'ic_stat_notify', iconColor: '#1d8a7e' },
+    StatusBar: { overlaysWebView: false, style: 'DARK', backgroundColor: '#0b0b0d' },
   },
 };
 

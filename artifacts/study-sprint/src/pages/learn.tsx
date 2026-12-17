@@ -6,7 +6,8 @@ import { submitReview } from '@workspace/api-client-react';
 import { Diagram } from '@/components/diagram';
 import { celebrateBadges, earn, sound } from '@/components/celebrate';
 import { GamePanel } from '@/components/game-widgets';
-import { BookStack, FlyingPlane, PaperPlane } from '@/components/mascots';
+import { BookStack, DART, FlyingPlane } from '@/components/mascots';
+import { InkPad } from '@/components/ink-pad';
 import { APK_URL } from '@/components/reminder-settings';
 import { BADGES, XP_GOALS, completeLesson, recordAnswer, setXpGoal, useGame, weakTopics } from '@/lib/gamify';
 import { buildLesson, checkNumber, setLastSubject, type LessonItem, type LessonType } from '@/lib/lessons';
@@ -69,17 +70,15 @@ function SnakeTrail({ path, onPick, selected }: { path: Path; onPick: (i: number
   const pts = stops.map((_, i) => L.pos(i));
   const trail = trackPath(pts.slice(0, Math.min(nextIndex + 1, pts.length)), L.bulge);
   const ahead = trackPath(pts.slice(Math.min(nextIndex, pts.length - 1)), L.bulge);
-  const head = pts[Math.min(nextIndex, pts.length - 1)];
-  const prev = pts[Math.max(0, Math.min(nextIndex, pts.length - 1) - 1)];
-  const angle = !head || !prev || head === prev ? 0 : head.row !== prev.row ? 90 : head.x > prev.x ? 0 : 180;
+  const headIndex = Math.min(nextIndex, pts.length - 1);
+  // the plane flies the last couple of stops every time the path opens, drawing its trail behind it
+  const flight = trackPath(pts.slice(Math.max(0, headIndex - 2), headIndex + 1), L.bulge);
   const placed: Placed[] = stops.map((stop, index) => ({ ...pts[index], stop, index }));
   const chapterStarts = new Set(path.chapters.map((c) => stops.indexOf(c.stops[0])));
   return <div ref={box} className="snake-board" style={{ height: L.height }} data-testid="snake-board">
     <svg className="snake-svg" width={width} height={L.height} aria-hidden>
-      <defs><linearGradient id="snake-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="hsl(var(--duo-green))" /><stop offset="1" stopColor="hsl(174 72% 34%)" /></linearGradient></defs>
-      <path d={ahead} className="snake-track" />
-      {nextIndex > 0 && <path d={trail} className="snake-body" stroke="url(#snake-body)" />}
-      {nextIndex > 0 && <path d={trail} className="snake-scales" />}
+      <path d={ahead} className="snake-ahead" />
+      {nextIndex > 0 && <path d={trail} className="snake-done" />}
     </svg>
     {placed.map(({ x, y, stop, index }) => {
       const isNext = index === nextIndex; const ch = path.chapters[stop.chapter];
@@ -91,8 +90,15 @@ function SnakeTrail({ path, onPick, selected }: { path: Path; onPick: (i: number
         <span className={`snake-label ${isNext ? 'is-next' : ''}`} style={{ left: x, top: y + 30, width: L.gapX - 8 }}>{stop.kind === 'checkpoint' ? 'Checkpoint' : stop.title}</span>
       </div>;
     })}
-    {head && nextIndex < stops.length && <div className="snake-head" style={{ left: head.x, top: head.y }}><PaperPlane size={40} angle={angle - 20} /></div>}
-    {nextIndex >= stops.length && head && <div className="snake-head is-finished" style={{ left: head.x, top: head.y - 40 }}><PaperPlane size={44} angle={-30} trail /></div>}
+    {pts.length > 0 && <svg className="snake-svg is-top" width={width} height={L.height} aria-hidden data-testid="path-plane">
+      <g key={`${headIndex}-${width}`}>
+        <g className="plane-bob" transform="translate(-44 0)">
+          <path d="M -92 18 C -76 18, -58 16, -54 4 C -50 -8, -62 -17, -70 -8 C -78 1, -64 13, -48 7 C -38 3, -28 0, -18 0" className="plane-trail" />
+          <path d={DART} className="plane-dart" transform="scale(1.35)" />
+        </g>
+        <animateMotion dur="1.5s" begin="0.15s" fill="freeze" rotate="auto" path={flight} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".35 0 .2 1" />
+      </g>
+    </svg>}
   </div>;
 }
 
@@ -302,6 +308,7 @@ export function LessonPage() {
     <p className="mono-font mb-2 mt-6 text-[10px] uppercase tracking-[.18em] text-primary">{LESSON_TITLE[type]}{topicName ? ` · ${topicName}` : ''}{items.findIndex((i) => i.id === item.id) < index ? ' · second try' : ''}</p>
     {item.kind === 'gap' ? <GapView item={item} phase={phase} input={input} setInput={setInput} inputRef={inputRef} /> : item.kind === 'part' ? <PartView item={item} phase={phase} input={input} setInput={setInput} inputRef={inputRef} /> : <QView item={item} phase={phase} input={input} setInput={setInput} inputRef={inputRef} />}
 
+    <InkPad key={item.id} numeric={Boolean(target)} onUse={target && phase === 'answer' ? (t) => { setInput(t); inputRef.current?.focus({ preventScroll: true }); } : undefined} />
     <div className={`lesson-footer is-${phase}`} data-testid="lesson-footer">
       {target && phase === 'answer' && <Keypad onKey={(k) => { setInput((v) => (k === 'del' ? v.slice(0, -1) : v + k)); inputRef.current?.focus({ preventScroll: true }); }} />}
       <div className="lesson-footer-inner">

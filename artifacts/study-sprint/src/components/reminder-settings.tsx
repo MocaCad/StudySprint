@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Bell, BellOff, CalendarPlus, Download, Smartphone } from 'lucide-react';
-import { isNative, nativeNotifyAt } from '@/lib/native';
+import { BatteryCharging, Bell, BellOff, BellRing, CalendarPlus, CheckCircle2, Clock, Download, Settings2, Smartphone, XCircle } from 'lucide-react';
+import { isNative, nativeNotificationStatus, nativeNotifyAt, nativeNotifyNow, openAppSettings, openBatterySettings, openNotificationSettings, requestExactAlarms } from '@/lib/native';
 import { notificationPermission, registerBackgroundCheck, reminderCalendar, saveReminderSettings, showWebNotification, useReminderSettings, type Permission } from '@/lib/reminders';
 
 export const APK_URL = 'https://github.com/MocaCad/StudySprint/releases/latest/download/StudySprint.apk';
@@ -36,8 +36,13 @@ export function ReminderSettings() {
 
   const test = async () => {
     if (native) {
-      await nativeNotifyAt({ id: 999, at: new Date(Date.now() + 5000), title: 'Study Sprint reminders work ✅', body: 'This is how your daily reminder will look.', url: '/learn' });
-      setNote('A test notification will arrive in about 5 seconds.');
+      const p = permission === 'granted' ? 'granted' : await notificationPermission(true);
+      setPermission(p);
+      if (p !== 'granted') { setNote('Notifications are blocked for Study Sprint. Tap “Open notification settings” below and allow them.'); return; }
+      try {
+        await nativeNotifyNow({ id: 990, title: 'Study Sprint reminders work ✅', body: 'This is how your daily reminder will look. Tap to open your Learn path.', url: '/learn' });
+        setNote('Sent. It should pop up now; if it only appears when you pull down from the top, turn on “Banners” in the notification settings below.');
+      } catch { setNote('Notifications are switched off for Study Sprint. Tap “Open notification settings” below and turn them on.'); }
     } else { await showWebNotification('Study Sprint reminders work ✅', 'This is how your daily reminder will look.'); setNote('Test sent.'); }
   };
 
@@ -47,7 +52,7 @@ export function ReminderSettings() {
       <p className="mt-1 text-sm text-muted-foreground">A daily nudge at a time you choose, and a streak check in the evening if you haven't studied yet. Once you've studied for the day, that day's reminders are cancelled.</p>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <button type="button" onClick={() => enable(!s.enabled)} data-testid="button-toggle-reminders" className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold ${s.enabled ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:border-primary'}`}>{s.enabled ? <Bell size={15} /> : <BellOff size={15} />} {s.enabled ? 'Reminders on' : 'Turn on reminders'}</button>
-        {s.enabled && permission === 'granted' && <button type="button" onClick={test} className="text-sm font-semibold underline underline-offset-4" data-testid="button-test-notification">Send a test</button>}
+        {(native || (s.enabled && permission === 'granted')) && <button type="button" onClick={test} className={native ? 'lesson-check' : 'text-sm font-semibold underline underline-offset-4'} data-testid="button-test-notification"><BellRing size={15} className={native ? '' : 'hidden'} /> Send a test notification</button>}
       </div>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <label className="text-sm"><span className="mb-1 block font-semibold">Daily reminder</span><input type="time" value={s.time} onChange={(e) => saveReminderSettings({ ...s, time: e.target.value || '17:00' })} className="search-input w-full" data-testid="input-reminder-time" /></label>
@@ -60,7 +65,50 @@ export function ReminderSettings() {
         <a href={APK_URL} className="lesson-check" data-testid="link-get-app"><Smartphone size={15} /> Get the Android app <Download size={13} /></a>
         <button type="button" onClick={downloadCalendar} className="glass-button" data-testid="button-calendar"><CalendarPlus size={15} /> Add reminders to my calendar (.ics)</button>
       </div>}
-      {native && <p className="mt-4 text-xs leading-5 text-muted-foreground">On Huawei and some other phones, reminders can be stopped by battery saving. If they don't arrive, open Settings → Battery → App launch, find Study Sprint and allow it to run in the background.</p>}
+      {native && <NativeNotificationCheck onNote={setNote} />}
     </div></div>
   </section>;
+}
+
+type Status = Awaited<ReturnType<typeof nativeNotificationStatus>>;
+
+/** The app's checklist for notifications on this phone, with a button to fix each thing that is off. */
+function NativeNotificationCheck({ onNote }: { onNote: (note: string) => void }) {
+  const [status, setStatus] = useState<Status>(null);
+  const refresh = () => { void nativeNotificationStatus().then(setStatus); };
+  useEffect(() => {
+    refresh();
+    const onVisible = () => { if (document.visibilityState === 'visible') refresh(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, []);
+  if (!status) return null;
+  const huawei = /huawei|honor/i.test(status.manufacturer);
+  const rows: { ok: boolean; label: string; detail: string; fix?: { label: string; run: () => unknown } }[] = [
+    { ok: status.permission === 'granted' && status.enabled, label: 'Allowed to send notifications', detail: status.enabled ? 'On' : 'Switched off for Study Sprint', fix: { label: 'Open notification settings', run: openNotificationSettings } },
+    { ok: status.channelImportance >= 4, label: 'Pop-up banners', detail: status.channelImportance >= 4 ? 'Reminders can pop up on screen' : 'Reminders only appear in the shade', fix: { label: 'Turn on banners', run: openNotificationSettings } },
+    { ok: status.exact, label: 'On-time reminders', detail: status.exact ? 'Reminders arrive on the minute' : 'Android may deliver them a few minutes late', fix: { label: 'Allow exact times', run: async () => { await requestExactAlarms(); refresh(); } } },
+    { ok: status.batteryUnrestricted, label: 'Allowed to run in the background', detail: status.batteryUnrestricted ? 'Battery saving won\'t block reminders' : 'Battery saving can stop reminders while the app is closed', fix: { label: 'Allow', run: openBatterySettings } },
+  ];
+  const later = async () => {
+    try {
+      await nativeNotifyAt({ id: 991, at: new Date(Date.now() + 60_000), title: 'Scheduled reminder ✅', body: 'Reminders arrive even when Study Sprint is closed. Tap to open the app.', url: '/learn' });
+      onNote('Scheduled for one minute from now. Close the app or lock the screen to check it arrives.');
+    } catch { onNote('Could not schedule it: notifications are switched off for Study Sprint.'); }
+  };
+  return <div className="mt-5 rounded-2xl border border-border p-4" data-testid="notification-check">
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><p className="font-semibold">Notifications on this phone</p><button type="button" onClick={later} className="glass-button" data-testid="button-test-later"><Clock size={14} /> Test a reminder in 1 minute</button></div>
+    <ul className="space-y-2">
+      {rows.map((row) => <li key={row.label} className="flex flex-wrap items-center gap-3 rounded-xl bg-muted/50 px-3 py-2.5 text-sm">
+        {row.ok ? <CheckCircle2 size={17} className="text-emerald-600 dark:text-emerald-400" /> : <XCircle size={17} className="text-rose-600 dark:text-rose-400" />}
+        <span className="min-w-0 flex-1"><span className="block font-semibold">{row.label}</span><span className="block text-xs text-muted-foreground">{row.detail}</span></span>
+        {!row.ok && row.fix && <button type="button" onClick={() => void row.fix!.run()} className="rounded-lg border border-primary px-3 py-1.5 text-xs font-semibold text-primary" data-testid={`button-fix-${row.label.split(' ')[0].toLowerCase()}`}>{row.fix.label}</button>}
+      </li>)}
+    </ul>
+    {huawei && <div className="mt-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs leading-5" data-testid="huawei-steps">
+      <p className="mb-1 flex items-center gap-2 font-semibold"><BatteryCharging size={14} /> On this {status.manufacturer} {status.model}</p>
+      <p>Huawei phones stop apps from waking up unless you allow it. Open <strong>Settings → Battery → App launch</strong>, find <strong>Study Sprint</strong>, switch off <em>Manage automatically</em>, then turn on <strong>Auto-launch</strong>, <strong>Secondary launch</strong> and <strong>Run in background</strong>. In <strong>Notifications → Study Sprint</strong>, turn on <strong>Banners</strong> and <strong>Lock screen</strong>.</p>
+      <button type="button" onClick={() => void openAppSettings()} className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 font-semibold"><Settings2 size={13} /> Open Study Sprint's settings</button>
+    </div>}
+  </div>;
 }

@@ -2,14 +2,24 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { App } from '@capacitor/app';
 import { DefaultWebViewOptions, InAppBrowser, ToolbarPosition } from '@capacitor/inappbrowser';
+import { StatusBar, Style } from '@capacitor/status-bar';
 import { playVideo } from '@/components/video-overlay';
+import { onThemeApplied } from '@/lib/preferences';
 
 /** True inside the Android app; false on the website. */
 export const isNative = () => Capacitor.isNativePlatform();
 
 /** Home-screen widget bridge (android/app/src/main/java/.../StudyWidgetPlugin.java). */
 interface WidgetState { streak: number; xpToday: number; xpGoal: number; studiedDay: string; freezes: number; next: string; nextUrl: string }
-interface StudyWidgetPlugin { update(state: WidgetState): Promise<void> }
+export interface NotificationStatus { enabled: boolean; channelImportance: number; batteryUnrestricted: boolean; manufacturer: string; model: string; sdk: number }
+interface StudyWidgetPlugin {
+  update(state: WidgetState): Promise<void>;
+  notificationStatus(): Promise<NotificationStatus>;
+  testNotification(options: { id?: number; title: string; body: string; url: string }): Promise<void>;
+  openNotificationSettings(): Promise<void>;
+  openAppSettings(): Promise<void>;
+  openBatterySettings(): Promise<void>;
+}
 const StudyWidget = registerPlugin<StudyWidgetPlugin>('StudyWidget');
 
 export async function updateWidget(state: WidgetState) {
@@ -24,9 +34,16 @@ export async function nativePermission(request: boolean): Promise<'granted' | 'd
   return status.display === 'granted' ? 'granted' : status.display === 'denied' ? 'denied' : 'prompt';
 }
 
-// Inexact alarms: a reminder a few minutes late is fine, and exact ones would make Android open its
-// "Alarms & reminders" settings screen the first time.
-const toNative = (n: Scheduled) => ({ id: n.id, title: n.title, body: n.body, channelId: 'reminders', smallIcon: 'ic_stat_notify', isExactNotification: false, schedule: { at: n.at, allowWhileIdle: true }, extra: { url: n.url ?? '/learn' } });
+// Exact alarms when Android allows them (reminders arrive on the minute); otherwise inexact ones,
+// which Android may deliver a few minutes late. We never send the user to the "Alarms & reminders"
+// screen unasked: Settings has a button for that.
+let exactAllowed: boolean | null = null;
+async function canUseExact(): Promise<boolean> {
+  if (exactAllowed !== null) return exactAllowed;
+  try { exactAllowed = (await LocalNotifications.checkExactNotificationSetting()).exact_alarm === 'granted'; } catch { exactAllowed = false; }
+  return exactAllowed;
+}
+const toNative = (n: Scheduled, exact: boolean) => ({ id: n.id, title: n.title, body: n.body, channelId: 'reminders', smallIcon: 'ic_stat_notify', iconColor: '#1d8a7e', isExactNotification: exact, schedule: { at: n.at, allowWhileIdle: true }, extra: { url: n.url ?? '/learn' } });
 let channelReady = false;
 async function ensureChannel() {
   if (channelReady) return;
@@ -40,15 +57,34 @@ export async function nativeSchedule(list: Scheduled[]) {
   const pending = await LocalNotifications.getPending();
   const old = pending.notifications.filter((n) => n.id >= 1000 && n.id < 3000);
   if (old.length) await LocalNotifications.cancel({ notifications: old.map((n) => ({ id: n.id })) });
-  if (list.length) await LocalNotifications.schedule({ notifications: list.map(toNative) });
+  if (list.length) { const exact = await canUseExact(); await LocalNotifications.schedule({ notifications: list.map((n) => toNative(n, exact)) }); }
 }
 
 /** One extra notification (focus timer, test), leaving the reminders alone. */
 export async function nativeNotifyAt(n: Scheduled) {
   await ensureChannel();
   await LocalNotifications.cancel({ notifications: [{ id: n.id }] }).catch(() => undefined);
-  await LocalNotifications.schedule({ notifications: [toNative(n)] });
+  await LocalNotifications.schedule({ notifications: [toNative(n, await canUseExact())] });
 }
+/** Everything the Settings page shows about notifications on this phone. */
+export async function nativeNotificationStatus(): Promise<NotificationStatus & { permission: 'granted' | 'denied' | 'prompt'; exact: boolean } | null> {
+  if (!isNative()) return null;
+  try {
+    exactAllowed = null;
+    const [status, permission, exact] = await Promise.all([StudyWidget.notificationStatus(), nativePermission(false), canUseExact()]);
+    return { ...status, permission, exact };
+  } catch { return null; }
+}
+/** Show a notification this instant (posted directly, no alarm). Tapping it opens the app at `url`. */
+export async function nativeNotifyNow(n: { id?: number; title: string; body: string; url: string }) {
+  await ensureChannel();
+  await StudyWidget.testNotification(n);
+}
+export const openNotificationSettings = () => StudyWidget.openNotificationSettings().catch(() => undefined);
+export const openAppSettings = () => StudyWidget.openAppSettings().catch(() => undefined);
+export const openBatterySettings = () => StudyWidget.openBatterySettings().catch(() => undefined);
+export async function requestExactAlarms() { try { await LocalNotifications.changeExactNotificationSetting(); } catch { /* not needed on this Android version */ } exactAllowed = null; return canUseExact(); }
+
 export async function nativeCancel(id: number) { await LocalNotifications.cancel({ notifications: [{ id }] }).catch(() => undefined); }
 
 /**
@@ -97,6 +133,10 @@ export function initNative(navigate: (url: string) => void, onResume: () => void
   if (!isNative()) return () => {};
   const stopLinks = interceptExternalLinks();
   document.documentElement.classList.add('is-native');
+  const stopTheme = onThemeApplied((dark) => {
+    StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light }).catch(() => undefined);
+    StatusBar.setBackgroundColor({ color: dark ? '#0b0b0d' : '#f5f7fa' }).catch(() => undefined);
+  });
   const subs: Promise<{ remove: () => Promise<void> }>[] = [
     LocalNotifications.addListener('localNotificationReceived', (n) => onDelivered?.({ id: n.id, title: n.title ?? '', body: n.body ?? '', url: (n.extra as { url?: string } | undefined)?.url })),
     LocalNotifications.addListener('localNotificationActionPerformed', (e) => { const url = (e.notification.extra as { url?: string } | undefined)?.url; onDelivered?.({ id: e.notification.id, title: e.notification.title ?? '', body: e.notification.body ?? '', url }); if (url) navigate(url); }),
@@ -106,5 +146,5 @@ export function initNative(navigate: (url: string) => void, onResume: () => void
   App.getLaunchUrl().then((launch) => { const path = launch?.url ? deepLinkPath(launch.url) : null; if (path) navigate(path); }).catch(() => {});
   // reminders that fired while the app was closed go into the in-app inbox too
   LocalNotifications.getDeliveredNotifications().then((d) => d.notifications.forEach((n) => onDelivered?.({ id: n.id, title: n.title ?? '', body: n.body ?? '', url: (n.data as { url?: string } | undefined)?.url }))).catch(() => undefined);
-  return () => { stopLinks(); subs.forEach((s) => s.then((h) => h.remove())); };
+  return () => { stopLinks(); stopTheme(); subs.forEach((s) => s.then((h) => h.remove())); };
 }

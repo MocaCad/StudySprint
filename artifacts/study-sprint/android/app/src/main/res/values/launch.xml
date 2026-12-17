@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launch screen colour: the same near-black as the app's own animated loading screen. -->
+    <color name="launch_background">#0B0B0D</color>
+</resources>

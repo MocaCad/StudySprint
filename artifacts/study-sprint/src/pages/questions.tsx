@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { InkPadToggle } from '@/components/ink-pad';
 import { ArrowLeft, BookOpen, Calculator, ChevronRight, Eye, EyeOff, FileText, RotateCcw, Target } from 'lucide-react';
 import { Link, useSearch } from 'wouter';
 import {
@@ -125,6 +126,7 @@ function QuestionCard({ question, revealAll, showSet }: { question: PracticeQues
         return <div key={key} className={question.parts.length > 1 ? 'border-l-2 border-border pl-4' : ''} data-testid={`part-${question.id}-${p.label || 'main'}`}>
           {p.diagram && <Diagram spec={p.diagram} className="question-diagram" />}
           <div className="flex gap-3"><p className="flex-1 leading-8">{p.label && <span className="mr-2 font-semibold">({p.label})</span>}<Rich text={p.prompt} /></p><span className="shrink-0 font-mono text-xs text-muted-foreground">[{p.marks}]</span></div>
+          {!isOpen && <InkPadToggle testId={`ink-${question.id}-${p.label || 'main'}`} />}
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button onClick={() => setOpen((s) => ({ ...s, [key]: !s[key] }))} className="glass-button px-3 py-1.5 text-xs" data-testid={`button-answer-${question.id}-${p.label || 'main'}`}>{isOpen ? <><EyeOff size={13} /> Hide answer</> : <><Eye size={13} /> Show answer</>}</button>
             {scored !== undefined && <span className="text-xs font-semibold text-primary">You scored {scored}/{p.marks}</span>}

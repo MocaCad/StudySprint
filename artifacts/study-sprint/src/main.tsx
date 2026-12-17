@@ -27,6 +27,18 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator && !Capacitor.isNativeP
   });
 }
 
+/** Fade the launch screen away once the app has painted. The Android app keeps it a moment longer so the plane gets to fly. */
+function hideBoot() {
+  const boot = document.getElementById('boot');
+  if (!boot) return;
+  const minimum = Capacitor.isNativePlatform() ? 1300 : 350;
+  const wait = Math.max(0, minimum - performance.now());
+  window.setTimeout(() => requestAnimationFrame(() => {
+    boot.classList.add('boot-out');
+    window.setTimeout(() => boot.remove(), 500);
+  }), wait);
+}
+
 function render() {
   createRoot(document.getElementById('root')!, {
     // Keeps caught errors off reportError(), which would raise the dev overlay.
@@ -38,6 +50,7 @@ function render() {
       <App />
     </ErrorBoundary>,
   );
+  hideBoot();
 }
 
 // Standalone build (GitHub Pages): answer /api requests in the browser instead of a server.

@@ -5,7 +5,7 @@ import { seedDemoIfEmpty } from '@/lib/demo';
 import { refreshFeed } from '@/lib/feed';
 import { pushInbox } from '@/lib/inbox';
 import { playVideo } from '@/components/video-overlay';
-import { initNative, isNative, nativeNotifyAt, nativePermission, openExternal } from '@/lib/native';
+import { initNative, isNative, nativeNotifyNow, nativePermission, openExternal } from '@/lib/native';
 import { getReminderSettings, scheduleSync, showWebNotification, syncReminders } from '@/lib/reminders';
 
 /** In-app notifications that don't need any system permission. Run on start and when the app comes back. */
@@ -45,7 +45,7 @@ export function AppBoot() {
     const params = new URLSearchParams(search);
     if (params.get('demo') === '1') seedDemoIfEmpty();
     if (params.get('preview-notify') === '1') void (async () => {
-      if (isNative()) { await nativePermission(true); await nativeNotifyAt({ id: 998, at: new Date(Date.now() + 3000), title: 'Study Sprint reminders work ✅', body: 'This is how your daily reminder looks.', url: '/learn' }); }
+      if (isNative()) { await nativePermission(true); await nativeNotifyNow({ id: 998, title: 'Study Sprint reminders work ✅', body: 'This is how your daily reminder looks. Tap to open your Learn path.', url: '/learn' }).catch((e) => console.error('[study-sprint] test notification failed', e)); }
       else await showWebNotification('Study Sprint reminders work ✅', 'This is how your daily reminder looks.');
     })();
     const play = params.get('play');

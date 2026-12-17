@@ -3,16 +3,40 @@
  * chapters are finished. Simple vector drawings so they stay sharp at any size.
  */
 
-/** A folded paper plane. Points right; rotate it with `angle` (degrees). */
+/** The plane itself: a sharp yellow dart with a notch, pointing right, centred on (0, 0). */
+export const DART = 'M 15 0 L -13 -10 L -6 0 L -13 10 Z';
+
+/**
+ * A paper plane that leaves a trail: a dashed path that loops the loop behind it, the dashes
+ * flowing as if it is flying. Points right; rotate it with `angle` (degrees).
+ */
 export function PaperPlane({ size = 48, angle = 0, className = '', trail = false }: { size?: number; angle?: number; className?: string; trail?: boolean }) {
-  return <svg width={size * (trail ? 2.6 : 1)} height={size} viewBox={trail ? '-78 0 126 48' : '0 0 48 48'} className={`paper-plane ${className}`} aria-hidden style={{ transform: `rotate(${angle}deg)` }}>
-    {trail && <path d="M-74 30 C -56 18, -40 40, -22 27 S 0 22, 6 25" className="paper-plane-trail" fill="none" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 7" />}
-    <g strokeLinejoin="round" strokeLinecap="round">
-      <path d="M4 24 L44 6 L28 42 L22 28 Z" className="paper-plane-body" strokeWidth="2.2" />
-      <path d="M44 6 L22 28 L4 24" className="paper-plane-fold" strokeWidth="2.2" fill="none" />
-      <path d="M22 28 L24 38 L28 42" className="paper-plane-wing" strokeWidth="2.2" />
-    </g>
+  return <svg width={size * (trail ? 2.8 : 1)} height={size * (trail ? 1.3 : 1)} viewBox={trail ? '-118 -34 140 62' : '-20 -20 40 40'} className={`paper-plane ${className}`} aria-hidden style={{ transform: `rotate(${angle}deg)` }}>
+    {trail && <path d="M -116 20 C -96 20, -70 22, -62 6 C -56 -8, -72 -22, -82 -10 C -92 2, -74 18, -54 10 C -40 4, -26 0, -14 0" className="plane-trail" />}
+    <g className="plane-bob"><path d={DART} className="plane-dart" /></g>
   </svg>;
+}
+
+/** A dotted-grid sky with a plane looping the loop and a yellow dotted trail below: celebrations, empty states. */
+export function FlyingPlane({ size = 160, className = '' }: { size?: number; className?: string }) {
+  return <svg width={size} height={size * 0.62} viewBox="0 0 210 130" className={`flying-plane ${className}`} aria-hidden>
+    <path d="M -4 112 C 60 116, 130 122, 214 128" className="plane-ground" />
+    <path id="fp-route" d="M 6 104 C 40 98, 58 92, 70 76 C 82 60, 80 42, 64 40 C 48 38, 42 58, 54 70 C 68 84, 96 72, 120 52 C 140 36, 162 28, 190 24" className="plane-trail" />
+    <g className="plane-bob" transform="translate(190 24) rotate(-8)"><path d={DART} className="plane-dart" /></g>
+  </svg>;
+}
+
+/** The playful loader used while something loads (a video, the handwriting reader, a page). */
+export function PlaneLoader({ label, progress, className = '' }: { label?: string; progress?: number; className?: string }) {
+  return <div className={`plane-loader ${className}`} role="status" aria-live="polite">
+    <svg viewBox="0 0 220 120" aria-hidden>
+      <path d="M -10 104 C 60 110, 140 114, 230 120" className="plane-ground" />
+      <path id="pl-route" d="M -6 96 C 30 88, 52 80, 64 62 C 76 44, 70 26, 54 26 C 38 26, 34 48, 48 60 C 64 74, 98 62, 124 44 C 150 28, 180 22, 214 20" className="plane-trail" />
+      <g><path d={DART} className="plane-dart" /><animateMotion dur="2.4s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .35 1"><mpath href="#pl-route" /></animateMotion></g>
+    </svg>
+    {label && <p className="plane-loader-label">{label}</p>}
+    {progress !== undefined && <div className="plane-loader-bar"><span style={{ width: `${Math.round(Math.max(0, Math.min(1, progress)) * 100)}%` }} /></div>}
+  </div>;
 }
 
 const BOOK_COLOURS = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#147b71', '#ffc800', '#2b70c9'];
@@ -39,18 +63,5 @@ export function BookStack({ count, max = 12, size = 120, className = '', showNex
     {showNext && <g className="book-stack-next" transform={`translate(0 ${-6})`}>
       <rect x="27" y={base - (n + 1) * (bookH + gap) - 2} width="46" height={bookH} rx="1.8" fill="none" strokeDasharray="3 3" />
     </g>}
-  </svg>;
-}
-
-/** A plane looping over a small cloud: for celebrations and empty states. */
-export function FlyingPlane({ size = 160, className = '' }: { size?: number; className?: string }) {
-  return <svg width={size} height={size * 0.6} viewBox="0 0 200 120" className={`flying-plane ${className}`} aria-hidden>
-    <path d="M10 96 C 50 96, 60 40, 100 46 S 150 96, 176 52" className="paper-plane-trail" fill="none" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 8" />
-    <g transform="translate(164 30) rotate(-38) scale(.9)">
-      <path d="M4 24 L44 6 L28 42 L22 28 Z" className="paper-plane-body" strokeWidth="2.2" strokeLinejoin="round" />
-      <path d="M44 6 L22 28 L4 24" className="paper-plane-fold" strokeWidth="2.2" fill="none" strokeLinejoin="round" />
-      <path d="M22 28 L24 38 L28 42" className="paper-plane-wing" strokeWidth="2.2" strokeLinejoin="round" />
-    </g>
-    <g className="mascot-cloud"><circle cx="40" cy="30" r="10" /><circle cx="54" cy="26" r="13" /><circle cx="68" cy="31" r="9" /><rect x="34" y="30" width="40" height="10" rx="5" /></g>
   </svg>;
 }

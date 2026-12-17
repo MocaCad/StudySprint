@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink, X } from 'lucide-react';
+import { PlaneLoader } from '@/components/mascots';
 
 /**
  * YouTube links play in a focused player inside the app: just the video, no recommendations,
@@ -20,6 +21,8 @@ export function playVideo(url: string) {
 
 export function VideoOverlay() {
   const [video, setVideo] = useState<{ id: string; start: number; url: string } | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => setLoaded(false), [video]);
   useEffect(() => {
     const onPlay = (e: Event) => setVideo((e as CustomEvent).detail);
     window.addEventListener('study-sprint:play-video', onPlay);
@@ -40,7 +43,8 @@ export function VideoOverlay() {
         <button type="button" onClick={() => setVideo(null)} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white" aria-label="Close video" data-testid="button-close-video"><X size={18} /></button>
       </div>
       <div className="relative w-full overflow-hidden rounded-xl bg-black" style={{ aspectRatio: '16 / 9' }}>
-        <iframe src={src} title="Video" className="absolute inset-0 h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+        {!loaded && <div className="dark absolute inset-0 flex items-center justify-center bg-[#0b0b0d] text-white dotted-sky" data-testid="video-loading"><PlaneLoader label="Loading the video…" /></div>}
+        <iframe onLoad={() => window.setTimeout(() => setLoaded(true), 350)} src={src} title="Video" className={`absolute inset-0 h-full w-full transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
       </div>
     </div>
   </div>;

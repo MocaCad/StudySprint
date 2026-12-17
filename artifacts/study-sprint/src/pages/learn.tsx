@@ -245,7 +245,7 @@ export function LessonPage() {
 
   useEffect(() => { window.scrollTo({ top: 0 }); }, []);
   // On anything with a touchscreen the keyboard would pop up over the writing bar, so only focus the answer box on keyboard-and-mouse computers.
-  useEffect(() => { if (phase === 'answer') { shownAt.current = Date.now(); if (!window.matchMedia?.('(any-pointer: coarse)').matches) inputRef.current?.focus({ preventScroll: true }); } }, [index, phase]);
+  useEffect(() => { if (phase === 'answer') { shownAt.current = Date.now(); if (!window.matchMedia?.('(any-pointer: coarse)').matches) inputRef.current?.focus({ preventScroll: true }); else (document.activeElement as HTMLElement | null)?.blur?.(); } }, [index, phase]);
 
   const mark = (right: boolean) => {
     if (!item) return;

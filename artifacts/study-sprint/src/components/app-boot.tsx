@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { setTheme } from '@/lib/preferences';
+import { startReader } from '@/lib/handwriting';
 import { useLocation, useSearch } from 'wouter';
 import { dayKey, getGame, reconcileStreak, reloadGame, streakOf } from '@/lib/gamify';
 import { seedDemoIfEmpty } from '@/lib/demo';
@@ -44,6 +46,9 @@ export function AppBoot() {
   useEffect(() => {
     const params = new URLSearchParams(search);
     if (params.get('demo') === '1') seedDemoIfEmpty();
+    const theme = params.get('theme');
+    if (theme === 'dark' || theme === 'light' || theme === 'system') setTheme(theme);
+    if (params.get('reader') === '1') startReader();
     if (params.get('preview-notify') === '1') void (async () => {
       if (isNative()) { await nativePermission(true); await nativeNotifyNow({ id: 998, title: 'Study Sprint reminders work ✅', body: 'This is how your daily reminder looks. Tap to open your Learn path.', url: '/learn' }).catch((e) => console.error('[study-sprint] test notification failed', e)); }
       else await showWebNotification('Study Sprint reminders work ✅', 'This is how your daily reminder looks.');

@@ -8,7 +8,10 @@ import type { DiagramSpec } from "../diagrams";
 export type InteractiveWidget =
   | "right-triangle" | "line-explorer" | "quadratic-explorer" | "circle-theorem" | "venn-explorer" | "parallel-angles"
   | "sector-explorer" | "transformations" | "vector-explorer" | "stats-explorer" | "wave-explorer" | "circuit-explorer"
-  | "motion-graph" | "half-life" | "refraction";
+  | "motion-graph" | "half-life" | "refraction"
+  // Paper 4 virtual labs
+  | "lab-micrometer" | "lab-pendulum" | "lab-density" | "lab-spring" | "lab-cooling" | "lab-pins" | "lab-wire" | "lab-bestfit" | "lab-errors"
+  | "lab-titration" | "lab-rates" | "lab-thermometric" | "lab-cations" | "lab-anions" | "lab-chromatography" | "lab-salts";
 export type NoteBlock =
   | { kind: "text"; text: string }
   | { kind: "points"; title?: string; items: string[] }

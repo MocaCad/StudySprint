@@ -12,8 +12,9 @@ shot() { sleep "${2:-5}"; adb exec-out screencap -p > "$OUT/$1.png"; echo "shot 
 open() { adb shell "am start -W -a android.intent.action.VIEW -d 'studysprint://app$1' $PKG" | grep -E "Status|Warning|Error" ; }
 
 adb logcat -c
-adb shell am start -W -n "$PKG/.MainActivity" > /dev/null
-shot 01-launch 12
+adb shell am start -n "$PKG/.MainActivity" > /dev/null
+sleep 1.2; adb exec-out screencap -p > "$OUT/00-launch-screen.png"; echo "shot 00-launch-screen"
+shot 01-launch 11
 open "/?demo=1";                                   shot 02-today 6
 open "/learn?subject=maths";                       shot 03-learn-maths
 open "/learn?subject=physics";                     shot 04-learn-physics
@@ -47,6 +48,14 @@ open "/notes/physics-practical-timing";            shot 20-p4-physics-note 8
 adb shell input swipe 1200 1500 1200 300 600;      shot 21-p4-physics-note-scrolled 3
 open "/notes/chemistry-practical-cation-tests";    shot 22-p4-chemistry-note 8
 open "/notes/cs-hardware";                         shot 23-cs-note-figure 8
+# Dark mode, the sidebar, labs, the writing bar and the notification checklist
+open "/learn?subject=physics&theme=dark";           shot 24-learn-dark 8
+open "/notes/chemistry-practical-titration";       shot 25-lab-titration 8
+adb shell input swipe 1200 1500 1200 500 600;      shot 26-lab-titration-scrolled 3
+open "/notes/physics-practical-timing?theme=light"; shot 27-lab-pendulum 8
+open "/lesson?type=fresh&subject=physics&topic=practical-skills&reader=1"; shot 28-writing-bar 45
+open "/settings";                                  shot 29-settings 6
+adb shell input swipe 1200 1500 1200 300 600;      shot 30-settings-notifications 3
 adb shell input keyevent KEYCODE_HOME;             shot 16-home 3
 
 # JavaScript errors from the app's web view, printed to the job log only (not published)

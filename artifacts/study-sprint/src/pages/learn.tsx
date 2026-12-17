@@ -312,7 +312,7 @@ export function LessonPage() {
     <div className={`lesson-footer is-${phase}`} data-testid="lesson-footer">
       {target && phase === 'answer' && <Keypad onKey={(k) => { setInput((v) => (k === 'del' ? v.slice(0, -1) : v + k)); inputRef.current?.focus({ preventScroll: true }); }} />}
       <div className="lesson-footer-inner">
-        {phase === 'answer' && target && <><span className="text-sm text-muted-foreground">Work it out on paper, then type the answer.</span><button type="button" className="lesson-check" disabled={!input.trim()} onClick={check} data-testid="button-check">Check</button></>}
+        {phase === 'answer' && target && <><span className="text-sm text-muted-foreground">Work it out in the writing bar (or on paper), then type the answer.</span><button type="button" className="lesson-check" disabled={!input.trim()} onClick={check} data-testid="button-check">Check</button></>}
         {phase === 'answer' && !target && <><span className="text-sm text-muted-foreground">Write your full answer on paper first.</span><button type="button" className="lesson-check" onClick={() => setPhase('reveal')} data-testid="button-reveal">Show the answer</button></>}
         {phase === 'reveal' && <><span className="text-sm font-semibold">Mark it honestly against the answer above.</span><div className="flex gap-2"><button type="button" className="lesson-check is-wrong" onClick={() => mark(false)} data-testid="button-self-wrong">I got it wrong</button><button type="button" className="lesson-check" onClick={() => mark(true)} data-testid="button-self-right">I got it right</button></div></>}
         {(phase === 'right' || phase === 'wrong') && <>

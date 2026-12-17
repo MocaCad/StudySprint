@@ -11,6 +11,24 @@ adb shell svc power stayon true
 shot() { sleep "${2:-5}"; adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1"; }
 open() { adb shell "am start -W -a android.intent.action.VIEW -d 'studysprint://app$1' $PKG" | grep -E "Status|Warning|Error" ; }
 
+# Finds the writing area through the accessibility tree, then writes in it with an emulated stylus.
+pad_box() {
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+  adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'Writing area' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/'
+}
+pen_write() {
+  local box; box=$(pad_box); read -r L T R B <<< "$box"
+  if [ -z "${B:-}" ]; then echo "writing area not found, using the usual spot"; L=870; T=690; R=2190; B=954; fi
+  echo "writing area: $L $T $R $B"
+  local top=$((T+22)) bot=$((B-22)) mid=$(((T+B)/2)) x=$((L+90))
+  # "H": two long downstrokes (these were cut short before) and a crossbar, then a 7
+  adb shell input stylus swipe $x $top $x $bot 700
+  adb shell input stylus swipe $((x+110)) $top $((x+110)) $bot 700
+  adb shell input stylus swipe $x $mid $((x+110)) $mid 400
+  adb shell input stylus swipe $((x+200)) $top $((x+330)) $top 300
+  adb shell input stylus swipe $((x+330)) $top $((x+240)) $bot 700
+}
+
 adb logcat -c
 adb shell am start -n "$PKG/.MainActivity" > /dev/null
 sleep 1.2; adb exec-out screencap -p > "$OUT/00-launch-screen.png"; echo "shot 00-launch-screen"
@@ -54,7 +72,12 @@ open "/notes/chemistry-practical-titration";       shot 25-lab-titration 8
 adb shell input swipe 1200 1500 1200 500 600;      shot 26-lab-titration-scrolled 3
 open "/notes/physics-practical-timing?theme=light"; shot 27-lab-pendulum 8
 open "/lesson?type=fresh&subject=physics&topic=practical-skills&reader=1"; shot 28-writing-bar 50
-adb shell input swipe 1200 1400 1200 900 500;      shot 28b-writing-bar-scrolled 3
+adb shell input swipe 2450 1400 2450 900 500;      shot 28b-writing-bar-scrolled 3
+pen_write;                                         shot 28c-stylus-writing 2
+shot 28d-stylus-read 6
+open "/review?theme=dark";                         shot 31-review 8
+adb shell input swipe 2450 1400 2450 1000 500;     sleep 2
+pen_write;                                         shot 32-review-stylus 2
 open "/settings";                                  shot 29-settings 6
 adb shell input swipe 1200 1500 1200 300 600;      shot 30-settings-notifications 3
 adb shell input keyevent KEYCODE_HOME;             shot 16-home 3

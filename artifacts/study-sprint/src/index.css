@@ -785,6 +785,8 @@
 .ink-pad-head { display: flex; align-items: center; gap: .5rem; padding: .45rem .6rem .45rem .8rem; border-bottom: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); }
 .ink-pad-tool { display: flex; height: 1.9rem; width: 1.9rem; align-items: center; justify-content: center; border-radius: .5rem; }
 .ink-pad-tool:disabled { opacity: .35; }
+.ink-pad-tool.is-confirm { width: auto; gap: .3rem; padding: 0 .55rem; background: hsl(0 70% 50% / .12); color: hsl(0 70% 45%); }
+.dark .ink-pad-tool.is-confirm { color: hsl(0 80% 72%); }
 .ink-pad-tool:not(:disabled):hover { background: hsl(var(--muted)); color: hsl(var(--foreground)); }
 .ink-pad-canvas { display: block; width: 100%; height: 132px; color: hsl(var(--foreground)); cursor: crosshair;
   background-image: linear-gradient(transparent calc(100% - 1px), hsl(var(--primary) / .16) 1px); background-size: 100% 44px; background-position: 0 -6px; }

@@ -12,6 +12,23 @@ type Pt = { x: number; y: number; p: number };
 type Stroke = Pt[];
 
 const PEN_KEY = 'study-sprint:pen-seen';
+/** Writing kept per question for this session, so nothing is lost if the pad is redrawn. */
+const saved = new Map<string, { strokes: Stroke[]; text: string }>();
+const INK_PREFIX = 'study-sprint:ink:';
+function loadInk(key: string) {
+  const live = saved.get(key); if (live) return live;
+  try { const raw = sessionStorage.getItem(INK_PREFIX + key); if (raw) { const v = JSON.parse(raw) as { strokes: Stroke[]; text: string }; saved.set(key, v); return v; } } catch { /* ignore */ }
+  return undefined;
+}
+/** Mirrors the writing into session storage too, so it survives the app being reloaded in the background. */
+function storeInk(key: string, strokes: Stroke[], text: string) {
+  saved.set(key, { strokes, text });
+  try {
+    if (!strokes.length && !text) { sessionStorage.removeItem(INK_PREFIX + key); return; }
+    const slim = strokes.map((s) => s.map((q) => ({ x: Math.round(q.x * 10) / 10, y: Math.round(q.y * 10) / 10, p: Math.round(q.p * 100) / 100 })));
+    sessionStorage.setItem(INK_PREFIX + key, JSON.stringify({ strokes: slim, text }));
+  } catch { /* storage full: the in-memory copy still holds it */ }
+}
 const penSeenBefore = () => { try { return localStorage.getItem(PEN_KEY) === '1'; } catch { return false; } };
 
 /** Group strokes into lines of writing by how they overlap vertically. */
@@ -51,16 +68,19 @@ function lineImage(line: ReturnType<typeof splitLines>[number]): ImageData {
   return g.getImageData(0, 0, cw, ch);
 }
 
-export function InkPad({ onUse, numeric = false, testId = 'ink-pad' }: { onUse?: (text: string) => void; numeric?: boolean; testId?: string }) {
+export function InkPad({ onUse, onText, numeric = false, testId = 'ink-pad', storeKey }: { onUse?: (text: string) => void; onText?: (text: string) => void; numeric?: boolean; testId?: string; storeKey?: string }) {
   const canvas = useRef<HTMLCanvasElement | null>(null);
-  const strokes = useRef<Stroke[]>([]);
+  const memory = storeKey ? loadInk(storeKey) : undefined;
+  const strokes = useRef<Stroke[]>(memory?.strokes ?? []);
   const current = useRef<Stroke | null>(null);
   const lastPen = useRef(0);
   const timer = useRef<number | undefined>(undefined);
   const [penSeen, setPenSeen] = useState(penSeenBefore);
   const [tall, setTall] = useState(false);
-  const [count, setCount] = useState(0);
-  const [text, setText] = useState('');
+  const [count, setCount] = useState(strokes.current.length);
+  const [text, setText] = useState(memory?.text ?? '');
+  const [confirmClear, setConfirmClear] = useState(false);
+  useEffect(() => { if (storeKey) storeInk(storeKey, strokes.current, text); onText?.(text); }, [count, text, storeKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState('');
   const reader = useReader();
@@ -123,10 +143,16 @@ export function InkPad({ onUse, numeric = false, testId = 'ink-pad' }: { onUse?:
     if (!current.current) return;
     strokes.current.push(current.current); current.current = null; setCount(strokes.current.length); redraw();
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => { void read(); }, 1100);
+    timer.current = window.setTimeout(() => { void read(); }, 1400);
   };
-  const undo = () => { strokes.current.pop(); setCount(strokes.current.length); redraw(); if (!strokes.current.length) setText(''); };
-  const clear = () => { strokes.current = []; setCount(0); setText(''); redraw(); };
+  // A palm resting on the toolbar while writing must not undo or clear anything.
+  const palm = (e: React.PointerEvent | React.MouseEvent) => ('pointerType' in e ? e.pointerType === 'touch' : false) && Date.now() - lastPen.current < 900;
+  const undo = (e: React.PointerEvent) => { if (palm(e)) return; strokes.current.pop(); setCount(strokes.current.length); redraw(); if (!strokes.current.length) setText(''); };
+  const clear = (e: React.PointerEvent) => {
+    if (palm(e)) return;
+    if (!confirmClear) { setConfirmClear(true); window.setTimeout(() => setConfirmClear(false), 2500); return; }
+    strokes.current = []; setCount(0); setText(''); setConfirmClear(false); redraw();
+  };
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const answer = numeric ? asAnswer(text) : text;
@@ -134,13 +160,13 @@ export function InkPad({ onUse, numeric = false, testId = 'ink-pad' }: { onUse?:
     <div className="ink-pad-head">
       <span className="flex items-center gap-1.5 text-xs font-semibold"><PenLine size={14} /> Work it out here{penSeen ? '' : ' (stylus or finger)'}</span>
       <span className="ml-auto flex items-center gap-1">
-        <button type="button" onClick={undo} disabled={!count} aria-label="Undo" className="ink-pad-tool"><Undo2 size={15} /></button>
-        <button type="button" onClick={clear} disabled={!count} aria-label="Clear" className="ink-pad-tool"><Eraser size={15} /></button>
+        <button type="button" onPointerUp={undo} disabled={!count} aria-label="Undo" className="ink-pad-tool"><Undo2 size={15} /></button>
+        <button type="button" onPointerUp={clear} disabled={!count} aria-label={confirmClear ? 'Tap again to clear' : 'Clear'} className={`ink-pad-tool ${confirmClear ? 'is-confirm' : ''}`} data-testid={`${testId}-clear`}><Eraser size={15} />{confirmClear && <span className="text-[11px] font-semibold">Tap again to clear</span>}</button>
         <button type="button" onClick={() => setTall((t) => !t)} aria-label={tall ? 'Smaller' : 'Bigger'} className="ink-pad-tool">{tall ? <Minimize2 size={15} /> : <Maximize2 size={15} />}</button>
       </span>
     </div>
-    <canvas ref={canvas} className={`ink-pad-canvas ${tall ? 'is-tall' : ''}`} style={{ touchAction: penSeen ? 'pan-y' : 'none' }}
-      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={(e) => { if (e.pointerType !== 'pen') up(); }} data-testid={`${testId}-canvas`} aria-label="Writing area" />
+    <canvas ref={canvas} className={`ink-pad-canvas ${tall ? 'is-tall' : ''}`} style={{ touchAction: 'none' }}
+      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onContextMenu={(e) => e.preventDefault()} data-testid={`${testId}-canvas`} aria-label="Writing area" />
     <div className="ink-pad-foot">
       {reader.status === 'off' && <button type="button" onClick={startReader} className="ink-pad-turn-on" data-testid="button-reader-on"><ScanText size={15} /> Turn my writing into text <span className="text-[11px] font-normal opacity-75">(one-time download, about 70 MB, then works offline)</span></button>}
       {reader.status === 'loading' && <PlaneLoader className="!p-1" label={`Getting the handwriting reader ready… ${Math.round(reader.progress * 100)}%`} progress={reader.progress} />}
@@ -160,6 +186,6 @@ export function InkPad({ onUse, numeric = false, testId = 'ink-pad' }: { onUse?:
 /** A "write it by hand" button that opens the writing bar, for pages with many questions. */
 export function InkPadToggle({ testId }: { testId: string }) {
   const [open, setOpen] = useState(false);
-  if (open) return <InkPad testId={testId} />;
+  if (open) return <InkPad testId={testId} storeKey={testId} />;
   return <button type="button" onClick={() => setOpen(true)} className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-border px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary hover:text-primary" data-testid={`${testId}-open`}><PenLine size={13} /> Work it out by hand</button>;
 }

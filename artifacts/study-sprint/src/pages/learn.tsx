@@ -309,7 +309,7 @@ export function LessonPage() {
     <p className="mono-font mb-2 mt-6 text-[10px] uppercase tracking-[.18em] text-primary">{LESSON_TITLE[type]}{topicName ? ` · ${topicName}` : ''}{items.findIndex((i) => i.id === item.id) < index ? ' · second try' : ''}</p>
     {item.kind === 'gap' ? <GapView item={item} phase={phase} input={input} setInput={setInput} inputRef={inputRef} /> : item.kind === 'part' ? <PartView item={item} phase={phase} input={input} setInput={setInput} inputRef={inputRef} /> : <QView item={item} phase={phase} input={input} setInput={setInput} inputRef={inputRef} />}
 
-    <InkPad key={item.id} numeric={Boolean(target)} onUse={target && phase === 'answer' ? (t) => setInput(t) : undefined} />
+    <InkPad key={item.id} storeKey={`lesson:${item.id}`} numeric={Boolean(target)} onUse={target && phase === 'answer' ? (t) => setInput(t) : undefined} />
     <div className={`lesson-footer is-${phase}`} data-testid="lesson-footer">
       {target && phase === 'answer' && <Keypad onKey={(k) => { setInput((v) => (k === 'del' ? v.slice(0, -1) : v + k)); inputRef.current?.focus({ preventScroll: true }); }} />}
       <div className="lesson-footer-inner">

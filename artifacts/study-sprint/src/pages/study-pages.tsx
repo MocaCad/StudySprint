@@ -37,6 +37,7 @@ import { reconcileStreak, reloadGame, seedStreak, useGame } from '@/lib/gamify';
 import { earn } from '@/components/celebrate';
 import { GamePanel, useGameSummary } from '@/components/game-widgets';
 import { FlyingPlane } from '@/components/mascots';
+import { InkPad } from '@/components/ink-pad';
 import { ReminderSettings } from '@/components/reminder-settings';
 import { notesForSubject, questionsInSet, revisionNotes, totalMarks } from '@workspace/study-core';
 import { secondsSince, userTimeZone } from '@/lib/time';
@@ -218,6 +219,7 @@ export function ReviewPage() {
   const [session, setSession] = useState<{ key: string; cards: ReviewCard[] } | null>(null);
   const [completed, setCompleted] = useState<Array<{ id: string; rating: ReviewInputRating }>>([]);
   const [revealed, setRevealed] = useState(false);
+  const [written, setWritten] = useState('');
   const [lastResult, setLastResult] = useState('');
   const [difficulty, setDifficulty] = useState<'all' | 'easy' | 'medium' | 'hard'>('all');
   const shownAt = useRef(Date.now());
@@ -299,8 +301,10 @@ export function ReviewPage() {
           <h2 className="mt-12 max-w-3xl text-2xl font-semibold leading-snug md:text-3xl"><Rich text={card.prompt} /></h2>
           <div className="mt-5 flex flex-wrap items-center gap-3 text-[10px] text-muted-foreground">{card.sourceVerified && card.markSchemeUrl ? <><span>✓ Checked against the official mark scheme</span><a href={card.markSchemeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline underline-offset-4">Open mark scheme <ExternalLink size={11} /></a></> : <span>Original practice question written to the syllabus — not from a past paper</span>}</div>
         </div>
+        <div className="border-b border-border/70 px-6 pb-6 md:px-9 md:pb-8" data-testid="review-writing"><InkPad key={card.id} storeKey={`review:${card.id}`} testId="review-pad" onText={setWritten} /><p className="mt-2 text-xs text-muted-foreground">Write your answer here from memory, then reveal and compare.</p></div>
         <div className="border-b border-border/70 p-6 md:p-9"><details><summary className="flex cursor-pointer list-none items-center justify-between"><p className="mono-font text-[10px] uppercase tracking-[.18em] text-muted-foreground">Six levels of demand</p><p className="text-xs text-muted-foreground">Stuck? Climb these</p></summary><div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{bloomLevels.map(([label, demand], levelIndex) => <div key={label} className="glass-subcard p-3"><div className="flex items-center gap-2"><span className="font-mono text-[10px] text-muted-foreground">0{levelIndex + 1}</span><span className="text-xs font-semibold">{label}</span></div><p className="mt-2 text-xs leading-5 text-muted-foreground">{demand}</p></div>)}</div></details></div>
         <div className="p-6 md:p-9">{!revealed ? <button onClick={() => setRevealed(true)} data-testid="button-reveal" className="glass-button w-full justify-center">Reveal answer and mark-scheme demand</button> : <div className="space-y-5">
+          {written.trim() && <div className="glass-subcard p-4" data-testid="review-you-wrote"><p className="mono-font text-[10px] uppercase tracking-[.18em] text-muted-foreground">You wrote</p><p className="mt-2 whitespace-pre-line text-base">{written}</p></div>}
           <div><p className="mono-font text-[10px] uppercase tracking-[.18em] text-muted-foreground">Answer</p><p className="mt-3 whitespace-pre-line text-base leading-7"><Rich text={card.answer} /></p></div>
           <div className="glass-subcard p-4"><p className="mono-font text-[10px] uppercase tracking-[.18em] text-muted-foreground">What earns the marks</p><p className="mt-2 text-sm leading-6">{card.markSchemeDemand}</p></div>
           {card.desmosExpression && <div className="glass-subcard p-4"><p className="mono-font text-[10px] uppercase tracking-[.18em] text-muted-foreground">See it on a graph</p><p className="mt-2 font-mono text-sm">{card.desmosExpression}</p><button type="button" onClick={() => { desmos.open('graphing'); try { void navigator.clipboard?.writeText(card.desmosExpression ?? ''); } catch { /* clipboard unavailable */ } }} className="mt-3 inline-flex items-center gap-2 glass-button" data-testid="button-card-desmos"><Calculator size={14} /> Open Desmos (expression copied)</button><p className="mt-2 text-[10px] text-muted-foreground">Type the expression above into Desmos to see the graph.</p></div>}

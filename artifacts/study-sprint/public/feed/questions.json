@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T23:38:29Z",
+ "updatedAt": "2026-12-17T23:38:35Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -763,6 +763,203 @@
    ],
    "id": "f20261217-12",
    "addedAt": "2026-12-17"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "geometry",
+   "prompt": "Each interior angle of a regular polygon is 165°. How many sides does the polygon have?",
+   "marks": 3,
+   "answer": "24 sides",
+   "working": [
+    "Exterior angle ⟦= 180° − 165° = 15°⟧",
+    "Number of sides ⟦= 360 ÷ 15 = 24⟧"
+   ],
+   "target": {
+    "value": 24.0,
+    "display": "24"
+   },
+   "id": "f20261218-1",
+   "addedAt": "2026-12-18"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "statistics",
+   "prompt": "The waiting times, ⟦t⟧ minutes, of 30 passengers at a bus stop were recorded. ⟦0 < t ≤ 10⟧: 4 passengers, ⟦10 < t ≤ 20⟧: 9, ⟦20 < t ≤ 30⟧: 12, ⟦30 < t ≤ 40⟧: 5. Calculate an estimate of the mean waiting time.",
+   "marks": 4,
+   "answer": "21 minutes",
+   "working": [
+    "Midpoints are 5, 15, 25 and 35.",
+    "⟦Σfx = 4×5 + 9×15 + 12×25 + 5×35 = 630⟧",
+    "Estimated mean ⟦= 630 ÷ 30 = 21⟧ minutes"
+   ],
+   "target": {
+    "value": 21.0,
+    "display": "21"
+   },
+   "unit": "min",
+   "id": "f20261218-2",
+   "addedAt": "2026-12-18"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "practical-skills",
+   "prompt": "The time for 20 complete oscillations of a pendulum is measured three times: 31.2 s, 30.8 s and 31.4 s. Calculate the period of the pendulum, to 3 significant figures.",
+   "marks": 3,
+   "answer": "1.56 s",
+   "working": [
+    "Mean time for 20 oscillations = (31.2 + 30.8 + 31.4) ÷ 3 = 31.13 s",
+    "Period = 31.13 ÷ 20 = 1.557 s ≈ 1.56 s",
+    "Timing many oscillations and averaging repeats reduces the effect of reaction-time error."
+   ],
+   "target": {
+    "value": 1.5566666666666669,
+    "display": "1.56",
+    "sf": 3
+   },
+   "unit": "s",
+   "id": "f20261218-3",
+   "addedAt": "2026-12-18"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "electrical-quantities",
+   "prompt": "A 9.0 V battery drives a current of 0.25 A through a lamp for 4.0 minutes. Calculate the energy transferred by the battery.",
+   "marks": 3,
+   "answer": "540 J",
+   "working": [
+    "Charge ⟦Q = It = 0.25 × 240 = 60⟧ C",
+    "Energy ⟦E = QV = 60 × 9.0 = 540⟧ J"
+   ],
+   "target": {
+    "value": 540.0,
+    "display": "540"
+   },
+   "unit": "J",
+   "id": "f20261218-4",
+   "addedAt": "2026-12-18"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "chemical-reactions",
+   "prompt": "Marble chips react with dilute hydrochloric acid in a flask on a balance. The mass of the flask and contents falls from 85.40 g to 84.68 g in the first 40 s. Calculate the average rate of mass loss in g/s.",
+   "marks": 2,
+   "answer": "0.018 g/s",
+   "working": [
+    "Mass lost = 85.40 − 84.68 = 0.72 g (carbon dioxide escaping)",
+    "Rate = 0.72 ÷ 40 = 0.018 g/s"
+   ],
+   "target": {
+    "value": 0.018,
+    "display": "0.018"
+   },
+   "unit": "g/s",
+   "id": "f20261218-5",
+   "addedAt": "2026-12-18"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "experimental-techniques",
+   "prompt": "In a paper chromatogram, a dye spot moves 3.9 cm from the baseline while the solvent front moves 7.5 cm from the baseline. Calculate the Rf value of the dye.",
+   "marks": 2,
+   "answer": "0.52",
+   "working": [
+    "Rf = distance moved by spot ÷ distance moved by solvent front",
+    "Rf = 3.9 ÷ 7.5 = 0.52"
+   ],
+   "target": {
+    "value": 0.52,
+    "display": "0.52"
+   },
+   "id": "f20261218-6",
+   "addedAt": "2026-12-18"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "air-water",
+   "prompt": "240 cm³ of air is passed repeatedly over heated copper until the volume stops changing. When cooled to the starting temperature, 190 cm³ of gas remains. Calculate the percentage of oxygen in the air sample, to 3 significant figures.",
+   "marks": 2,
+   "answer": "20.8%",
+   "working": [
+    "Volume of oxygen removed = 240 − 190 = 50 cm³",
+    "Percentage = 50 ÷ 240 × 100 = 20.83% ≈ 20.8%"
+   ],
+   "target": {
+    "value": 20.833333333333336,
+    "display": "20.8",
+    "sf": 3
+   },
+   "unit": "%",
+   "id": "f20261218-7",
+   "addedAt": "2026-12-18"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "algorithms",
+   "prompt": "Trace this algorithm: X ← 75, Count ← 0, then WHILE X > 1 DO X ← X DIV 2, Count ← Count + 1 ENDWHILE, then OUTPUT Count. What value is output?",
+   "marks": 3,
+   "answer": "6",
+   "working": [
+    "Values of X: 75 → 37 → 18 → 9 → 4 → 2 → 1",
+    "The loop body runs 6 times, so Count = 6."
+   ],
+   "target": {
+    "value": 6,
+    "display": "6"
+   },
+   "id": "f20261218-8",
+   "addedAt": "2026-12-18"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "periodic-table",
+   "prompt": "Rubidium is below potassium in Group I. Predict how the reaction of rubidium with cold water compares with that of potassium, and explain the difference in terms of the outer electron.",
+   "marks": 3,
+   "answer": "Rubidium reacts more vigorously (faster, more violently) than potassium.",
+   "working": [
+    "Rubidium atoms have more electron shells, so the outer electron is further from the nucleus and more shielded.",
+    "The attraction between the nucleus and the outer electron is weaker, so it is lost more easily, making rubidium more reactive."
+   ],
+   "id": "f20261218-9",
+   "addedAt": "2026-12-18"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "databases",
+   "prompt": "A table stores details of the books in a library, with fields including ISBN, Title and Author. Explain why ISBN is a suitable primary key and why Title is not.",
+   "marks": 3,
+   "answer": "ISBN is unique to each book edition, so it identifies every record; Title is not suitable because different books can share the same title.",
+   "working": [
+    "A primary key must contain a unique value for every record and should never be empty.",
+    "Two books (or two editions) can have identical titles, so Title could repeat and would not identify a single record."
+   ],
+   "id": "f20261218-10",
+   "addedAt": "2026-12-18"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "grammar-usage",
+   "prompt": "Correct the error in this sentence and explain the correction: ‘Neither the coach nor the players was ready when the bus arrived.’",
+   "marks": 2,
+   "answer": "‘Neither the coach nor the players were ready when the bus arrived.’",
+   "working": [
+    "With ‘neither … nor’, the verb agrees with the subject nearer to it.",
+    "‘The players’ is plural, so ‘was’ must become ‘were’."
+   ],
+   "id": "f20261218-11",
+   "addedAt": "2026-12-18"
+  },
+  {
+   "subjectId": "urdu",
+   "topicId": "translation",
+   "prompt": "مندرجہ ذیل جملے کا اردو میں ترجمہ کریں: ‘The market is very crowded on Sunday evenings.’",
+   "marks": 2,
+   "answer": "اتوار کی شام کو بازار میں بہت رش ہوتا ہے۔",
+   "working": [
+    "‘Sunday evenings’ کا ترجمہ ‘اتوار کی شام’ ہے۔",
+    "‘very crowded’ کے لیے ‘بہت رش ہوتا ہے’ یا ‘بہت بھیڑ ہوتی ہے’ درست ہے۔"
+   ],
+   "id": "f20261218-12",
+   "addedAt": "2026-12-18"
   }
  ]
 }

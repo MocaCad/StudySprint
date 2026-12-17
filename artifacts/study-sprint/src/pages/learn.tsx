@@ -244,7 +244,8 @@ export function LessonPage() {
   const item = items[index];
 
   useEffect(() => { window.scrollTo({ top: 0 }); }, []);
-  useEffect(() => { if (phase === 'answer') { shownAt.current = Date.now(); inputRef.current?.focus({ preventScroll: true }); } }, [index, phase]);
+  // On touch screens the keyboard would cover the writing bar, so only focus the answer box when there's a real keyboard and mouse.
+  useEffect(() => { if (phase === 'answer') { shownAt.current = Date.now(); if (window.matchMedia?.('(pointer: fine)').matches) inputRef.current?.focus({ preventScroll: true }); } }, [index, phase]);
 
   const mark = (right: boolean) => {
     if (!item) return;
@@ -308,7 +309,7 @@ export function LessonPage() {
     <p className="mono-font mb-2 mt-6 text-[10px] uppercase tracking-[.18em] text-primary">{LESSON_TITLE[type]}{topicName ? ` · ${topicName}` : ''}{items.findIndex((i) => i.id === item.id) < index ? ' · second try' : ''}</p>
     {item.kind === 'gap' ? <GapView item={item} phase={phase} input={input} setInput={setInput} inputRef={inputRef} /> : item.kind === 'part' ? <PartView item={item} phase={phase} input={input} setInput={setInput} inputRef={inputRef} /> : <QView item={item} phase={phase} input={input} setInput={setInput} inputRef={inputRef} />}
 
-    <InkPad key={item.id} numeric={Boolean(target)} onUse={target && phase === 'answer' ? (t) => { setInput(t); inputRef.current?.focus({ preventScroll: true }); } : undefined} />
+    <InkPad key={item.id} numeric={Boolean(target)} onUse={target && phase === 'answer' ? (t) => setInput(t) : undefined} />
     <div className={`lesson-footer is-${phase}`} data-testid="lesson-footer">
       {target && phase === 'answer' && <Keypad onKey={(k) => { setInput((v) => (k === 'del' ? v.slice(0, -1) : v + k)); inputRef.current?.focus({ preventScroll: true }); }} />}
       <div className="lesson-footer-inner">

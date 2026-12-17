@@ -244,6 +244,8 @@ export function NotePage() {
   const { noteId = '' } = useParams<{ noteId: string }>();
   const note = noteById.get(noteId);
   const simple = simpleByNoteId.get(noteId);
+  // a Paper 4 note's virtual lab goes first: do the experiment, then read
+  const lab = note?.blocks.find((b) => b.kind === 'interactive' && b.widget.startsWith('lab-'));
   const embeds = lectureEmbeds[noteId] ?? [];
   const progress = useStudyProgress();
   useEffect(() => { window.scrollTo({ top: 0 }); }, [noteId]);
@@ -267,6 +269,7 @@ export function NotePage() {
       <p className="mono-font text-[10px] uppercase tracking-[.18em] text-primary">{isLanguage ? 'In the exam' : 'Syllabus'} {note.ref}</p>
       <h1 className="display-font mt-2 text-3xl leading-tight tracking-[-.02em] md:text-4xl">{note.title}</h1>
       <p className="mt-3 text-muted-foreground"><Rich text={note.summary} /></p>
+      {lab && <div className="mt-8" data-testid="section-lab"><Block block={lab} /></div>}
       {simple && <section className="note-box note-simple mt-8" data-testid="section-explained-simply"><div className="note-label"><Smile size={13} /> Explained simply</div><div className="space-y-3 text-[1.02rem] leading-relaxed">{simple.paragraphs.map((para, i) => <p key={i}><Rich text={para} /></p>)}</div></section>}
       {(embeds.length > 0 || (simple && simple.videos.length > 0)) && <section className="mt-5 glass-card p-5" data-testid="section-videos">
         <p className="mb-3 flex items-center gap-2 text-sm font-semibold"><PlayCircle size={16} className="text-primary" /> Watch the lesson</p>
@@ -274,7 +277,7 @@ export function NotePage() {
         {simple && simple.videos.length > 0 && <details className={embeds.length ? 'mt-4' : ''} open={embeds.length === 0}><summary className="cursor-pointer text-xs font-semibold text-muted-foreground">{embeds.length ? 'More teachers on YouTube' : 'Lessons on YouTube'}</summary><ul className="mt-2 space-y-2">{simple.videos.map((video, i) => <li key={i}><a href={video.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-lg border border-border px-3 py-2.5 text-sm hover:bg-muted" data-testid={`link-video-${i}`}><Youtube size={16} className="shrink-0 text-red-600" /><span className="min-w-0 flex-1"><span className="block font-semibold">{video.channel}</span><span className="block truncate text-xs text-muted-foreground">{video.kind === 'page' ? video.label : `Search YouTube: ${video.label.slice(video.channel.length + 2)}`}</span></span><ExternalLink size={14} className="shrink-0 text-muted-foreground" /></a></li>)}</ul></details>}
       </section>}
       <h2 className="mt-10 text-lg font-semibold">Exam-level notes</h2>
-      <div className="note-body mt-4 space-y-5">{note.blocks.map((block, i) => <Block key={i} block={block} />)}</div>
+      <div className="note-body mt-4 space-y-5">{note.blocks.filter((b) => b !== lab).map((block, i) => <Block key={i} block={block} />)}</div>
       <div className="mt-10 glass-card p-5 md:p-6" data-testid="section-note-actions">
         <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl bg-accent/60 p-3" data-testid="note-path-next">
           <p className="min-w-0 flex-1 text-sm"><strong>Done reading?</strong> Practise this note now: recall, fill the gaps, fresh questions.</p>

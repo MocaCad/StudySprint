@@ -37,8 +37,8 @@ export function startReader() {
       let loaded = 0; let total = 0;
       fileProgress.forEach((f) => { loaded += f.loaded; total += f.total; });
       set({ status: 'loading', progress: total ? loaded / total : 0 });
-    } else if (m.type === 'ready') set({ status: 'ready', progress: 1 });
-    else if (m.type === 'error') set({ status: 'error', progress: 0, message: m.message });
+    } else if (m.type === 'ready') { console.info('[handwriting] reader ready'); set({ status: 'ready', progress: 1 }); }
+    else if (m.type === 'error') { console.error('[handwriting] reader failed', m.message); set({ status: 'error', progress: 0, message: m.message }); }
     else if (m.type === 'result') { pending.get(m.id)?.(m); pending.delete(m.id); }
   };
   worker.onerror = (e) => set({ status: 'error', progress: 0, message: e.message });

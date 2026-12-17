@@ -53,7 +53,8 @@ open "/learn?subject=physics&theme=dark";           shot 24-learn-dark 8
 open "/notes/chemistry-practical-titration";       shot 25-lab-titration 8
 adb shell input swipe 1200 1500 1200 500 600;      shot 26-lab-titration-scrolled 3
 open "/notes/physics-practical-timing?theme=light"; shot 27-lab-pendulum 8
-open "/lesson?type=fresh&subject=physics&topic=practical-skills&reader=1"; shot 28-writing-bar 45
+open "/lesson?type=fresh&subject=physics&topic=practical-skills&reader=1"; shot 28-writing-bar 50
+adb shell input swipe 1200 1400 1200 900 500;      shot 28b-writing-bar-scrolled 3
 open "/settings";                                  shot 29-settings 6
 adb shell input swipe 1200 1500 1200 300 600;      shot 30-settings-notifications 3
 adb shell input keyevent KEYCODE_HOME;             shot 16-home 3

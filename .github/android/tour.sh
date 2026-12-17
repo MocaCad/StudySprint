@@ -13,8 +13,12 @@ open() { adb shell "am start -W -a android.intent.action.VIEW -d 'studysprint://
 
 # Finds the writing area through the accessibility tree, then writes in it with an emulated stylus.
 pad_box() {
-  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
-  adb shell cat /sdcard/ui.xml | tr '>' '\n' > /tmp/ui-nodes.txt
+  # The web view only exposes its page to the accessibility tree once asked, so dump until it shows up.
+  for _ in 1 2 3; do
+    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+    adb shell cat /sdcard/ui.xml | tr '>' '\n' > /tmp/ui-nodes.txt
+    grep -q 'Work it out here\|Writing area' /tmp/ui-nodes.txt && break; sleep 2
+  done
   local hit; hit=$(grep -m1 'Writing area' /tmp/ui-nodes.txt)
   if [ -n "$hit" ]; then echo "$hit" | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/'; return; fi
   # Otherwise anchor on the pad's header: the writing area sits right under it, about 260 px tall here.

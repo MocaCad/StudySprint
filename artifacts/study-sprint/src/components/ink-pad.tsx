@@ -123,24 +123,37 @@ export function InkPad({ onUse, onText, numeric = false, testId = 'ink-pad', sto
   };
   const ignore = (e: React.PointerEvent) => e.pointerType === 'touch' && (penSeen || e.width > 38 || Date.now() - lastPen.current < 700);
 
+  // Only the pointer that started a stroke may extend or end it: a palm landing or lifting
+  // next to the pen used to end the pen's stroke part-way.
+  const active = useRef<{ id: number; type: string } | null>(null);
   const down = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (e.pointerType === 'pen') { lastPen.current = Date.now(); if (!penSeen) { setPenSeen(true); try { localStorage.setItem(PEN_KEY, '1'); } catch { /* ignore */ } } }
     if (ignore(e) || e.button > 0) return;
+    if (active.current && active.current.id !== e.pointerId) {
+      if (!(e.pointerType === 'pen' && active.current.type !== 'pen')) return; // keep the stroke in progress
+      current.current = null; // a pen arriving mid finger-stroke: the finger was a palm
+    }
     e.preventDefault();
-    e.currentTarget.setPointerCapture(e.pointerId);
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
+    active.current = { id: e.pointerId, type: e.pointerType };
     window.clearTimeout(timer.current);
     current.current = [point(e)]; redraw();
   };
   const move = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (e.pointerType === 'pen') lastPen.current = Date.now();
-    if (!current.current || ignore(e)) return;
+    if (!current.current || active.current?.id !== e.pointerId) return;
     const events = (e.nativeEvent as PointerEvent).getCoalescedEvents?.() ?? [e.nativeEvent];
     const r = e.currentTarget.getBoundingClientRect();
-    for (const ev of events) current.current.push({ x: ev.clientX - r.left, y: ev.clientY - r.top, p: ev.pointerType === 'pen' ? Math.max(0.15, ev.pressure || 0.5) : 0.5 });
+    for (const ev of events.length ? events : [e.nativeEvent]) current.current.push({ x: ev.clientX - r.left, y: ev.clientY - r.top, p: ev.pointerType === 'pen' ? Math.max(0.15, ev.pressure || 0.5) : 0.5 });
     redraw();
   };
-  const up = () => {
-    if (!current.current) return;
+  const up = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!current.current || active.current?.id !== e.pointerId) return;
+    if (e.type === 'pointerup') { // the lift point finishes the line; its pressure reads 0, so reuse the last one
+      const q = point(e); const last = current.current[current.current.length - 1];
+      if (Math.hypot(q.x - last.x, q.y - last.y) > 0.5) current.current.push({ ...q, p: last.p });
+    }
+    active.current = null;
     strokes.current.push(current.current); current.current = null; setCount(strokes.current.length); redraw();
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => { void read(); }, 1400);

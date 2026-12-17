@@ -244,8 +244,8 @@ export function LessonPage() {
   const item = items[index];
 
   useEffect(() => { window.scrollTo({ top: 0 }); }, []);
-  // On touch screens the keyboard would cover the writing bar, so only focus the answer box when there's a real keyboard and mouse.
-  useEffect(() => { if (phase === 'answer') { shownAt.current = Date.now(); if (window.matchMedia?.('(pointer: fine)').matches) inputRef.current?.focus({ preventScroll: true }); } }, [index, phase]);
+  // On anything with a touchscreen the keyboard would pop up over the writing bar, so only focus the answer box on keyboard-and-mouse computers.
+  useEffect(() => { if (phase === 'answer') { shownAt.current = Date.now(); if (!window.matchMedia?.('(any-pointer: coarse)').matches) inputRef.current?.focus({ preventScroll: true }); } }, [index, phase]);
 
   const mark = (right: boolean) => {
     if (!item) return;

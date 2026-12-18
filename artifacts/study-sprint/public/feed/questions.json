@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-17T23:38:35Z",
+ "updatedAt": "2026-12-18T23:38:50Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -960,6 +960,215 @@
    ],
    "id": "f20261218-12",
    "addedAt": "2026-12-18"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "mensuration",
+   "marks": 3,
+   "prompt": "A sector of a circle has radius 9 cm and angle 140° at the centre. Calculate the perimeter of the sector, to 3 significant figures.",
+   "answer": "40.0 cm",
+   "working": [
+    "Arc length ⟦= (140/360) × 2 × π × 9 = 21.9911⟧ cm",
+    "Perimeter ⟦= 21.9911 + 9 + 9 = 39.9911⟧ cm",
+    "⟦≈ 40.0⟧ cm (3 s.f.)"
+   ],
+   "target": {
+    "value": 40.0,
+    "display": "40.0",
+    "sf": 3
+   },
+   "unit": "cm",
+   "id": "f20261219-1",
+   "addedAt": "2026-12-19"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "probability",
+   "marks": 3,
+   "prompt": "A spinner can land on red, blue or green. The probability of red is 0.35 and the probability of blue is 0.4. The spinner is spun twice. Find the probability that it lands on green both times.",
+   "answer": "0.0625",
+   "working": [
+    "⟦P(green) = 1 − 0.35 − 0.4 = 0.25⟧",
+    "⟦P(green, green) = 0.25 × 0.25 = 0.0625⟧"
+   ],
+   "target": {
+    "value": 0.0625,
+    "display": "0.0625"
+   },
+   "id": "f20261219-2",
+   "addedAt": "2026-12-19"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "coordinate-geometry",
+   "marks": 3,
+   "prompt": "A straight line passes through ⟦A(2, 7)⟧ and ⟦B(6, −5)⟧. Find the ⟦y⟧-coordinate of the point where this line crosses the ⟦y⟧-axis.",
+   "answer": "⟦13⟧",
+   "working": [
+    "Gradient ⟦= (−5 − 7) ÷ (6 − 2) = -3⟧",
+    "⟦y = -3x + c⟧; substitute ⟦(2, 7)⟧: ⟦7 = -6 + c⟧",
+    "⟦c = 13⟧, so the line is ⟦y = -3x + 13⟧"
+   ],
+   "target": {
+    "value": 13.0,
+    "display": "13"
+   },
+   "lead": "y =",
+   "id": "f20261219-3",
+   "addedAt": "2026-12-19"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "waves",
+   "marks": 2,
+   "prompt": "A type of glass has a refractive index of 1.52. Calculate the critical angle for light travelling from this glass into air, to 3 significant figures.",
+   "answer": "41.1°",
+   "working": [
+    "⟦sin c = 1/n = 1/1.52⟧",
+    "⟦c = 41.140°⟧",
+    "⟦c ≈ 41.1°⟧ (3 s.f.)"
+   ],
+   "target": {
+    "value": 41.1,
+    "display": "41.1",
+    "sf": 3
+   },
+   "unit": "°",
+   "id": "f20261219-4",
+   "addedAt": "2026-12-19"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "electric-circuits",
+   "marks": 2,
+   "prompt": "A potential divider made of a 4.7 kΩ resistor and a 2.2 kΩ resistor in series is connected to a 12 V supply. Calculate the potential difference across the 2.2 kΩ resistor, to 3 significant figures.",
+   "answer": "3.83 V",
+   "working": [
+    "⟦V = 12 × 2.2/(4.7 + 2.2)⟧",
+    "⟦V = 3.8261⟧ V",
+    "⟦V ≈ 3.83⟧ V (3 s.f.)"
+   ],
+   "target": {
+    "value": 3.83,
+    "display": "3.83",
+    "sf": 3
+   },
+   "unit": "V",
+   "id": "f20261219-5",
+   "addedAt": "2026-12-19"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "nuclear-physics",
+   "marks": 3,
+   "prompt": "A detector near a radioactive source records 868 counts per minute. The background count rate is 28 counts per minute. The half-life of the source is 15 minutes. Calculate the count rate the detector records 45 minutes later, including background.",
+   "answer": "133 counts per minute",
+   "working": [
+    "Count rate from source ⟦= 868 − 28 = 840⟧ counts/min",
+    "45 min ⟦= 3⟧ half-lives: ⟦840 ÷ 2^3 = 105⟧ counts/min",
+    "Recorded rate ⟦= 105 + 28 = 133⟧ counts/min"
+   ],
+   "target": {
+    "value": 133.0,
+    "display": "133"
+   },
+   "unit": "counts/min",
+   "id": "f20261219-6",
+   "addedAt": "2026-12-19"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "electricity-chemistry",
+   "marks": 3,
+   "prompt": "Dilute sulfuric acid is electrolysed using inert electrodes. 90 cm³ of hydrogen is collected at the cathode, measured at room temperature and pressure. Calculate the mass of oxygen produced at the anode in the same time. (One mole of gas occupies 24 dm³ at r.t.p.; ⟦A_r⟧ of O = 16)",
+   "answer": "0.06 g",
+   "working": [
+    "⟦n(H₂) = 90 ÷ 24000 = 0.00375⟧ mol",
+    "Overall: 2H₂O → 2H₂ + O₂, so ⟦n(O₂) = 0.00375 ÷ 2 = 0.001875⟧ mol",
+    "Mass ⟦= 0.001875 × 32 = 0.06⟧ g"
+   ],
+   "target": {
+    "value": 0.06,
+    "display": "0.06"
+   },
+   "unit": "g",
+   "id": "f20261219-7",
+   "addedAt": "2026-12-19"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "practical-skills",
+   "marks": 3,
+   "prompt": "Three titrations are carried out. Burette readings (initial, final) in cm³ are: rough 0.50, 23.15; first accurate 23.15, 45.45; second accurate 1.20, 23.60. Calculate the mean titre using only the concordant results (within 0.10 cm³), in cm³ to 2 decimal places.",
+   "answer": "22.35 cm³",
+   "working": [
+    "Titres: ⟦22.65⟧, ⟦22.30⟧ and ⟦22.40⟧ cm³",
+    "Concordant: ⟦22.30⟧ and ⟦22.40⟧ (they differ by 0.10 cm³); the rough titre is not used",
+    "Mean ⟦= (22.30 + 22.40) ÷ 2 = 22.35⟧ cm³"
+   ],
+   "target": {
+    "value": 22.35,
+    "display": "22.35"
+   },
+   "unit": "cm³",
+   "id": "f20261219-8",
+   "addedAt": "2026-12-19"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "internet",
+   "marks": 4,
+   "prompt": "A web address is typed into a browser. Describe how the Domain Name Server (DNS) system is used so that the browser can request the web page.",
+   "answer": "The browser sends the domain name to a DNS server, which looks up the matching IP address (asking other DNS servers if it does not hold it) and returns the IP address so the browser can send its request to the web server.",
+   "working": [
+    "The browser sends the URL/domain name to a DNS server.",
+    "The DNS server searches its database for the matching IP address.",
+    "If it is not found, the request is passed to another DNS server higher in the hierarchy.",
+    "The IP address is returned to the browser, which then sends a request to the web server at that address."
+   ],
+   "id": "f20261219-9",
+   "addedAt": "2026-12-19"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "emerging-tech",
+   "marks": 4,
+   "prompt": "An automated irrigation system keeps the soil in a field moist. Describe how a moisture sensor, a microprocessor and an actuator work together in this system.",
+   "answer": "The moisture sensor sends readings to the microprocessor (via an ADC); the microprocessor compares each reading with a stored value and, if the soil is too dry, signals an actuator to open the water valve, closing it when the reading reaches the stored value. This repeats continuously.",
+   "working": [
+    "The sensor continually measures soil moisture and its analogue signal is converted to digital by an ADC.",
+    "The microprocessor compares the reading with a pre-set (stored) value.",
+    "If the reading is below the pre-set value, the microprocessor sends a signal to the actuator to open the valve / switch on the pump.",
+    "When the pre-set value is reached the valve is closed; the process loops continuously."
+   ],
+   "id": "f20261219-10",
+   "addedAt": "2026-12-19"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "reading-comprehension",
+   "marks": 2,
+   "prompt": "Read the passage: ‘For years the old ferry had been the only link between the two villages. Now that the new bridge stood finished, the ferryman still arrived each morning, polished the brass rail, and sat waiting by the empty jetty.’ Explain, in your own words, what the ferryman’s behaviour suggests about his feelings.",
+   "answer": "He finds it hard to accept that his job is no longer needed; he keeps up his routine out of habit, pride or hope, which suggests sadness or a sense of loss.",
+   "working": [
+    "He keeps working although no passengers will come, showing he cannot let go of his role / is in denial.",
+    "Polishing the rail shows lasting pride in the ferry; sitting by the empty jetty suggests loneliness or sadness."
+   ],
+   "id": "f20261219-11",
+   "addedAt": "2026-12-19"
+  },
+  {
+   "subjectId": "urdu",
+   "topicId": "reading-comprehension",
+   "marks": 2,
+   "prompt": "مندرجہ ذیل عبارت پڑھ کر سوال کا جواب دیں: ‘گاؤں کے لوگوں نے مل کر پرانے کنویں کی صفائی کی۔ کسی نے مٹی نکالی، کسی نے دیواریں مضبوط کیں اور بچوں نے پانی کے برتن صاف کیے۔ شام تک کنواں پھر سے صاف پانی دینے لگا۔’ اس عبارت سے کیا سبق ملتا ہے؟",
+   "answer": "مل جل کر کام کرنے سے مشکل کام بھی جلد اور آسانی سے مکمل ہو جاتا ہے۔",
+   "working": [
+    "ہر شخص نے اپنی ذمہ داری کا کچھ حصہ اٹھایا، یہاں تک کہ بچوں نے بھی۔",
+    "اتحاد اور تعاون کی وجہ سے کنواں ایک ہی دن میں پھر کارآمد ہو گیا۔"
+   ],
+   "id": "f20261219-12",
+   "addedAt": "2026-12-19"
   }
  ]
 }

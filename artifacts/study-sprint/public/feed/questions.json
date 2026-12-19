@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-18T23:38:50Z",
+ "updatedAt": "2026-12-19T23:38:29Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -1169,6 +1169,221 @@
    ],
    "id": "f20261219-12",
    "addedAt": "2026-12-19"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "set-language",
+   "marks": 2,
+   "prompt": "In a survey, ⟦n(ξ) = 48⟧, ⟦n(A) = 27⟧ and ⟦n(B) = 19⟧. There are 9 elements that belong to neither A nor B. Find ⟦n(A ∩ B)⟧.",
+   "answer": "⟦n(A ∩ B) = 7⟧",
+   "working": [
+    "⟦n(A ∪ B) = 48 − 9 = 39⟧",
+    "⟦n(A ∩ B) = 27 + 19 − 39 = 7⟧"
+   ],
+   "target": {
+    "value": 7,
+    "display": "7"
+   },
+   "lead": "n(A ∩ B) =",
+   "id": "f20261220-1",
+   "addedAt": "2026-12-20"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "vectors-transformations",
+   "marks": 3,
+   "prompt": "⟦a = (5, −1)⟧ and ⟦b = (−2, 4)⟧ as column vectors. Find ⟦|2a − 3b|⟧, giving the answer correct to 3 significant figures.",
+   "answer": "21.3",
+   "working": [
+    "⟦2a − 3b = (10 + 6, −2 − 12) = (16, −14)⟧",
+    "⟦|2a − 3b| = √(16^2 + (−14)^2) = √452⟧",
+    "⟦√452 = 21.26… ≈ 21.3⟧"
+   ],
+   "target": {
+    "value": 21.3,
+    "display": "21.3",
+    "sf": 3
+   },
+   "id": "f20261220-2",
+   "addedAt": "2026-12-20"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "statistics",
+   "marks": 3,
+   "prompt": "The times, ⟦t⟧ minutes, taken by 40 customers to be served are grouped as follows: ⟦0 < t ≤ 10⟧: 6, ⟦10 < t ≤ 20⟧: 11, ⟦20 < t ≤ 30⟧: 15, ⟦30 < t ≤ 50⟧: 8. Calculate an estimate of the mean time.",
+   "answer": "22.25 minutes",
+   "working": [
+    "Midpoints: 5, 15, 25, 40",
+    "⟦Σfx = 5 × 6 + 15 × 11 + 25 × 15 + 40 × 8 = 890⟧",
+    "⟦mean = 890 ÷ 40 = 22.25⟧"
+   ],
+   "target": {
+    "value": 22.25,
+    "display": "22.25"
+   },
+   "unit": "minutes",
+   "id": "f20261220-3",
+   "addedAt": "2026-12-20"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "electromagnetic-effects",
+   "marks": 2,
+   "prompt": "An ideal transformer steps a 240 V supply down to 30 V. The primary coil has 1200 turns. Calculate the number of turns on the secondary coil.",
+   "answer": "150 turns",
+   "working": [
+    "⟦N_s/N_p = V_s/V_p⟧",
+    "⟦N_s = 1200 × 30 ÷ 240 = 150⟧"
+   ],
+   "target": {
+    "value": 150,
+    "display": "150"
+   },
+   "unit": "turns",
+   "id": "f20261220-4",
+   "addedAt": "2026-12-20"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "space-physics",
+   "marks": 3,
+   "prompt": "A satellite moves in a circular orbit of radius 26 600 km and takes 12.0 hours to complete one orbit. Calculate its orbital speed in km/s, to 3 significant figures.",
+   "answer": "3.87 km/s",
+   "working": [
+    "⟦distance = 2πr = 2 × π × 26 600 = 167 133 km⟧",
+    "⟦T = 12.0 × 3600 = 43 200 s⟧",
+    "⟦v = 167 133 ÷ 43 200 = 3.868… ≈ 3.87 km/s⟧"
+   ],
+   "target": {
+    "value": 3.87,
+    "display": "3.87",
+    "sf": 3
+   },
+   "unit": "km/s",
+   "id": "f20261220-5",
+   "addedAt": "2026-12-20"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "practical-skills",
+   "marks": 3,
+   "prompt": "A pendulum of length 0.785 m is timed for 20 complete oscillations, which take 35.6 s. Using ⟦T = 2π√(L/g)⟧, calculate the value of ⟦g⟧ obtained, to 3 significant figures.",
+   "answer": "9.78 m/s²",
+   "working": [
+    "⟦T = 35.6 ÷ 20 = 1.78 s⟧",
+    "⟦g = 4π²L/T² = 4π² × 0.785 ÷ 1.78^2⟧",
+    "⟦g = 9.781… ≈ 9.78 m/s²⟧",
+    "Timing 20 oscillations reduces the percentage error from reaction time."
+   ],
+   "target": {
+    "value": 9.78,
+    "display": "9.78",
+    "sf": 3
+   },
+   "lead": "g =",
+   "unit": "m/s²",
+   "id": "f20261220-6",
+   "addedAt": "2026-12-20"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "chemical-energetics",
+   "marks": 3,
+   "prompt": "Use the bond energies H–H = 436 kJ/mol, Cl–Cl = 242 kJ/mol and H–Cl = 431 kJ/mol to calculate the enthalpy change, in kJ/mol, for ⟦H_2 + Cl_2 → 2HCl⟧.",
+   "answer": "−184 kJ/mol (exothermic)",
+   "working": [
+    "Energy to break bonds ⟦= 436 + 242 = 678 kJ⟧",
+    "Energy released making bonds ⟦= 2 × 431 = 862 kJ⟧",
+    "⟦ΔH = 678 − 862 = −184 kJ/mol⟧"
+   ],
+   "target": {
+    "value": -184,
+    "display": "-184"
+   },
+   "lead": "ΔH =",
+   "unit": "kJ/mol",
+   "id": "f20261220-7",
+   "addedAt": "2026-12-20"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "acids-bases-salts",
+   "marks": 3,
+   "prompt": "25.0 cm³ of sodium hydroxide solution is exactly neutralised by 18.40 cm³ of 0.150 mol/dm³ hydrochloric acid. Calculate the concentration of the sodium hydroxide in mol/dm³, to 3 significant figures.",
+   "answer": "0.110 mol/dm³",
+   "working": [
+    "⟦NaOH + HCl → NaCl + H_2O⟧ (1 : 1)",
+    "⟦moles HCl = 0.150 × 18.40 ÷ 1000 = 0.00276⟧",
+    "⟦concentration = 0.00276 ÷ 0.0250 = 0.1104 ≈ 0.110 mol/dm³⟧"
+   ],
+   "target": {
+    "value": 0.11,
+    "display": "0.110",
+    "sf": 3
+   },
+   "unit": "mol/dm³",
+   "id": "f20261220-8",
+   "addedAt": "2026-12-20"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "metals",
+   "marks": 3,
+   "prompt": "Aluminium is higher than iron in the reactivity series, yet aluminium window frames do not corrode noticeably while iron railings rust. Explain this difference.",
+   "answer": "Aluminium is covered by a thin, unreactive layer of aluminium oxide that sticks firmly to the surface and stops air and water reaching the metal underneath. Rust on iron is porous and flakes off, so fresh iron is continually exposed.",
+   "working": [
+    "Aluminium reacts with oxygen at once to form a thin Al₂O₃ layer.",
+    "The oxide layer is non-porous and adherent, so it protects the metal (it can be thickened by anodising).",
+    "Hydrated iron(III) oxide is flaky and porous, so corrosion continues into the metal."
+   ],
+   "id": "f20261220-9",
+   "addedAt": "2026-12-20"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "software",
+   "marks": 4,
+   "prompt": "Explain the difference between a compiler and an interpreter, and give one situation in which each would be the more suitable translator.",
+   "answer": "A compiler translates the whole high-level program into machine code in one go, producing an executable file and a list of all errors at the end. An interpreter translates and runs the program one statement at a time and stops at the first error. A compiler suits distributing a finished program (it runs fast without the source code or translator); an interpreter suits development and debugging.",
+   "working": [
+    "Compiler: whole program translated before running; produces an object/executable file; errors reported together.",
+    "Interpreter: line by line each time the program runs; no executable produced; stops when an error is found.",
+    "Compiler suitable: releasing a finished app to users — faster execution, source code stays hidden.",
+    "Interpreter suitable: while writing and testing code — errors are located immediately and can be fixed and re-run quickly."
+   ],
+   "id": "f20261220-10",
+   "addedAt": "2026-12-20"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "directed-writing",
+   "marks": 6,
+   "prompt": "The local library plans to cut its evening opening hours to save money. Write the opening paragraph (about 100 words) of a letter to the library committee arguing that the evening hours should be kept. Use a formal register and include at least two developed reasons.",
+   "answer": "A strong answer opens with a formal salutation and a clear statement of purpose, then develops at least two reasons (e.g. students and working adults can only visit after school or work; the library offers a quiet, free study space many homes lack) with supporting detail, keeping a polite, persuasive tone.",
+   "working": [
+    "Format: ‘Dear Members of the Library Committee,’ and a first sentence stating the purpose of the letter.",
+    "Reason 1 developed: evening hours are the only time many students and working adults can use the library.",
+    "Reason 2 developed: free internet, books and a quiet space support learning, especially before examinations.",
+    "Register: formal vocabulary, no contractions, persuasive but courteous; possibly suggest an alternative saving."
+   ],
+   "id": "f20261220-11",
+   "addedAt": "2026-12-20"
+  },
+  {
+   "subjectId": "urdu",
+   "topicId": "directed-writing",
+   "marks": 6,
+   "prompt": "آپ کے محلے کی گلیوں میں کوڑا کرکٹ جمع رہتا ہے۔ متعلقہ بلدیاتی افسر کے نام ایک درخواست کا ابتدائی حصہ (تقریباً 80 الفاظ) لکھیں جس میں مسئلہ بیان کریں اور اس کے حل کے لیے دو تجاویز دیں۔",
+   "answer": "درخواست کی درست شکل (بخدمت جناب…، موضوع، جنابِ عالی) کے ساتھ مسئلے کا واضح بیان، اس کے نقصانات (بدبو، بیماریاں، مچھر) اور کم از کم دو تجاویز، مثلاً روزانہ کوڑا اٹھانے والی گاڑی کا انتظام اور گلیوں میں کوڑے دان رکھنا، مؤدبانہ زبان میں۔",
+   "working": [
+    "آغاز: بخدمت جناب بلدیاتی افسر صاحب، موضوع: محلے میں صفائی کا انتظام، جنابِ عالی!",
+    "مسئلہ: کئی دنوں سے کوڑا نہیں اٹھایا گیا جس سے بدبو اور بیماریاں پھیل رہی ہیں۔",
+    "تجاویز: باقاعدہ کوڑا اٹھانے کا نظام اور جگہ جگہ کوڑے دان؛ ممکن ہو تو اہلِ محلہ کو آگاہی۔",
+    "اختتام: شکریہ اور العارض کے ساتھ مؤدبانہ لہجہ۔"
+   ],
+   "id": "f20261220-12",
+   "addedAt": "2026-12-20"
   }
  ]
 }

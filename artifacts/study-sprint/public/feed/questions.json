@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-19T23:38:29Z",
+ "updatedAt": "2026-12-20T23:38:20Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -1384,6 +1384,223 @@
    ],
    "id": "f20261220-12",
    "addedAt": "2026-12-20"
+  },
+  {
+   "id": "f20261221-1",
+   "subjectId": "chemistry",
+   "topicId": "organic",
+   "prompt": "Butane, ⟦C_4H_10⟧, burns completely in excess oxygen. Calculate the mass of carbon dioxide formed when 5.80 g of butane burns. [⟦A_r⟧: C = 12, H = 1, O = 16]",
+   "marks": 3,
+   "answer": "17.6 g",
+   "working": [
+    "⟦2C_4H_10 + 13O_2 → 8CO_2 + 10H_2O⟧",
+    "⟦M_r(C_4H_10) = 58⟧, so moles of butane ⟦= 5.80 ÷ 58 = 0.1⟧",
+    "moles of ⟦CO_2 = 4 × 0.1 = 0.4⟧",
+    "mass ⟦= 0.4 × 44 = 17.6 g⟧"
+   ],
+   "target": {
+    "value": 17.6,
+    "display": "17.6"
+   },
+   "lead": "mass =",
+   "unit": "g",
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "f20261221-2",
+   "subjectId": "chemistry",
+   "topicId": "electricity-chemistry",
+   "prompt": "During the electrolysis of molten aluminium oxide, 0.600 mol of electrons pass through the cell. Calculate the mass of aluminium produced at the cathode. [⟦A_r⟧: Al = 27]",
+   "marks": 3,
+   "answer": "5.4 g",
+   "working": [
+    "Cathode: ⟦Al^3+ + 3e^- → Al⟧",
+    "moles of Al ⟦= 0.600 ÷ 3 = 0.2⟧",
+    "mass ⟦= 0.2 × 27 = 5.4 g⟧"
+   ],
+   "target": {
+    "value": 5.4,
+    "display": "5.4"
+   },
+   "lead": "mass =",
+   "unit": "g",
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "f20261221-3",
+   "subjectId": "chemistry",
+   "topicId": "periodic-table",
+   "prompt": "Explain, in terms of electronic structure, why potassium reacts more vigorously with water than sodium does.",
+   "marks": 3,
+   "answer": "Both have one outer-shell electron, which is lost in the reaction. Potassium's outer electron is in a shell further from the nucleus and is more shielded by inner shells, so it is less strongly attracted and is lost more easily; potassium therefore reacts faster.",
+   "working": [
+    "Group I metals react by losing their single outer electron to form ⟦M^+⟧ ions.",
+    "Potassium has one more occupied shell than sodium, so its outer electron is further from the nucleus.",
+    "More inner shells shield the outer electron, so the attraction to the nucleus is weaker.",
+    "The electron is lost more easily, so the reaction with water is more vigorous."
+   ],
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "f20261221-4",
+   "subjectId": "computer-science",
+   "topicId": "data-transmission",
+   "prompt": "A file of 3 600 000 bytes is sent over a connection that transmits 4 800 000 bits per second. Calculate the time taken to send the file, in seconds, ignoring any overheads.",
+   "marks": 2,
+   "answer": "6 seconds",
+   "working": [
+    "file size in bits ⟦= 3600000 × 8 = 28800000⟧",
+    "time ⟦= 28800000 ÷ 4800000 = 6 s⟧"
+   ],
+   "target": {
+    "value": 6.0,
+    "display": "6"
+   },
+   "lead": "time =",
+   "unit": "s",
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "f20261221-5",
+   "subjectId": "computer-science",
+   "topicId": "programming",
+   "prompt": "State the value output by this pseudocode: Total ← 0; FOR Count ← 1 TO 6: IF Count MOD 2 = 0 THEN Total ← Total + Count * Count; NEXT Count; OUTPUT Total",
+   "marks": 2,
+   "answer": "56",
+   "working": [
+    "Only even values of Count change Total: 2, 4 and 6.",
+    "Total ⟦= 2^2 + 4^2 + 6^2 = 4 + 16 + 36 = 56⟧"
+   ],
+   "target": {
+    "value": 56,
+    "display": "56"
+   },
+   "lead": "Output:",
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "f20261221-6",
+   "subjectId": "computer-science",
+   "topicId": "boolean-logic",
+   "prompt": "For the logic expression X = (A AND NOT B) OR C, complete a truth table for all combinations of the inputs A, B and C. How many rows give X = 1?",
+   "marks": 2,
+   "answer": "5",
+   "working": [
+    "X = 1 whenever C = 1: that is 4 of the 8 rows.",
+    "When C = 0, X = 1 only for A = 1, B = 0: 1 more row.",
+    "Total rows with X = 1: 5 (ABC = 001, 011, 100, 101, 111)."
+   ],
+   "target": {
+    "value": 5,
+    "display": "5"
+   },
+   "lead": "Rows:",
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "f20261221-7",
+   "subjectId": "computer-science",
+   "topicId": "hardware",
+   "prompt": "Describe how cache memory improves the performance of a CPU.",
+   "marks": 3,
+   "answer": "Cache is a small amount of very fast memory on or near the CPU. It stores frequently used or recently used instructions and data, so the CPU can fetch them from cache instead of the slower RAM, reducing the time spent waiting and increasing the number of instructions processed per second.",
+   "working": [
+    "Cache is very fast memory located on or close to the CPU.",
+    "It holds copies of frequently or recently used instructions and data.",
+    "Fetching from cache is quicker than fetching from RAM, so fetch time falls.",
+    "Less waiting means more instructions are executed per second; more cache generally means fewer slow RAM accesses."
+   ],
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "f20261221-8",
+   "subjectId": "english",
+   "topicId": "composition",
+   "prompt": "Write the opening paragraph (about 120 words) of a descriptive composition titled ‘The Market Before Dawn’. Focus on sights, sounds and smells, and build atmosphere rather than telling a story.",
+   "marks": 8,
+   "answer": "A strong answer creates a vivid, focused atmosphere using precise vocabulary across several senses, varied sentence structures (including short sentences for effect), and imagery such as metaphor or personification, while avoiding a plot-driven narrative.",
+   "working": [
+    "Senses: at least three, e.g. lanterns flickering over crates, vendors’ low calls, the scent of wet earth and frying dough.",
+    "Vocabulary: precise, ambitious word choice (e.g. ‘hiss’, ‘glint’, ‘murmur’) rather than general words.",
+    "Structure: varied sentence lengths and openings; a short sentence can sharpen a moment.",
+    "Imagery: one or two well-judged metaphors or personification; description, not a sequence of events."
+   ],
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "f20261221-9",
+   "subjectId": "urdu",
+   "topicId": "continuous-writing",
+   "prompt": "’’وقت کی پابندی‘‘ کے موضوع پر ایک مضمون کا ابتدائی حصہ (تقریباً 100 الفاظ) لکھیں جس میں وقت کی اہمیت واضح کریں اور کم از کم ایک مثال دیں۔",
+   "marks": 8,
+   "answer": "موضوع کا دلچسپ تعارف (مثلاً کسی قول یا سوال سے آغاز)، وقت کی اہمیت کی وضاحت، روزمرہ زندگی سے کم از کم ایک مثال، اور درست، رواں اور بامحاورہ زبان۔",
+   "working": [
+    "آغاز: کسی مناسب قول، شعر یا سوال سے موضوع کا تعارف۔",
+    "وضاحت: گزرا ہوا وقت واپس نہیں آتا؛ کامیاب لوگ وقت کی قدر کرتے ہیں۔",
+    "مثال: امتحان کی تیاری وقت پر نہ کرنے یا ٹرین چھوٹ جانے جیسی روزمرہ مثال۔",
+    "زبان: درست املا، مناسب محاورے اور مربوط جملے۔"
+   ],
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "f20261221-10",
+   "subjectId": "maths",
+   "topicId": "trigonometry",
+   "prompt": "In triangle PQR, ⟦PQ = 7.2 cm⟧, ⟦PR = 9.5 cm⟧ and angle ⟦QPR = 48°⟧. Calculate the length of ⟦QR⟧, giving the answer to 3 significant figures.",
+   "marks": 3,
+   "answer": "7.11 cm",
+   "working": [
+    "⟦QR^2 = 7.2^2 + 9.5^2 − 2 × 7.2 × 9.5 × cos 48°⟧",
+    "⟦QR^2 = 142.09 − 91.537 = 50.553⟧",
+    "⟦QR = 7.1101… ≈ 7.11 cm⟧"
+   ],
+   "target": {
+    "value": 7.11,
+    "display": "7.11",
+    "sf": 3
+   },
+   "lead": "QR =",
+   "unit": "cm",
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "f20261221-11",
+   "subjectId": "physics",
+   "topicId": "electromagnetic-effects",
+   "prompt": "An ideal transformer has 1200 turns on its primary coil and 80 turns on its secondary coil. The primary is connected to a 240 V a.c. supply and the secondary current is 2.4 A. Calculate the current in the primary coil.",
+   "marks": 3,
+   "answer": "0.16 A",
+   "working": [
+    "⟦V_s = 240 × (80/1200) = 16 V⟧",
+    "Ideal transformer: ⟦V_p I_p = V_s I_s⟧",
+    "⟦I_p = (16 × 2.4) ÷ 240 = 0.16 A⟧"
+   ],
+   "target": {
+    "value": 0.16,
+    "display": "0.16"
+   },
+   "lead": "I_p =",
+   "unit": "A",
+   "addedAt": "2026-12-21"
+  },
+  {
+   "id": "f20261221-12",
+   "subjectId": "maths",
+   "topicId": "probability",
+   "prompt": "A bag contains 4 red counters and 5 blue counters. Two counters are taken at random without replacement. Find the probability that they are different colours, as a fraction in its simplest form.",
+   "marks": 3,
+   "answer": "⟦5/9⟧",
+   "working": [
+    "⟦P(RB) = (4/9) × (5/8) = 20/72⟧",
+    "⟦P(BR) = (5/9) × (4/8) = 20/72⟧",
+    "⟦P = 40/72 = 5/9⟧"
+   ],
+   "target": {
+    "value": 0.5555555555555556,
+    "display": "5/9"
+   },
+   "lead": "P =",
+   "addedAt": "2026-12-21"
   }
  ]
 }

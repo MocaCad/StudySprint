@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-20T23:38:20Z",
+ "updatedAt": "2026-12-21T23:38:34Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -1601,6 +1601,214 @@
    },
    "lead": "P =",
    "addedAt": "2026-12-21"
+  },
+  {
+   "id": "f20261222-1",
+   "subjectId": "chemistry",
+   "topicId": "atoms-elements-compounds",
+   "prompt": "A sample of element Z contains two isotopes: 72.2% of the atoms have nucleon number 85 and 27.8% have nucleon number 87. Calculate the relative atomic mass of Z, giving the answer to 1 decimal place.",
+   "marks": 2,
+   "answer": "85.6",
+   "working": [
+    "⟦A_r = (85 × 72.2 + 87 × 27.8) ÷ 100⟧",
+    "⟦A_r = 8555.6 ÷ 100 = 85.556⟧",
+    "⟦A_r = 85.6⟧ (1 d.p.)"
+   ],
+   "target": {
+    "value": 85.6,
+    "display": "85.6"
+   },
+   "lead": "A_r =",
+   "addedAt": "2026-12-22"
+  },
+  {
+   "id": "f20261222-2",
+   "subjectId": "chemistry",
+   "topicId": "chemical-reactions",
+   "prompt": "Calcium carbonate chips react with excess dilute hydrochloric acid. The volume of carbon dioxide collected is 54 cm³ after 40 s. Calculate the average rate of reaction over the first 40 s.",
+   "marks": 2,
+   "answer": "1.35 cm³/s",
+   "working": [
+    "average rate = volume of gas ÷ time",
+    "⟦54 ÷ 40 = 1.35⟧ cm³/s"
+   ],
+   "target": {
+    "value": 1.35,
+    "display": "1.35"
+   },
+   "unit": "cm³/s",
+   "addedAt": "2026-12-22"
+  },
+  {
+   "id": "f20261222-3",
+   "subjectId": "chemistry",
+   "topicId": "experimental-techniques",
+   "prompt": "In a paper chromatogram, the solvent front has moved 6.5 cm from the baseline and a dye spot has moved 3.9 cm. Calculate the Rf value of the dye, giving the answer to 2 decimal places.",
+   "marks": 2,
+   "answer": "0.60",
+   "working": [
+    "Rf = distance moved by spot ÷ distance moved by solvent front",
+    "⟦3.9 ÷ 6.5 = 0.60⟧"
+   ],
+   "target": {
+    "value": 0.6,
+    "display": "0.60"
+   },
+   "lead": "Rf =",
+   "addedAt": "2026-12-22"
+  },
+  {
+   "id": "f20261222-4",
+   "subjectId": "chemistry",
+   "topicId": "air-water",
+   "prompt": "150 cm³ of air is passed repeatedly over heated copper until the volume stops changing. After cooling to the starting temperature, 118.5 cm³ of gas remains. Calculate the percentage of oxygen in the air sample, to 1 decimal place.",
+   "marks": 2,
+   "answer": "21.0%",
+   "working": [
+    "volume of oxygen removed ⟦= 150 − 118.5 = 31.5⟧ cm³",
+    "⟦(31.5/150) × 100 = 21.0⟧%"
+   ],
+   "target": {
+    "value": 21.0,
+    "display": "21.0"
+   },
+   "unit": "%",
+   "addedAt": "2026-12-22"
+  },
+  {
+   "id": "f20261222-5",
+   "subjectId": "computer-science",
+   "topicId": "algorithms",
+   "prompt": "State the value output by this pseudocode: X ← 1; Y ← 0; WHILE X < 50 DO: Y ← Y + X; X ← X * 3; ENDWHILE; OUTPUT Y",
+   "marks": 2,
+   "answer": "40",
+   "working": [
+    "X = 1: Y becomes 1",
+    "X = 3: Y becomes 4",
+    "X = 9: Y becomes 13",
+    "X = 27: Y becomes 40",
+    "X = 81 is not less than 50, so the loop ends and 40 is output"
+   ],
+   "target": {
+    "value": 40,
+    "display": "40"
+   },
+   "lead": "Output:",
+   "addedAt": "2026-12-22"
+  },
+  {
+   "id": "f20261222-6",
+   "subjectId": "computer-science",
+   "topicId": "databases",
+   "prompt": "A table STOCK has the fields ItemID, Price and Quantity, and holds these records: (A101, 4.50, 12), (A102, 6.25, 8), (A103, 5.00, 20), (A104, 7.80, 5), (A105, 3.20, 30), (A106, 5.10, 14). State the value returned by: SELECT SUM(Quantity) FROM STOCK WHERE Price > 5.00;",
+   "marks": 2,
+   "answer": "27",
+   "working": [
+    "Records with Price greater than 5.00 (A103 at exactly 5.00 is excluded): A102 (8), A104 (5), A106 (14)",
+    "8 + 5 + 14 = 27"
+   ],
+   "target": {
+    "value": 27,
+    "display": "27"
+   },
+   "addedAt": "2026-12-22"
+  },
+  {
+   "id": "f20261222-7",
+   "subjectId": "maths",
+   "topicId": "mensuration",
+   "prompt": "A solid is made from a cylinder of radius 3.5 cm and height 8 cm with a hemisphere of radius 3.5 cm fixed to one end. Calculate the total volume of the solid, giving the answer correct to 3 significant figures.",
+   "marks": 3,
+   "answer": "⟦398 cm³⟧",
+   "working": [
+    "Cylinder: ⟦π × 3.5² × 8 = 307.9⟧",
+    "Hemisphere: ⟦(2/3) × π × 3.5³ = 89.8⟧",
+    "Total ⟦= 397.67 ≈ 398 cm³⟧"
+   ],
+   "target": {
+    "value": 397.67327006690795,
+    "display": "398",
+    "sf": 3
+   },
+   "unit": "cm³",
+   "addedAt": "2026-12-22"
+  },
+  {
+   "id": "f20261222-8",
+   "subjectId": "maths",
+   "topicId": "geometry",
+   "prompt": "Each interior angle of a regular polygon is ⟦156°⟧. Find the number of sides of the polygon.",
+   "marks": 2,
+   "answer": "15",
+   "working": [
+    "Exterior angle ⟦= 180° − 156° = 24°⟧",
+    "⟦n = 360 ÷ 24 = 15⟧"
+   ],
+   "target": {
+    "value": 15,
+    "display": "15"
+   },
+   "lead": "n =",
+   "addedAt": "2026-12-22"
+  },
+  {
+   "id": "f20261222-9",
+   "subjectId": "computer-science",
+   "topicId": "internet",
+   "prompt": "A web address is typed into a browser. Describe how the Domain Name Service (DNS) is used so that the browser can load the web page.",
+   "marks": 4,
+   "answer": "The browser sends the domain name to a DNS server, which looks up the matching IP address (or asks another DNS server if it does not hold it) and returns the IP address so the browser can send its request to the web server.",
+   "working": [
+    "The browser sends the domain name part of the URL to a DNS server.",
+    "The DNS server searches its database for the matching IP address.",
+    "If it is not found, the request is passed to another DNS server higher in the hierarchy.",
+    "The IP address is returned to the browser, which uses it to request the page from the web server."
+   ],
+   "addedAt": "2026-12-22"
+  },
+  {
+   "id": "f20261222-10",
+   "subjectId": "computer-science",
+   "topicId": "emerging-tech",
+   "prompt": "An automatic floor-cleaning robot moves around a room without bumping into furniture. Explain how sensors, a microprocessor and actuators work together to allow this.",
+   "marks": 4,
+   "answer": "Sensors such as infrared or ultrasonic sensors measure the distance to obstacles and send data to the microprocessor; the microprocessor compares the data with stored values and decides whether to change direction; it sends signals to actuators (motors) that turn the wheels to steer away, and the process repeats continuously.",
+   "working": [
+    "Sensors (e.g. infrared/ultrasonic/touch) continuously collect data about nearby obstacles.",
+    "The data is sent to the microprocessor (converted by an ADC if analogue).",
+    "The microprocessor compares readings with a stored threshold distance.",
+    "If an obstacle is too close, it sends signals to actuators (wheel motors) to stop, turn or reverse.",
+    "The cycle repeats continuously while the robot is running."
+   ],
+   "addedAt": "2026-12-22"
+  },
+  {
+   "id": "f20261222-11",
+   "subjectId": "english",
+   "topicId": "writers-effect",
+   "prompt": "Read this sentence: ‘The old ferry groaned against the jetty, its rusted ropes stretched thin as worn-out nerves.’ Explain the effect of the words ‘groaned’ and ‘stretched thin as worn-out nerves’.",
+   "marks": 4,
+   "answer": "‘Groaned’ personifies the ferry as if it is in pain or exhausted, suggesting age and strain; the simile ‘stretched thin as worn-out nerves’ compares the ropes to tense, exhausted nerves, creating a feeling of tension and fragility, as though the ropes could snap at any moment.",
+   "working": [
+    "Identify the technique: ‘groaned’ is personification; the second phrase is a simile.",
+    "Meaning: the ferry sounds as if it is suffering; the ropes are close to breaking.",
+    "Effect on the reader: an uneasy, tense mood and a sense of neglect and decay."
+   ],
+   "addedAt": "2026-12-22"
+  },
+  {
+   "id": "f20261222-12",
+   "subjectId": "urdu",
+   "topicId": "vocabulary",
+   "prompt": "درج ذیل محاوروں کے معنی لکھیں اور ہر ایک کو اپنے جملے میں استعمال کریں: (الف) ہاتھ پاؤں پھول جانا (ب) دل چھوٹا کرنا",
+   "marks": 4,
+   "answer": "(الف) ہاتھ پاؤں پھول جانا: گھبرا جانا۔ مثال: امتحان کا مشکل پرچہ دیکھ کر اس کے ہاتھ پاؤں پھول گئے۔ (ب) دل چھوٹا کرنا: مایوس یا اداس ہونا۔ مثال: ایک میچ ہارنے پر دل چھوٹا نہیں کرنا چاہیے۔",
+   "working": [
+    "ہر محاورے کا درست مفہوم لکھیں۔",
+    "جملے میں محاورہ اپنی اصل شکل میں اور درست سیاق و سباق میں استعمال ہو۔",
+    "جملہ ایسا ہو جس سے معنی واضح ہوں۔"
+   ],
+   "addedAt": "2026-12-22"
   }
  ]
 }

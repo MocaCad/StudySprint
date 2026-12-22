@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-21T23:38:34Z",
+ "updatedAt": "2026-12-22T23:38:38Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -1809,6 +1809,218 @@
     "جملہ ایسا ہو جس سے معنی واضح ہوں۔"
    ],
    "addedAt": "2026-12-22"
+  },
+  {
+   "id": "f20261223-1",
+   "subjectId": "chemistry",
+   "topicId": "practical-skills",
+   "prompt": "In a titration, 25.0 cm³ of 0.120 mol/dm³ sodium hydroxide is exactly neutralised by 18.75 cm³ of dilute sulfuric acid. The equation is 2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O. Calculate the concentration of the sulfuric acid in mol/dm³, to 3 significant figures.",
+   "marks": 3,
+   "answer": "0.0800 mol/dm³",
+   "working": [
+    "moles of NaOH ⟦= 0.120 × (25.0/1000) = 0.00300⟧",
+    "moles of H₂SO₄ ⟦= 0.00300 ÷ 2 = 0.00150⟧",
+    "concentration ⟦= 0.00150 ÷ (18.75/1000) = 0.0800⟧ mol/dm³"
+   ],
+   "target": {
+    "value": 0.08,
+    "display": "0.0800",
+    "sf": 3
+   },
+   "unit": "mol/dm³",
+   "addedAt": "2026-12-23"
+  },
+  {
+   "id": "f20261223-2",
+   "subjectId": "chemistry",
+   "topicId": "particulate-nature",
+   "prompt": "A sealed rigid metal can contains air. Use the kinetic particle theory to explain why the pressure of the air inside the can increases when the can is heated.",
+   "marks": 3,
+   "answer": "Heating gives the gas particles more kinetic energy, so they move faster. They collide with the inside walls of the can more often and with more force. Because the volume cannot change, more force acts on each unit area of wall, so the pressure rises.",
+   "working": [
+    "Particles gain kinetic energy and move faster.",
+    "Collisions with the walls become more frequent.",
+    "Each collision is harder (greater force), and the fixed volume means the force per unit area, the pressure, increases."
+   ],
+   "addedAt": "2026-12-23"
+  },
+  {
+   "id": "f20261223-3",
+   "subjectId": "maths",
+   "topicId": "set-language",
+   "prompt": "In a survey, ⟦n(ξ) = 40⟧, ⟦n(A) = 23⟧, ⟦n(B) = 19⟧ and ⟦n(A′ ∩ B′) = 8⟧. Find ⟦n(A ∩ B)⟧.",
+   "marks": 2,
+   "answer": "⟦n(A ∩ B) = 10⟧",
+   "working": [
+    "⟦n(A ∪ B) = 40 − 8 = 32⟧",
+    "⟦n(A ∩ B) = 23 + 19 − 32 = 10⟧"
+   ],
+   "target": {
+    "value": 10,
+    "display": "10"
+   },
+   "lead": "n(A ∩ B) =",
+   "addedAt": "2026-12-23"
+  },
+  {
+   "id": "f20261223-4",
+   "subjectId": "maths",
+   "topicId": "coordinate-geometry",
+   "prompt": "A straight line passes through the points ⟦(−2, 5)⟧ and ⟦(4, −7)⟧. Find the x-coordinate of the point where the line crosses the x-axis.",
+   "marks": 3,
+   "answer": "⟦x = 0.5⟧",
+   "working": [
+    "gradient ⟦= (−7 − 5) ÷ (4 − (−2)) = −12 ÷ 6 = −2⟧",
+    "⟦y = −2x + c⟧ through ⟦(−2, 5)⟧: ⟦5 = 4 + c⟧, so ⟦c = 1⟧",
+    "⟦0 = −2x + 1⟧ gives ⟦x = 0.5⟧"
+   ],
+   "target": {
+    "value": 0.5,
+    "display": "0.5"
+   },
+   "lead": "x =",
+   "addedAt": "2026-12-23"
+  },
+  {
+   "id": "f20261223-5",
+   "subjectId": "maths",
+   "topicId": "vectors-transformations",
+   "prompt": "Given ⟦a = (3, −4)⟧ and ⟦b = (−1, 6)⟧ as column vectors, find ⟦|2a + b|⟧, giving the answer to 3 significant figures.",
+   "marks": 3,
+   "answer": "5.39",
+   "working": [
+    "⟦2a + b = (6 − 1, −8 + 6) = (5, −2)⟧",
+    "⟦|2a + b| = √(5^2 + (−2)^2) = √29⟧",
+    "⟦√29 = 5.385…⟧, so 5.39 (3 s.f.)"
+   ],
+   "target": {
+    "value": 5.385164807134504,
+    "display": "5.39",
+    "sf": 3
+   },
+   "addedAt": "2026-12-23"
+  },
+  {
+   "id": "f20261223-6",
+   "subjectId": "physics",
+   "topicId": "thermal",
+   "prompt": "An electric kettle heats 0.75 kg of water from 18 °C to 60 °C. The specific heat capacity of water is 4200 J/(kg °C). Calculate the thermal energy transferred to the water, in kJ, to 3 significant figures.",
+   "marks": 3,
+   "answer": "132 kJ",
+   "working": [
+    "⟦ΔT = 60 − 18 = 42⟧ °C",
+    "⟦E = mcΔT = 0.75 × 4200 × 42 = 132300⟧ J",
+    "⟦132300 J = 132⟧ kJ (3 s.f.)"
+   ],
+   "target": {
+    "value": 132.3,
+    "display": "132",
+    "sf": 3
+   },
+   "unit": "kJ",
+   "addedAt": "2026-12-23"
+  },
+  {
+   "id": "f20261223-7",
+   "subjectId": "physics",
+   "topicId": "waves",
+   "prompt": "A ray of light passes from air into a transparent plastic block. The angle of incidence is 50° and the angle of refraction is 31°. Calculate the refractive index of the plastic, to 3 significant figures.",
+   "marks": 2,
+   "answer": "1.49",
+   "working": [
+    "⟦n = sin i ÷ sin r⟧",
+    "⟦n = sin 50° ÷ sin 31° = 0.7660 ÷ 0.5150 = 1.487…⟧",
+    "⟦n = 1.49⟧ (3 s.f.)"
+   ],
+   "target": {
+    "value": 1.487354975169087,
+    "display": "1.49",
+    "sf": 3
+   },
+   "lead": "n =",
+   "addedAt": "2026-12-23"
+  },
+  {
+   "id": "f20261223-8",
+   "subjectId": "physics",
+   "topicId": "electric-circuits",
+   "prompt": "A 6.0 Ω resistor and a 12 Ω resistor are connected in parallel. This combination is connected in series with a 2.0 Ω resistor across a 9.0 V supply of negligible internal resistance. Calculate the current in the 12 Ω resistor.",
+   "marks": 4,
+   "answer": "0.50 A",
+   "working": [
+    "parallel resistance ⟦= 1 ÷ (1/6 + 1/12) = 4.0⟧ Ω",
+    "total resistance ⟦= 4.0 + 2.0 = 6.0⟧ Ω",
+    "supply current ⟦= 9.0 ÷ 6.0 = 1.5⟧ A",
+    "p.d. across the parallel pair ⟦= 1.5 × 4.0 = 6.0⟧ V, so current in 12 Ω ⟦= 6.0 ÷ 12 = 0.50⟧ A"
+   ],
+   "target": {
+    "value": 0.5,
+    "display": "0.50"
+   },
+   "unit": "A",
+   "addedAt": "2026-12-23"
+  },
+  {
+   "id": "f20261223-9",
+   "subjectId": "computer-science",
+   "topicId": "data-representation",
+   "prompt": "A bitmap image is 1600 pixels wide and 1200 pixels high and uses a colour depth of 24 bits. Calculate the file size of the image in mebibytes (MiB), to 3 significant figures. Ignore any metadata.",
+   "marks": 3,
+   "answer": "5.49 MiB",
+   "working": [
+    "bits ⟦= 1600 × 1200 × 24⟧, so bytes ⟦= 1600 × 1200 × 3 = 5760000⟧",
+    "⟦1 MiB = 1024 × 1024 = 1048576⟧ bytes",
+    "⟦5760000 ÷ 1048576 = 5.493…⟧, so 5.49 MiB"
+   ],
+   "target": {
+    "value": 5.4931640625,
+    "display": "5.49",
+    "sf": 3
+   },
+   "unit": "MiB",
+   "addedAt": "2026-12-23"
+  },
+  {
+   "id": "f20261223-10",
+   "subjectId": "computer-science",
+   "topicId": "software",
+   "prompt": "A team writing a new program uses an interpreter while the program is being developed, then uses a compiler to produce the version given to customers. Explain one reason for each choice.",
+   "marks": 4,
+   "answer": "Interpreter during development: it translates and runs the code one line at a time and stops at the first error, so errors can be found, fixed and re-tested quickly without translating the whole program each time. Compiler for release: it produces a stand-alone executable file that runs faster and can be distributed without the source code or the translator, so customers cannot easily read or change the code.",
+   "working": [
+    "Interpreter: line-by-line execution, stops at an error and reports where it is, so debugging is quicker.",
+    "Compiler: creates an executable once; no translator needed by the user.",
+    "Compiler: executable runs faster and the source code is kept hidden."
+   ],
+   "addedAt": "2026-12-23"
+  },
+  {
+   "id": "f20261223-11",
+   "subjectId": "english",
+   "topicId": "grammar-usage",
+   "prompt": "Each sentence contains one grammatical error. Rewrite each sentence correctly. (a) Neither the manager nor the assistants was told about the change of plan. (b) Having missed the last bus, the walk home took nearly an hour. (c) The number of visitors have doubled since the museum reopened.",
+   "marks": 3,
+   "answer": "(a) Neither the manager nor the assistants were told about the change of plan. (b) Having missed the last bus, we took nearly an hour to walk home. (c) The number of visitors has doubled since the museum reopened.",
+   "working": [
+    "(a) With neither … nor, the verb agrees with the nearer subject, the plural 'assistants', so 'were'.",
+    "(b) The opening participle phrase must refer to the people who missed the bus, not 'the walk'; any version naming who missed the bus is acceptable.",
+    "(c) The subject is the singular 'the number', so the verb is 'has'."
+   ],
+   "addedAt": "2026-12-23"
+  },
+  {
+   "id": "f20261223-12",
+   "subjectId": "urdu",
+   "topicId": "translation",
+   "prompt": "درج ذیل جملوں کا اردو میں ترجمہ کریں: (a) The library stays open late during the examination season. (b) If it rains tomorrow, the match will be postponed. (c) Small savings made every month can become a large amount over time.",
+   "marks": 6,
+   "answer": "(a) امتحانات کے دنوں میں کتب خانہ دیر تک کھلا رہتا ہے۔ (b) اگر کل بارش ہوئی تو میچ ملتوی کر دیا جائے گا۔ (c) ہر مہینے کی جانے والی چھوٹی چھوٹی بچت وقت کے ساتھ ایک بڑی رقم بن سکتی ہے۔",
+   "working": [
+    "ترجمہ لفظ بہ لفظ نہیں بلکہ مفہوم کے مطابق اور بامحاورہ ہو۔",
+    "(b) میں شرطیہ جملے کے لیے 'اگر … تو' کا درست استعمال کریں۔",
+    "زمانہ، تذکیر و تانیث اور املا درست ہوں؛ ہم معنی الفاظ (مثلاً کتب خانہ / لائبریری) قابلِ قبول ہیں۔"
+   ],
+   "addedAt": "2026-12-23"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-22T23:38:38Z",
+ "updatedAt": "2026-12-23T23:39:53Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -2021,6 +2021,229 @@
     "زمانہ، تذکیر و تانیث اور املا درست ہوں؛ ہم معنی الفاظ (مثلاً کتب خانہ / لائبریری) قابلِ قبول ہیں۔"
    ],
    "addedAt": "2026-12-23"
+  },
+  {
+   "id": "f20261224-1",
+   "subjectId": "physics",
+   "topicId": "electrical-quantities",
+   "prompt": "A wire of length 2.0 m and diameter 0.50 mm has a resistance of 4.0 Ω. A second wire of the same metal has length 3.0 m and diameter 0.25 mm. Calculate the resistance of the second wire.",
+   "marks": 3,
+   "answer": "24 Ω",
+   "working": [
+    "resistance is proportional to length and inversely proportional to cross-sectional area",
+    "length × 1.5 gives ⟦4.0 × 1.5 = 6.0⟧ Ω",
+    "halving the diameter divides the area by 4, so the resistance is multiplied by 4",
+    "⟦R = 6.0 × 4 = 24⟧ Ω"
+   ],
+   "target": {
+    "value": 24.0,
+    "display": "24"
+   },
+   "lead": "R =",
+   "unit": "Ω",
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "f20261224-2",
+   "subjectId": "physics",
+   "topicId": "nuclear-physics",
+   "prompt": "The activity of a pure radioactive sample falls from 2400 Bq to 150 Bq in 36 hours. Calculate the half-life of the isotope.",
+   "marks": 3,
+   "answer": "9.0 hours",
+   "working": [
+    "⟦2400 ÷ 150 = 16⟧",
+    "⟦16 = 2^4⟧, so 4 half-lives have passed (2400 → 1200 → 600 → 300 → 150)",
+    "half-life ⟦= 36 ÷ 4 = 9.0⟧ hours"
+   ],
+   "target": {
+    "value": 9.0,
+    "display": "9"
+   },
+   "lead": "half-life =",
+   "unit": "hours",
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "f20261224-3",
+   "subjectId": "physics",
+   "topicId": "space-physics",
+   "prompt": "A planet is 2.28 × 10¹¹ m from the Sun. The speed of light is 3.0 × 10⁸ m/s. Calculate the time taken for light from the Sun to reach the planet, in minutes, to 3 significant figures.",
+   "marks": 2,
+   "answer": "12.7 minutes",
+   "working": [
+    "⟦t = d ÷ v = 2.28 × 10^11 ÷ 3.0 × 10^8 = 760⟧ s",
+    "⟦760 ÷ 60 = 12.6667…⟧ minutes",
+    "⟦t = 12.7⟧ minutes (3 s.f.)"
+   ],
+   "target": {
+    "value": 12.666666666666666,
+    "display": "12.7",
+    "sf": 3
+   },
+   "lead": "t =",
+   "unit": "minutes",
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "f20261224-4",
+   "subjectId": "chemistry",
+   "topicId": "stoichiometry",
+   "prompt": "Magnesium reacts with excess dilute hydrochloric acid: Mg + 2HCl → MgCl₂ + H₂. Calculate the volume of hydrogen, measured at room temperature and pressure, produced from 6.0 g of magnesium. [⟦A_r⟧: Mg = 24; one mole of gas occupies 24 dm³ at r.t.p.]",
+   "marks": 3,
+   "answer": "6.0 dm³",
+   "working": [
+    "moles of Mg ⟦= 6.0 ÷ 24 = 0.25⟧",
+    "1 mol Mg gives 1 mol ⟦H_2⟧, so ⟦0.25⟧ mol ⟦H_2⟧",
+    "volume ⟦= 0.25 × 24 = 6.0⟧ dm³"
+   ],
+   "target": {
+    "value": 6.0,
+    "display": "6.0"
+   },
+   "lead": "V =",
+   "unit": "dm³",
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "f20261224-5",
+   "subjectId": "chemistry",
+   "topicId": "acids-bases-salts",
+   "prompt": "Excess magnesium oxide is added to 50.0 cm³ of 0.400 mol/dm³ sulfuric acid: MgO + H₂SO₄ → MgSO₄ + H₂O. The excess solid is filtered off. Calculate the maximum mass of anhydrous magnesium sulfate that can be obtained. [⟦A_r⟧: Mg = 24, S = 32, O = 16]",
+   "marks": 3,
+   "answer": "2.40 g",
+   "working": [
+    "moles of ⟦H_2SO_4⟧ ⟦= (50.0/1000) × 0.400 = 0.0200⟧",
+    "1 : 1 ratio, so ⟦0.0200⟧ mol ⟦MgSO_4⟧",
+    "⟦M_r(MgSO_4) = 24 + 32 + 4 × 16 = 120⟧",
+    "mass ⟦= 0.0200 × 120 = 2.40⟧ g"
+   ],
+   "target": {
+    "value": 2.4,
+    "display": "2.40"
+   },
+   "lead": "mass =",
+   "unit": "g",
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "f20261224-6",
+   "subjectId": "chemistry",
+   "topicId": "organic",
+   "prompt": "Glucose is fermented by yeast: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. Calculate the maximum mass of ethanol that can be made from 90 g of glucose. [⟦A_r⟧: C = 12, H = 1, O = 16]",
+   "marks": 3,
+   "answer": "46 g",
+   "working": [
+    "⟦M_r⟧ of glucose ⟦= 180⟧ and of ethanol ⟦= 46⟧",
+    "moles of glucose ⟦= 90 ÷ 180 = 0.5⟧",
+    "moles of ethanol ⟦= 2 × 0.5 = 1⟧",
+    "mass ⟦= 1 × 46 = 46⟧ g"
+   ],
+   "target": {
+    "value": 46.0,
+    "display": "46"
+   },
+   "lead": "mass =",
+   "unit": "g",
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "f20261224-7",
+   "subjectId": "maths",
+   "topicId": "probability",
+   "prompt": "A fair six-sided dice is thrown three times. Find the probability that a six is obtained at least once. Give the answer as a fraction in its simplest form and as a decimal correct to 3 significant figures.",
+   "marks": 3,
+   "answer": "⟦91/216⟧ = 0.421",
+   "working": [
+    "P(no six on one throw) ⟦= 5/6⟧",
+    "P(no six in three throws) ⟦= (5/6)^3 = 125/216⟧",
+    "P(at least one six) ⟦= 1 − 125/216 = 91/216⟧",
+    "⟦91/216 = 0.42130…⟧, so 0.421 (3 s.f.)"
+   ],
+   "target": {
+    "value": 0.4212962962962963,
+    "display": "0.421",
+    "sf": 3
+   },
+   "lead": "P =",
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "f20261224-8",
+   "subjectId": "computer-science",
+   "topicId": "boolean-logic",
+   "prompt": "For the logic expression X = (A XOR B) OR (B AND NOT C), work out the output for all 8 combinations of the inputs A, B and C. How many combinations give X = 1?",
+   "marks": 3,
+   "answer": "5",
+   "working": [
+    "A XOR B is 1 when exactly one of A and B is 1: rows with A, B = 0, 1 or 1, 0 (4 rows)",
+    "B AND NOT C is 1 when B = 1 and C = 0: adds the row A, B, C = 1, 1, 0",
+    "rows with X = 1 (A, B, C): 0, 1, 0; 0, 1, 1; 1, 0, 0; 1, 0, 1; 1, 1, 0",
+    "total ⟦= 5⟧"
+   ],
+   "target": {
+    "value": 5,
+    "display": "5"
+   },
+   "lead": "X = 1 in",
+   "unit": "rows",
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "f20261224-9",
+   "subjectId": "english",
+   "topicId": "summary",
+   "prompt": "Read the passage: ‘Rooftop gardens are spreading across crowded cities. They cool the buildings beneath them in summer, which cuts electricity bills. Their soil soaks up heavy rain that would otherwise flood the streets below. Residents also grow vegetables there, and many say that tending the plants with neighbours has made the block feel friendlier.’ In no more than 40 words, using your own words as far as possible, summarise the benefits of rooftop gardens described in the passage.",
+   "marks": 4,
+   "answer": "Rooftop gardens keep buildings cooler in hot weather, lowering energy costs. They absorb rainwater and so reduce street flooding. They provide home-grown food, and gardening together helps neighbours become closer.",
+   "working": [
+    "Point 1: cooler buildings in summer / lower electricity bills.",
+    "Point 2: soil absorbs rain, reducing flooding.",
+    "Point 3: residents can grow their own vegetables.",
+    "Point 4: shared gardening builds a sense of community.",
+    "Award one mark per point; keep within 40 words and avoid copying phrases such as ‘soaks up heavy rain’."
+   ],
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "f20261224-10",
+   "subjectId": "english",
+   "topicId": "reading-comprehension",
+   "prompt": "Read the passage: ‘The market woke before the town did. By the time the first buses rumbled past, the stallholders had already stacked their crates into bright towers, argued good-naturedly over the best corner and drunk two cups of tea each. Latecomers, blinking at the noise, were met with knowing grins.’ (a) What does the phrase ‘woke before the town did’ suggest about the market? (b) Explain what the stallholders’ ‘knowing grins’ suggest about their attitude to the latecomers.",
+   "marks": 4,
+   "answer": "(a) The market was busy and active very early, before most people in the town were up; it is described as if it were alive. (b) The grins suggest amused, friendly superiority: the stallholders are used to being up early and find the sleepy latecomers’ surprise at the bustle familiar and slightly funny, but they are not hostile.",
+   "working": [
+    "(a) One mark for ‘very early / before everyone else’; one mark for noting the personification that makes the market seem alive or lively.",
+    "(b) One mark for amusement or teasing; one mark for the idea that the stallholders have seen this many times before (‘knowing’) and feel at home, while remaining good-humoured."
+   ],
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "f20261224-11",
+   "subjectId": "urdu",
+   "topicId": "grammar",
+   "prompt": "درج ذیل الفاظ کی جمع لکھیں: (a) شاعر (b) ملک (c) علم (d) خبر (e) کتاب",
+   "marks": 5,
+   "answer": "(a) شعرا (b) ممالک (c) علوم (d) اخبار (e) کتب",
+   "working": [
+    "یہ سب عربی الاصل الفاظ ہیں اور ان کی جمع عربی قاعدے (جمعِ مکسر) کے مطابق بنتی ہے۔",
+    "ہر درست جمع پر ایک نمبر؛ املا درست ہونا ضروری ہے۔",
+    "(e) میں ’کتابیں‘ بھی درست اردو جمع کے طور پر قابلِ قبول ہے۔"
+   ],
+   "addedAt": "2026-12-24"
+  },
+  {
+   "id": "f20261224-12",
+   "subjectId": "urdu",
+   "topicId": "reading-comprehension",
+   "prompt": "مندرجہ ذیل عبارت پڑھ کر سوالات کے جواب دیں: ’محلے کے نوجوانوں نے فیصلہ کیا کہ چھٹیوں میں وہ بڑی عمر کے لوگوں کو موبائل فون کا استعمال سکھائیں گے۔ پہلے دن صرف تین لوگ آئے، مگر ایک ہفتے بعد مسجد کے صحن میں بیس سے زیادہ لوگ جمع ہونے لگے۔ اب کئی بزرگ اپنے دور رہنے والے بچوں سے ویڈیو پر بات کر لیتے ہیں۔‘ (a) نوجوانوں نے کیا فیصلہ کیا؟ (b) اس منصوبے کی کامیابی کا اندازہ عبارت سے کیسے ہوتا ہے؟",
+   "marks": 4,
+   "answer": "(a) نوجوانوں نے فیصلہ کیا کہ وہ چھٹیوں میں محلے کے بڑی عمر کے لوگوں کو موبائل فون استعمال کرنا سکھائیں گے۔ (b) شروع میں صرف تین لوگ آئے لیکن ایک ہفتے میں تعداد بیس سے زیادہ ہو گئی، اور اب کئی بزرگ اپنے دور رہنے والے بچوں سے ویڈیو پر بات کر سکتے ہیں۔",
+   "working": [
+    "(a) دو نمبر: چھٹیوں میں / بزرگوں کو / موبائل فون سکھانا — مکمل جملے میں جواب دیں۔",
+    "(b) دو نمبر: لوگوں کی تعداد کا تین سے بیس سے زیادہ ہونا، اور بزرگوں کا ویڈیو پر بات کرنے کے قابل ہونا۔",
+    "جواب اپنے الفاظ میں ہو؛ عبارت کو جوں کا توں نقل نہ کریں۔"
+   ],
+   "addedAt": "2026-12-24"
   }
  ]
 }

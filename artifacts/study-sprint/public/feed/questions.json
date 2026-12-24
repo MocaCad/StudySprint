@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-23T23:39:53Z",
+ "updatedAt": "2026-12-24T23:38:36Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -2244,6 +2244,207 @@
     "جواب اپنے الفاظ میں ہو؛ عبارت کو جوں کا توں نقل نہ کریں۔"
    ],
    "addedAt": "2026-12-24"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "chemical-energetics",
+   "prompt": "Methane burns completely: ⟦CH_4 + 2O_2 → CO_2 + 2H_2O⟧. Using the bond energies C–H = 412 kJ/mol, O=O = 496 kJ/mol, C=O = 743 kJ/mol and O–H = 463 kJ/mol, calculate the enthalpy change for the reaction, in kJ/mol.",
+   "marks": 3,
+   "answer": "-698 kJ/mol (exothermic)",
+   "working": [
+    "Bonds broken: 4 × 412 + 2 × 496 = 2640 kJ",
+    "Bonds made: 2 × 743 + 4 × 463 = 3338 kJ",
+    "ΔH = 2640 − 3338 = -698 kJ/mol"
+   ],
+   "target": {
+    "value": -698,
+    "display": "-698"
+   },
+   "unit": "kJ/mol",
+   "id": "f20261225-1",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "metals",
+   "prompt": "Malachite, a copper ore, is mainly copper(II) carbonate, ⟦CuCO_3⟧. Calculate the percentage by mass of copper in ⟦CuCO_3⟧, to 3 significant figures. (Ar: Cu = 64, C = 12, O = 16)",
+   "marks": 2,
+   "answer": "51.6 %",
+   "working": [
+    "⟦M_r = 64 + 12 + 3 × 16 = 124⟧",
+    "⟦(64/124) × 100 = 51.6129…⟧",
+    "= 51.6 % to 3 s.f."
+   ],
+   "target": {
+    "value": 51.61290322580645,
+    "display": "51.6",
+    "sf": 3
+   },
+   "unit": "%",
+   "id": "f20261225-2",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "practical-skills",
+   "prompt": "In a titration the burette readings give these titres: rough 24.20 cm³, then 23.85 cm³, 23.90 cm³ and 23.95 cm³. Using only the concordant results (within 0.10 cm³ of each other), calculate the mean titre in cm³, to 2 decimal places.",
+   "marks": 2,
+   "answer": "23.90 cm³",
+   "working": [
+    "The rough titre 24.20 cm³ is not used.",
+    "Concordant titres: 23.85, 23.90, 23.95 cm³",
+    "Mean = (23.85 + 23.90 + 23.95) ÷ 3 = 23.90 cm³"
+   ],
+   "target": {
+    "value": 23.9,
+    "display": "23.90"
+   },
+   "unit": "cm³",
+   "id": "f20261225-3",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "data-transmission",
+   "prompt": "A sender calculates a checksum by adding the denary values of the bytes in a block and taking the remainder after dividing the total by 256. The block contains the bytes 200, 145, 99 and 57. Calculate the checksum that is sent.",
+   "marks": 2,
+   "answer": "245",
+   "working": [
+    "Total = 200 + 145 + 99 + 57 = 501",
+    "501 MOD 256 = 245"
+   ],
+   "target": {
+    "value": 245,
+    "display": "245"
+   },
+   "id": "f20261225-4",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "programming",
+   "prompt": "State the value output by this pseudocode: Total ← 0; FOR Count ← 1 TO 20: IF Count MOD 3 = 0 THEN Total ← Total + Count ENDIF; NEXT Count; OUTPUT Total",
+   "marks": 2,
+   "answer": "63",
+   "working": [
+    "Count MOD 3 = 0 for Count = 3, 6, 9, 12, 15, 18",
+    "Total = 3 + 6 + 9 + 12 + 15 + 18 = 63"
+   ],
+   "target": {
+    "value": 63,
+    "display": "63"
+   },
+   "id": "f20261225-5",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "hardware",
+   "prompt": "A processor has a 16-bit address bus. Calculate the number of different memory locations it can address.",
+   "marks": 1,
+   "answer": "65536",
+   "working": [
+    "Each extra address line doubles the number of addresses.",
+    "⟦2^16 = 65536⟧"
+   ],
+   "target": {
+    "value": 65536,
+    "display": "65536"
+   },
+   "id": "f20261225-6",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "internet",
+   "prompt": "An IPv4 address is 32 bits long and an IPv6 address is 128 bits long. How many times longer, in bits, is an IPv6 address than an IPv4 address?",
+   "marks": 1,
+   "answer": "4 times",
+   "working": [
+    "128 ÷ 32 = 4"
+   ],
+   "target": {
+    "value": 4,
+    "display": "4"
+   },
+   "id": "f20261225-7",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "practical-skills",
+   "prompt": "A micrometer screw gauge reads +0.03 mm when its jaws are closed with nothing between them. When it is used to measure the diameter of a wire, the reading is 3.47 mm. Calculate the true diameter of the wire, in mm.",
+   "marks": 2,
+   "answer": "3.44 mm",
+   "working": [
+    "A positive zero error is subtracted from the reading.",
+    "3.47 − 0.03 = 3.44 mm"
+   ],
+   "target": {
+    "value": 3.44,
+    "display": "3.44"
+   },
+   "unit": "mm",
+   "id": "f20261225-8",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "composition",
+   "prompt": "Write the opening paragraph (about 120 words) of a narrative composition titled ‘The Last Train Home’. Establish the setting and a sense of tension, and end the paragraph with a moment that makes the reader want to continue.",
+   "marks": 10,
+   "answer": "A strong opening places the reader on a nearly empty platform late at night, uses precise sensory detail (flickering lights, a cold wind, the distant rattle of the approaching train), introduces a narrator with a clear reason to be anxious, and ends on a hook such as an unexpected figure stepping off the train or the train not stopping.",
+   "working": [
+    "Content: setting is clear and the tension builds rather than being stated outright.",
+    "Language: varied sentence lengths, precise vocabulary, and at least one effective image.",
+    "Structure: the final sentence creates a hook that leads into the story.",
+    "Accuracy: correct punctuation of any dialogue and consistent past tense."
+   ],
+   "id": "f20261225-9",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "directed-writing",
+   "prompt": "The local library plans to cut its weekend opening hours. Write the main part (about 150 words) of a letter to the library committee arguing that weekend hours should be kept. Give at least two reasons and suggest one practical alternative way to save money.",
+   "marks": 15,
+   "answer": "An effective response adopts a polite, formal register; argues, for example, that weekends are the only time many students and working adults can visit and that the library offers a quiet study space during exam season; and proposes a realistic saving such as shorter weekday evening hours, volunteer help, or reduced printing costs.",
+   "working": [
+    "Task fulfilment: clear stance, at least two developed reasons and one practical alternative.",
+    "Audience and register: formal, courteous and persuasive throughout.",
+    "Organisation: one main idea per paragraph, linked with discourse markers.",
+    "Accuracy: correct grammar, spelling and punctuation."
+   ],
+   "id": "f20261225-10",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "subjectId": "urdu",
+   "topicId": "continuous-writing",
+   "prompt": "’’کتب بینی کی اہمیت‘‘ کے موضوع پر ایک مضمون کا ابتدائی حصہ (تقریباً 100 الفاظ) لکھیں جس میں بتائیں کہ کتابیں پڑھنے سے انسان کو کیا فائدے حاصل ہوتے ہیں، اور ایک مثال بھی دیں۔",
+   "marks": 10,
+   "answer": "ایک اچھا ابتدائی حصہ موضوع کا تعارف دلچسپ انداز میں کرتا ہے، کتب بینی کے کم از کم دو فائدے بیان کرتا ہے (مثلاً معلومات میں اضافہ، زبان کی بہتری، سوچ میں وسعت) اور ایک مثال دیتا ہے، جیسے کسی طالب علم کا کہانیاں پڑھ کر اپنے الفاظ کا ذخیرہ بڑھانا۔",
+   "working": [
+    "مواد: کم از کم دو فائدے اور ایک واضح مثال۔",
+    "زبان: درست املا، محاورات کا مناسب استعمال اور جملوں میں تنوع۔",
+    "ترتیب: تعارف سے فائدوں کی طرف منطقی ربط۔"
+   ],
+   "id": "f20261225-11",
+   "addedAt": "2026-12-25"
+  },
+  {
+   "subjectId": "urdu",
+   "topicId": "directed-writing",
+   "prompt": "آپ کے علاقے میں پینے کے صاف پانی کی کمی ہے۔ ایک اخبار کے مدیر کے نام خط کا مرکزی حصہ (تقریباً 80 الفاظ) لکھیں جس میں مسئلے کے اثرات بیان کریں اور حل کے لیے دو تجاویز دیں۔",
+   "marks": 10,
+   "answer": "ایک موزوں جواب شائستہ اور رسمی انداز میں مسئلہ بیان کرتا ہے، اس کے اثرات (مثلاً بیماریاں، دور سے پانی لانے میں وقت کا ضیاع) واضح کرتا ہے، اور دو عملی تجاویز دیتا ہے، جیسے فلٹر پلانٹ کی تنصیب اور پرانی پائپ لائنوں کی مرمت۔",
+   "working": [
+    "مواد: مسئلہ، کم از کم دو اثرات اور دو تجاویز۔",
+    "انداز: رسمی اور مؤدبانہ زبان، مدیر سے خطاب کے آداب۔",
+    "زبان: درست املا اور قواعد۔"
+   ],
+   "id": "f20261225-12",
+   "addedAt": "2026-12-25"
   }
  ]
 }

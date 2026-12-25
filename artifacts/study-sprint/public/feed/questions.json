@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-24T23:38:36Z",
+ "updatedAt": "2026-12-25T23:38:42Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -2445,6 +2445,207 @@
    ],
    "id": "f20261225-12",
    "addedAt": "2026-12-25"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "atoms-elements-compounds",
+   "prompt": "A sample of element Z contains two isotopes: 60.1% of atoms have nucleon number 69 and 39.9% have nucleon number 71. Calculate the relative atomic mass of Z to 1 decimal place.",
+   "marks": 2,
+   "answer": "69.8",
+   "working": [
+    "Ar = (69 × 60.1 + 71 × 39.9) ÷ 100",
+    "= 6979.8 ÷ 100 = 69.80",
+    "= 69.8 to 1 decimal place"
+   ],
+   "target": {
+    "value": 69.8,
+    "display": "69.8"
+   },
+   "id": "f20261226-1",
+   "addedAt": "2026-12-26"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "particulate-nature",
+   "prompt": "A fixed mass of gas occupies 240 cm³ at 27 °C. It is heated to 177 °C at constant pressure. Calculate its new volume in cm³.",
+   "marks": 2,
+   "answer": "360 cm³",
+   "working": [
+    "Convert to kelvin: 27 + 273 = 300 K, 177 + 273 = 450 K",
+    "At constant pressure, volume is proportional to kelvin temperature.",
+    "V = 240 × 450 ÷ 300 = 360 cm³"
+   ],
+   "target": {
+    "value": 360.0,
+    "display": "360"
+   },
+   "unit": "cm³",
+   "id": "f20261226-2",
+   "addedAt": "2026-12-26"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "chemical-reactions",
+   "prompt": "When marble chips react with dilute hydrochloric acid, 54 cm³ of carbon dioxide is collected in the first 40 s. Calculate the mean rate of reaction over this time in cm³/s.",
+   "marks": 1,
+   "answer": "1.35 cm³/s",
+   "working": [
+    "mean rate = volume of gas ÷ time = 54 ÷ 40 = 1.35 cm³/s"
+   ],
+   "target": {
+    "value": 1.35,
+    "display": "1.35"
+   },
+   "unit": "cm³/s",
+   "id": "f20261226-3",
+   "addedAt": "2026-12-26"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "electricity-chemistry",
+   "prompt": "In the extraction of aluminium by electrolysis, aluminium oxide is dissolved in molten cryolite and the carbon anodes must be replaced regularly. Explain both of these features.",
+   "marks": 4,
+   "answer": "Dissolving aluminium oxide in molten cryolite lowers the operating temperature far below the melting point of pure aluminium oxide, saving energy and cost, while still letting the ions move. Oxygen is produced at the hot carbon anodes and reacts with the carbon to form carbon dioxide, so the anodes burn away and must be replaced.",
+   "working": [
+    "Cryolite: lowers the melting point / operating temperature (1), so less energy is needed (1).",
+    "Anodes: oxide ions are discharged to form oxygen at the anode (1); oxygen reacts with carbon at high temperature forming CO₂, so the anode wears away (1)."
+   ],
+   "id": "f20261226-4",
+   "addedAt": "2026-12-26"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "algorithms",
+   "prompt": "State the value output by this pseudocode: A ← 0; B ← 1; FOR I ← 1 TO 7: Temp ← A + B; A ← B; B ← Temp; NEXT I; OUTPUT A",
+   "marks": 2,
+   "answer": "13",
+   "working": [
+    "After each pass A takes the old value of B and B becomes the sum.",
+    "A after passes 1–7: 1, 1, 2, 3, 5, 8, 13",
+    "Output: 13"
+   ],
+   "target": {
+    "value": 13,
+    "display": "13"
+   },
+   "id": "f20261226-5",
+   "addedAt": "2026-12-26"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "databases",
+   "prompt": "A table BOOKS stores Title, Author, YearPublished and BookID for every book in a library. Identify the most suitable primary key and explain why each of the other three fields would not be suitable.",
+   "marks": 4,
+   "answer": "BookID is the most suitable primary key because a unique value can be given to every record. Title is unsuitable because different books can share a title; Author is unsuitable because one author can write many books; YearPublished is unsuitable because many books are published in the same year.",
+   "working": [
+    "BookID identified (1).",
+    "Title can repeat (1).",
+    "Author can repeat across records (1).",
+    "YearPublished can repeat (1)."
+   ],
+   "id": "f20261226-6",
+   "addedAt": "2026-12-26"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "software",
+   "prompt": "Describe how a processor responds when an interrupt is received while it is running a program.",
+   "marks": 4,
+   "answer": "At the end of the current fetch–execute cycle the processor checks for interrupts. If one is waiting and has a higher priority than the current task, the current state (register contents) is saved, the relevant interrupt service routine is run, and the saved state is then restored so the original program continues from where it stopped.",
+   "working": [
+    "Interrupt checked at end of the current cycle (1).",
+    "Priority compared with the current task (1).",
+    "Current state/registers saved and the interrupt service routine executed (1).",
+    "State restored and the original task resumed (1)."
+   ],
+   "id": "f20261226-7",
+   "addedAt": "2026-12-26"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "vocabulary-usage",
+   "prompt": "Explain the difference in meaning between the words in each pair, then use one word from each pair in a sentence of your own: (a) 'frugal' and 'stingy'; (b) 'curious' and 'nosy'.",
+   "marks": 4,
+   "answer": "'Frugal' describes careful, sensible spending and is approving, while 'stingy' suggests an unwilling meanness with money and is critical. 'Curious' means eager to learn or know and is neutral or positive, while 'nosy' means prying into matters that are not one's business and is disapproving. Example: 'The frugal household saved enough for a new roof.' / 'The nosy neighbour peered over the fence every evening.'",
+   "working": [
+    "Each pair: shared core meaning identified, and the positive vs negative connotation explained (1 each).",
+    "Each sentence uses the chosen word accurately in a context that shows its connotation (1 each)."
+   ],
+   "id": "f20261226-8",
+   "addedAt": "2026-12-26"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "statistics",
+   "prompt": "The number of siblings of each student in a class is recorded. Siblings: 0, 1, 2, 3, 4 with frequencies 6, 11, 9, 3, 1 respectively. Calculate the mean number of siblings, correct to 3 significant figures.",
+   "marks": 3,
+   "answer": "1.40",
+   "working": [
+    "Total of fx = 0×6 + 1×11 + 2×9 + 3×3 + 4×1 = 42",
+    "Total frequency = 30",
+    "mean = 42 ÷ 30 = 1.40000… = 1.40 to 3 s.f."
+   ],
+   "target": {
+    "value": 1.4,
+    "display": "1.40",
+    "sf": 3
+   },
+   "id": "f20261226-9",
+   "addedAt": "2026-12-26"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "number",
+   "prompt": "After a price increase of 17%, a bicycle costs $6084. Calculate the price before the increase.",
+   "marks": 2,
+   "answer": "$5200",
+   "working": [
+    "New price = 117% of the original, so multiplier = 1.17",
+    "Original = 6084 ÷ 1.17 = 5200"
+   ],
+   "target": {
+    "value": 5200.0,
+    "display": "5200"
+   },
+   "lead": "$",
+   "id": "f20261226-10",
+   "addedAt": "2026-12-26"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "thermal",
+   "prompt": "An aluminium block of mass 0.45 kg is heated from 20 °C to 60 °C. The specific heat capacity of aluminium is 900 J/(kg °C). Calculate the thermal energy supplied, in J.",
+   "marks": 2,
+   "answer": "16200 J",
+   "working": [
+    "ΔE = mcΔθ",
+    "= 0.45 × 900 × 40 = 16200 J"
+   ],
+   "target": {
+    "value": 16200.0,
+    "display": "16200"
+   },
+   "unit": "J",
+   "id": "f20261226-11",
+   "addedAt": "2026-12-26"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "electrical-quantities",
+   "prompt": "A current of 0.25 A flows in a lamp for 8 minutes. Calculate the charge that passes through the lamp, in C.",
+   "marks": 2,
+   "answer": "120 C",
+   "working": [
+    "t = 8 × 60 = 480 s",
+    "Q = It = 0.25 × 480 = 120 C"
+   ],
+   "target": {
+    "value": 120.0,
+    "display": "120"
+   },
+   "unit": "C",
+   "id": "f20261226-12",
+   "addedAt": "2026-12-26"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-25T23:38:42Z",
+ "updatedAt": "2026-12-26T23:38:42Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -2646,6 +2646,215 @@
    "unit": "C",
    "id": "f20261226-12",
    "addedAt": "2026-12-26"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "experimental-techniques",
+   "marks": 2,
+   "prompt": "A 3.20 g sample of impure rock salt is stirred with water and filtered. After drying, the insoluble residue left on the filter paper has a mass of 0.44 g. Assuming the only other substance present is sodium chloride, calculate the percentage purity of the sample by mass.",
+   "answer": "86.25%",
+   "working": [
+    "Mass of sodium chloride = 3.20 − 0.44 = 2.76 g",
+    "Percentage purity = (2.76 ÷ 3.20) × 100 = 86.25%"
+   ],
+   "target": {
+    "value": 86.25,
+    "display": "86.25"
+   },
+   "unit": "%",
+   "id": "f20261227-1",
+   "addedAt": "2026-12-27"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "air-water",
+   "marks": 2,
+   "prompt": "Ammonium sulfate, (NH₄)₂SO₄, is used as a fertiliser. Calculate the percentage by mass of nitrogen in ammonium sulfate, to 3 significant figures. [Aᵣ: H = 1, N = 14, O = 16, S = 32]",
+   "answer": "21.2%",
+   "working": [
+    "Mᵣ = 2(14) + 8(1) + 32 + 4(16) = 132",
+    "Mass of N = 2 × 14 = 28",
+    "% N = (28 ÷ 132) × 100 = 21.2121… = 21.2% (3 s.f.)"
+   ],
+   "target": {
+    "value": 21.212121,
+    "display": "21.2",
+    "sf": 3
+   },
+   "unit": "%",
+   "id": "f20261227-2",
+   "addedAt": "2026-12-27"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "periodic-table",
+   "marks": 3,
+   "prompt": "Lithium reacts with water: 2Li + 2H₂O → 2LiOH + H₂. Calculate the volume of hydrogen, in dm³ at room temperature and pressure, produced when 0.84 g of lithium reacts completely. [Aᵣ: Li = 7; one mole of gas occupies 24 dm³ at r.t.p.]",
+   "answer": "1.44 dm³",
+   "working": [
+    "Moles of Li = 0.84 ÷ 7 = 0.12",
+    "Moles of H₂ = 0.12 ÷ 2 = 0.06",
+    "Volume = 0.06 × 24 = 1.44 dm³"
+   ],
+   "target": {
+    "value": 1.44,
+    "display": "1.44"
+   },
+   "unit": "dm³",
+   "id": "f20261227-3",
+   "addedAt": "2026-12-27"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "trigonometry",
+   "marks": 2,
+   "prompt": "From a point on level ground ⟦42⟧ m from the foot of a vertical mast, the angle of elevation of the top of the mast is ⟦31°⟧. Calculate the height of the mast, to 3 significant figures.",
+   "answer": "25.2 m",
+   "working": [
+    "⟦tan 31° = h/42⟧",
+    "⟦h = 42 × tan 31° = 25.2361⟧",
+    "Height ≈ 25.2 m (3 s.f.)"
+   ],
+   "target": {
+    "value": 25.236146,
+    "display": "25.2",
+    "sf": 3
+   },
+   "unit": "m",
+   "id": "f20261227-4",
+   "addedAt": "2026-12-27"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "mensuration",
+   "marks": 3,
+   "prompt": "A solid sphere has a volume of ⟦850⟧ cm³. Calculate its radius, to 3 significant figures.",
+   "answer": "5.88 cm",
+   "working": [
+    "⟦(4/3)πr^3 = 850⟧",
+    "⟦r^3 = (3 × 850)/(4π) = 202.9226⟧",
+    "⟦r = 5.8764⟧ ≈ 5.88 cm"
+   ],
+   "target": {
+    "value": 5.876383,
+    "display": "5.88",
+    "sf": 3
+   },
+   "unit": "cm",
+   "id": "f20261227-5",
+   "addedAt": "2026-12-27"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "algebra",
+   "marks": 3,
+   "prompt": "Solve the simultaneous equations ⟦4x + 3y = 7⟧ and ⟦2x − 5y = 23⟧. Give the value of ⟦y⟧.",
+   "answer": "⟦x = 4⟧, ⟦y = -3⟧",
+   "working": [
+    "Multiply the second equation by 2: ⟦4x − 10y = 46⟧",
+    "Subtract from the first: ⟦13y = 7 − 46 = -39⟧, so ⟦y = -3⟧",
+    "Substitute: ⟦4x + 3(-3) = 7⟧, so ⟦4x = 16⟧ and ⟦x = 4⟧"
+   ],
+   "target": {
+    "value": -3,
+    "display": "-3"
+   },
+   "lead": "y =",
+   "id": "f20261227-6",
+   "addedAt": "2026-12-27"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "waves",
+   "marks": 2,
+   "prompt": "A short sound is made 85 m in front of a tall cliff. The echo is heard 0.50 s later. Calculate the speed of sound in air, in m/s.",
+   "answer": "340 m/s",
+   "working": [
+    "The sound travels to the cliff and back: distance = 2 × 85 = 170 m",
+    "v = d ÷ t = 170 ÷ 0.50 = 340 m/s"
+   ],
+   "target": {
+    "value": 340.0,
+    "display": "340"
+   },
+   "unit": "m/s",
+   "id": "f20261227-7",
+   "addedAt": "2026-12-27"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "motion",
+   "marks": 3,
+   "prompt": "An electric hoist lifts a load of mass 60 kg through a vertical height of 15 m at a steady speed in 12.0 s. Take g = 9.8 N/kg. Calculate the useful power output of the hoist, in W.",
+   "answer": "735 W",
+   "working": [
+    "Gain in GPE = mgh = 60 × 9.8 × 15 = 8820 J",
+    "P = E ÷ t = 8820 ÷ 12 = 735 W"
+   ],
+   "target": {
+    "value": 735.0,
+    "display": "735"
+   },
+   "unit": "W",
+   "id": "f20261227-8",
+   "addedAt": "2026-12-27"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "emerging-tech",
+   "marks": 4,
+   "prompt": "An expert system is used to help diagnose faults in car engines. Identify the main components of an expert system and describe the role of each.",
+   "answer": "Knowledge base: stores facts about engine faults; rule base: holds IF…THEN rules linking symptoms to faults; inference engine: applies the rules to the facts entered to reach a diagnosis; user interface: asks questions about symptoms and displays the diagnosis with an explanation.",
+   "working": [
+    "Knowledge base – a store of facts gathered from human experts about engines and faults.",
+    "Rule base – a set of IF … THEN rules used to reason about the facts.",
+    "Inference engine – searches the knowledge base using the rules to reach a conclusion, possibly giving a probability.",
+    "User interface – lets the user answer questions about symptoms and shows the diagnosis and the reasoning behind it."
+   ],
+   "id": "f20261227-9",
+   "addedAt": "2026-12-27"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "writers-effect",
+   "marks": 4,
+   "prompt": "Read this sentence: ‘By noon the market had boiled over, voices spilling into the alleys and carts jostling like impatient cattle.’ Explain the effect of the words ‘boiled over’ and ‘jostling like impatient cattle’.",
+   "answer": "‘Boiled over’ is a metaphor comparing the market to a pot overflowing with heat, suggesting the noise and crowds have become too much to contain and the atmosphere is hot and chaotic; the simile ‘jostling like impatient cattle’ makes the carts seem like restless animals pushing against each other, conveying crowding, impatience and a lack of order.",
+   "working": [
+    "Identify the techniques: ‘boiled over’ is a metaphor; ‘jostling like impatient cattle’ is a simile.",
+    "Meaning: the market is overflowing with people and noise; the carts push and shove in a crowded space.",
+    "Effect: the reader senses heat, noise, pressure and disorder – a lively but chaotic scene."
+   ],
+   "id": "f20261227-10",
+   "addedAt": "2026-12-27"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "vocabulary-usage",
+   "marks": 3,
+   "prompt": "Explain the difference in meaning between the words in each pair: (a) ‘affect’ and ‘effect’ (b) ‘principal’ and ‘principle’ (c) ‘complement’ and ‘compliment’.",
+   "answer": "(a) ‘Affect’ is usually a verb meaning to influence; ‘effect’ is usually a noun meaning a result. (b) ‘Principal’ means main or chief (or the head of a school); ‘principle’ is a basic rule or belief. (c) ‘Complement’ means something that completes or goes well with another thing; ‘compliment’ is an expression of praise.",
+   "working": [
+    "(a) The weather can affect (influence) a match; the effect (result) was a delay.",
+    "(b) The principal (main) reason; a principle (rule) of fairness.",
+    "(c) The sauce complements (goes well with) the rice; a compliment (praise) on the work."
+   ],
+   "id": "f20261227-11",
+   "addedAt": "2026-12-27"
+  },
+  {
+   "subjectId": "urdu",
+   "topicId": "vocabulary",
+   "marks": 4,
+   "prompt": "درج ذیل محاوروں کے معنی لکھیں اور ہر ایک کو اپنے جملے میں استعمال کریں: (الف) آنکھوں کا تارا ہونا (ب) ہوا ہو جانا",
+   "answer": "(الف) آنکھوں کا تارا ہونا: بہت پیارا ہونا۔ مثال: سب سے چھوٹا بیٹا اپنے دادا کی آنکھوں کا تارا ہے۔ (ب) ہوا ہو جانا: اچانک غائب ہو جانا یا بھاگ جانا۔ مثال: پولیس کی گاڑی دیکھتے ہی چور ہوا ہو گیا۔",
+   "working": [
+    "ہر محاورے کا درست مفہوم لکھیں۔",
+    "جملے میں محاورہ اپنی اصل شکل میں اور درست سیاق و سباق میں استعمال ہو۔",
+    "جملہ ایسا ہو جس سے معنی واضح ہوں۔"
+   ],
+   "id": "f20261227-12",
+   "addedAt": "2026-12-27"
   }
  ]
 }

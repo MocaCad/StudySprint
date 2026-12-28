@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-27T23:38:39Z",
+ "updatedAt": "2026-12-28T23:38:54Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -264,7 +264,7 @@
    ],
    "addedAt": "2026-12-16",
    "target": {
-    "value": 30.0,
+    "value": 30,
     "display": "30"
    },
    "unit": "m"
@@ -282,7 +282,7 @@
    ],
    "addedAt": "2026-12-16",
    "target": {
-    "value": 13500.0,
+    "value": 13500,
     "display": "13 500"
    },
    "unit": "J"
@@ -314,7 +314,7 @@
    ],
    "addedAt": "2026-12-16",
    "target": {
-    "value": 3.0,
+    "value": 3,
     "display": "3"
    },
    "unit": "m"
@@ -333,7 +333,7 @@
    ],
    "addedAt": "2026-12-16",
    "target": {
-    "value": 2.0,
+    "value": 2,
     "display": "2"
    },
    "unit": "A"
@@ -351,7 +351,7 @@
    ],
    "addedAt": "2026-12-16",
    "target": {
-    "value": 45.0,
+    "value": 45,
     "display": "45.00"
    },
    "lead": "$"
@@ -369,7 +369,7 @@
    ],
    "addedAt": "2026-12-16",
    "target": {
-    "value": 50.0,
+    "value": 50,
     "display": "50"
    },
    "unit": "mg"
@@ -452,7 +452,7 @@
    ],
    "addedAt": "2026-12-16",
    "target": {
-    "value": 35.0,
+    "value": 35,
     "display": "35"
    },
    "unit": "%"
@@ -591,7 +591,7 @@
     "⟦PQ = √(8^2 + (-6)^2) = √100 = 10⟧"
    ],
    "target": {
-    "value": 10.0,
+    "value": 10,
     "display": "10"
    },
    "unit": "units",
@@ -609,7 +609,7 @@
     "⟦|2a + b| = √(4^2 + 3^2) = √25 = 5⟧"
    ],
    "target": {
-    "value": 5.0,
+    "value": 5,
     "display": "5"
    },
    "id": "f20261217-3",
@@ -626,7 +626,7 @@
     "⟦V_s = 240 × 60/1200 = 12⟧ V"
    ],
    "target": {
-    "value": 12.0,
+    "value": 12,
     "display": "12"
    },
    "unit": "V",
@@ -645,7 +645,7 @@
     "≈ 7450 m/s (3 s.f.)"
    ],
    "target": {
-    "value": 7450.0,
+    "value": 7450,
     "display": "7450",
     "sf": 3
    },
@@ -775,7 +775,7 @@
     "Number of sides ⟦= 360 ÷ 15 = 24⟧"
    ],
    "target": {
-    "value": 24.0,
+    "value": 24,
     "display": "24"
    },
    "id": "f20261218-1",
@@ -793,7 +793,7 @@
     "Estimated mean ⟦= 630 ÷ 30 = 21⟧ minutes"
    ],
    "target": {
-    "value": 21.0,
+    "value": 21,
     "display": "21"
    },
    "unit": "min",
@@ -831,7 +831,7 @@
     "Energy ⟦E = QV = 60 × 9.0 = 540⟧ J"
    ],
    "target": {
-    "value": 540.0,
+    "value": 540,
     "display": "540"
    },
    "unit": "J",
@@ -973,7 +973,7 @@
     "⟦≈ 40.0⟧ cm (3 s.f.)"
    ],
    "target": {
-    "value": 40.0,
+    "value": 40,
     "display": "40.0",
     "sf": 3
    },
@@ -1010,7 +1010,7 @@
     "⟦c = 13⟧, so the line is ⟦y = -3x + 13⟧"
    ],
    "target": {
-    "value": 13.0,
+    "value": 13,
     "display": "13"
    },
    "lead": "y =",
@@ -1069,7 +1069,7 @@
     "Recorded rate ⟦= 105 + 28 = 133⟧ counts/min"
    ],
    "target": {
-    "value": 133.0,
+    "value": 133,
     "display": "133"
    },
    "unit": "counts/min",
@@ -1453,7 +1453,7 @@
     "time ⟦= 28800000 ÷ 4800000 = 6 s⟧"
    ],
    "target": {
-    "value": 6.0,
+    "value": 6,
     "display": "6"
    },
    "lead": "time =",
@@ -1669,7 +1669,7 @@
     "⟦(31.5/150) × 100 = 21.0⟧%"
    ],
    "target": {
-    "value": 21.0,
+    "value": 21,
     "display": "21.0"
    },
    "unit": "%",
@@ -2036,7 +2036,7 @@
     "⟦R = 6.0 × 4 = 24⟧ Ω"
    ],
    "target": {
-    "value": 24.0,
+    "value": 24,
     "display": "24"
    },
    "lead": "R =",
@@ -2056,7 +2056,7 @@
     "half-life ⟦= 36 ÷ 4 = 9.0⟧ hours"
    ],
    "target": {
-    "value": 9.0,
+    "value": 9,
     "display": "9"
    },
    "lead": "half-life =",
@@ -2097,7 +2097,7 @@
     "volume ⟦= 0.25 × 24 = 6.0⟧ dm³"
    ],
    "target": {
-    "value": 6.0,
+    "value": 6,
     "display": "6.0"
    },
    "lead": "V =",
@@ -2139,7 +2139,7 @@
     "mass ⟦= 1 × 46 = 46⟧ g"
    ],
    "target": {
-    "value": 46.0,
+    "value": 46,
     "display": "46"
    },
    "lead": "mass =",
@@ -2476,7 +2476,7 @@
     "V = 240 × 450 ÷ 300 = 360 cm³"
    ],
    "target": {
-    "value": 360.0,
+    "value": 360,
     "display": "360"
    },
    "unit": "cm³",
@@ -2604,7 +2604,7 @@
     "Original = 6084 ÷ 1.17 = 5200"
    ],
    "target": {
-    "value": 5200.0,
+    "value": 5200,
     "display": "5200"
    },
    "lead": "$",
@@ -2622,7 +2622,7 @@
     "= 0.45 × 900 × 40 = 16200 J"
    ],
    "target": {
-    "value": 16200.0,
+    "value": 16200,
     "display": "16200"
    },
    "unit": "J",
@@ -2640,7 +2640,7 @@
     "Q = It = 0.25 × 480 = 120 C"
    ],
    "target": {
-    "value": 120.0,
+    "value": 120,
     "display": "120"
    },
    "unit": "C",
@@ -2774,7 +2774,7 @@
     "v = d ÷ t = 170 ÷ 0.50 = 340 m/s"
    ],
    "target": {
-    "value": 340.0,
+    "value": 340,
     "display": "340"
    },
    "unit": "m/s",
@@ -2792,7 +2792,7 @@
     "P = E ÷ t = 8820 ÷ 12 = 735 W"
    ],
    "target": {
-    "value": 735.0,
+    "value": 735,
     "display": "735"
    },
    "unit": "W",
@@ -3067,6 +3067,213 @@
    ],
    "id": "f20261228-12",
    "addedAt": "2026-12-28"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "set-language",
+   "marks": 2,
+   "prompt": "In a survey of 48 commuters, 27 use the bus (set B) and 19 use the train (set T). 9 commuters use neither. Find ⟦n(B ∩ T)⟧.",
+   "answer": "⟦n(B ∩ T) = 7⟧",
+   "working": [
+    "⟦n(B ∪ T) = 48 − 9 = 39⟧",
+    "⟦n(B ∩ T) = 27 + 19 − 39 = 7⟧"
+   ],
+   "target": {
+    "value": 7,
+    "display": "7"
+   },
+   "id": "f20261229-1",
+   "addedAt": "2026-12-29"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "vectors-transformations",
+   "marks": 3,
+   "prompt": "⟦a = (5, −2)⟧ and ⟦b = (4, −7)⟧ are column vectors. Find ⟦|3a − 2b|⟧, giving your answer to 3 significant figures.",
+   "answer": "10.6",
+   "working": [
+    "⟦3a = (15, −6)⟧, ⟦2b = (8, −14)⟧",
+    "⟦3a − 2b = (7, 8)⟧",
+    "⟦|3a − 2b| = √(7^2 + 8^2) = √113 = 10.630…⟧",
+    "= 10.6 (3 s.f.)"
+   ],
+   "target": {
+    "value": 10.63014581273465,
+    "display": "10.6",
+    "sf": 3
+   },
+   "id": "f20261229-2",
+   "addedAt": "2026-12-29"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "electromagnetic-effects",
+   "marks": 2,
+   "prompt": "An ideal transformer steps a 230 V supply down to 12 V. The primary coil has 1840 turns. Calculate the number of turns on the secondary coil.",
+   "answer": "96 turns",
+   "working": [
+    "Vs/Vp = Ns/Np",
+    "Ns = 1840 × 12 ÷ 230 = 96"
+   ],
+   "target": {
+    "value": 96,
+    "display": "96"
+   },
+   "unit": "turns",
+   "id": "f20261229-3",
+   "addedAt": "2026-12-29"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "space-physics",
+   "marks": 2,
+   "prompt": "A planet orbits the Sun at a mean distance of 2.28 × 10¹¹ m. Taking the speed of light as 3.0 × 10⁸ m/s, calculate the time for light from the Sun to reach the planet, in minutes, to 3 significant figures.",
+   "answer": "12.7 minutes",
+   "working": [
+    "t = d ÷ v = 2.28 × 10¹¹ ÷ 3.0 × 10⁸ = 760 s",
+    "760 ÷ 60 = 12.666… = 12.7 minutes (3 s.f.)"
+   ],
+   "target": {
+    "value": 12.666666666666666,
+    "display": "12.7",
+    "sf": 3
+   },
+   "unit": "minutes",
+   "id": "f20261229-4",
+   "addedAt": "2026-12-29"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "organic",
+   "marks": 3,
+   "prompt": "Pentane burns completely in excess oxygen: C₅H₁₂ + 8O₂ → 5CO₂ + 6H₂O. Calculate the mass of carbon dioxide produced when 7.2 g of pentane burns. (Aᵣ: C = 12, H = 1, O = 16)",
+   "answer": "22 g",
+   "working": [
+    "Mᵣ of C₅H₁₂ = 5 × 12 + 12 × 1 = 72; moles = 7.2 ÷ 72 = 0.1 mol",
+    "Moles of CO₂ = 5 × 0.1 = 0.5 mol",
+    "Mᵣ of CO₂ = 44; mass = 0.5 × 44 = 22 g"
+   ],
+   "target": {
+    "value": 22,
+    "display": "22"
+   },
+   "unit": "g",
+   "id": "f20261229-5",
+   "addedAt": "2026-12-29"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "chemical-energetics",
+   "marks": 3,
+   "prompt": "Ethene reacts with hydrogen: CH₂=CH₂ + H₂ → CH₃–CH₃. Use the bond energies (kJ/mol) C=C 612, H–H 436, C–C 348, C–H 412 to calculate the enthalpy change of the reaction in kJ/mol.",
+   "answer": "−124 kJ/mol (exothermic)",
+   "working": [
+    "Bonds broken: C=C + H–H = 612 + 436 = 1048 kJ",
+    "Bonds made: C–C + 2 × C–H = 348 + 824 = 1172 kJ (the four original C–H bonds are unchanged)",
+    "ΔH = 1048 − 1172 = −124 kJ/mol"
+   ],
+   "target": {
+    "value": -124,
+    "display": "-124"
+   },
+   "unit": "kJ/mol",
+   "id": "f20261229-6",
+   "addedAt": "2026-12-29"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "data-transmission",
+   "marks": 2,
+   "prompt": "A file of 18 000 000 bytes is sent over a connection with a transmission rate of 12 000 000 bits per second. Calculate the time taken to send the file, in seconds.",
+   "answer": "12 seconds",
+   "working": [
+    "File size in bits = 18 000 000 × 8 = 144 000 000 bits",
+    "Time = 144 000 000 ÷ 12 000 000 = 12 s"
+   ],
+   "target": {
+    "value": 12,
+    "display": "12"
+   },
+   "unit": "s",
+   "id": "f20261229-7",
+   "addedAt": "2026-12-29"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "programming",
+   "marks": 3,
+   "prompt": "State the value output by this pseudocode: Total ← 0; FOR Count ← 1 TO 6: IF Count MOD 2 = 0 THEN Total ← Total + Count * Count ELSE Total ← Total − Count ENDIF; NEXT Count; OUTPUT Total",
+   "answer": "47",
+   "working": [
+    "Count 1: odd, Total = −1",
+    "Count 2: even, Total = −1 + 4 = 3",
+    "Count 3: Total = 0; Count 4: Total = 16",
+    "Count 5: Total = 11; Count 6: Total = 11 + 36 = 47"
+   ],
+   "target": {
+    "value": 47,
+    "display": "47"
+   },
+   "id": "f20261229-8",
+   "addedAt": "2026-12-29"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "grammar-usage",
+   "marks": 3,
+   "prompt": "Each sentence contains one error. Rewrite each sentence correctly. (a) Neither the manager nor the assistants was aware of the change. (b) The committee have reached it's decision. (c) Having finished the report, the computer was switched off.",
+   "answer": "(a) Neither the manager nor the assistants were aware of the change. (b) The committee has reached its decision. (c) Having finished the report, the clerk switched off the computer (or: After the report was finished, the computer was switched off).",
+   "working": [
+    "(a) With ‘neither … nor’, the verb agrees with the nearer subject, ‘assistants’, so it is plural.",
+    "(b) ‘It’s’ means ‘it is’; the possessive is ‘its’, and the committee is acting as one body here.",
+    "(c) The participle phrase is dangling: the computer did not finish the report, so a person must be the subject."
+   ],
+   "id": "f20261229-9",
+   "addedAt": "2026-12-29"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "directed-writing",
+   "marks": 6,
+   "prompt": "A town council plans to replace a public park with a car park. Write the opening paragraph (about 100 words) of a letter to the local newspaper arguing against the plan. Use a formal register and include at least two distinct reasons.",
+   "answer": "A strong answer opens with a clear statement of purpose, keeps a formal, measured tone throughout and develops at least two separate reasons (for example: the park is one of few free green spaces for families and older residents; trees reduce heat and pollution; a car park would encourage more traffic in an already congested centre). It may propose an alternative, such as improving bus services, and avoids slang, exaggeration and personal insults.",
+   "working": [
+    "Purpose stated in the first sentence (opposing the plan).",
+    "Two or more developed reasons, each explained, not just listed.",
+    "Formal register: no contractions or slang; respectful towards the council.",
+    "Persuasive devices used sparingly: a rhetorical question, a contrast, or an appeal to the community."
+   ],
+   "id": "f20261229-10",
+   "addedAt": "2026-12-29"
+  },
+  {
+   "subjectId": "urdu",
+   "topicId": "reading-comprehension",
+   "marks": 3,
+   "prompt": "درج ذیل اقتباس پڑھیں اور سوالات کے جواب دیں: ‘گاؤں کے کنارے ایک پرانا کنواں تھا۔ برسوں پہلے سب لوگ یہیں سے پانی بھرتے تھے، مگر نلکے لگنے کے بعد وہ ویران ہو گیا۔ اب صرف بچے کبھی کبھار اس میں پتھر پھینک کر اس کی گہرائی کا اندازہ لگاتے ہیں۔’ (الف) کنواں ویران کیوں ہو گیا؟ (ب) بچے کنویں میں پتھر کیوں پھینکتے ہیں؟",
+   "answer": "(الف) گاؤں میں نلکے لگ گئے، اس لیے لوگوں کو کنویں سے پانی بھرنے کی ضرورت نہ رہی اور وہ ویران ہو گیا۔ (ب) بچے پتھر پھینک کر کنویں کی گہرائی کا اندازہ لگاتے ہیں، یعنی یہ ان کے لیے ایک کھیل یا تجسس کی بات ہے۔",
+   "working": [
+    "(الف) سبب: ‘نلکے لگنے کے بعد’ — پانی کا نیا ذریعہ مل گیا۔",
+    "(ب) اقتباس کے الفاظ ‘گہرائی کا اندازہ’ کو اپنے الفاظ میں بیان کریں۔",
+    "جواب مکمل جملوں میں اور اپنے الفاظ میں دیں۔"
+   ],
+   "id": "f20261229-11",
+   "addedAt": "2026-12-29"
+  },
+  {
+   "subjectId": "urdu",
+   "topicId": "continuous-writing",
+   "marks": 8,
+   "prompt": "‘وقت کی پابندی کامیابی کی کنجی ہے’ — اس موضوع پر تقریباً 150 الفاظ کا مضمون لکھیں۔",
+   "answer": "اچھے مضمون میں تمہید میں موضوع کا تعارف، درمیان میں دو یا تین واضح نکات (مثلاً طالب علم کی تعلیم میں وقت کی پابندی، کاروبار اور دفتر میں اس کی اہمیت، وقت ضائع کرنے کے نقصانات) مثالوں کے ساتھ، اور آخر میں مختصر نتیجہ ہوتا ہے۔ زبان درست، جملے متنوع اور پیراگراف مربوط ہوں؛ کوئی موزوں محاورہ یا شعر استعمال کیا جا سکتا ہے۔",
+   "working": [
+    "تمہید: وقت کی قدر کا مختصر تعارف۔",
+    "نفسِ مضمون: ہر پیراگراف میں ایک نکتہ اور ایک مثال۔",
+    "نتیجہ: خلاصہ اور وقت کی پابندی اپنانے کا پیغام۔",
+    "املا، قواعد اور الفاظ کے درست استعمال پر توجہ دیں۔"
+   ],
+   "id": "f20261229-12",
+   "addedAt": "2026-12-29"
   }
  ]
 }

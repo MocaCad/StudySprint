@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-28T23:38:54Z",
+ "updatedAt": "2026-12-29T23:38:53Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -3274,6 +3274,214 @@
    ],
    "id": "f20261229-12",
    "addedAt": "2026-12-29"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "atoms-elements-compounds",
+   "marks": 2,
+   "prompt": "Hydrated copper(II) sulfate has the formula CuSO₄·5H₂O. Using the relative atomic masses Cu = 63.5, S = 32, O = 16 and H = 1, calculate its relative formula mass.",
+   "answer": "249.5",
+   "working": [
+    "CuSO₄ = 63.5 + 32 + 4 × 16 = 159.5",
+    "5H₂O = 5 × (2 × 1 + 16) = 90",
+    "Mr = 159.5 + 90 = 249.5"
+   ],
+   "target": {
+    "value": 249.5,
+    "display": "249.5"
+   },
+   "id": "f20261230-1",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "particulate-nature",
+   "marks": 3,
+   "prompt": "A crystal of a purple dye is placed at the bottom of a beaker of cold water and an identical crystal at the bottom of a beaker of hot water. Neither beaker is stirred. Explain, in terms of particles, why the colour spreads evenly through the hot water sooner.",
+   "answer": "The dye particles spread out by diffusion, moving randomly from a region of high concentration to low concentration until evenly mixed. In hot water the water and dye particles have more kinetic energy and move faster, so they collide and intermingle more rapidly and diffusion is quicker.",
+   "working": [
+    "Name the process: diffusion — net movement of particles from high to low concentration.",
+    "Particles of the liquid and the dye move randomly and constantly.",
+    "Higher temperature → greater average kinetic energy → particles move faster → faster diffusion."
+   ],
+   "id": "f20261230-2",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "boolean-logic",
+   "marks": 2,
+   "prompt": "For the logic expression X = (A NAND B) AND (B OR C), work out the output for all 8 combinations of the inputs A, B and C. How many combinations give X = 1?",
+   "answer": "4",
+   "working": [
+    "A NAND B is 0 only when A = 1 and B = 1.",
+    "B OR C is 0 only when B = 0 and C = 0.",
+    "X = 1 for (A,B,C) = (0,0,1), (0,1,0), (0,1,1), (1,0,1)",
+    "Number of rows with X = 1: 4"
+   ],
+   "target": {
+    "value": 4,
+    "display": "4"
+   },
+   "id": "f20261230-3",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "hardware",
+   "marks": 2,
+   "prompt": "A CPU has a clock speed of 3.2 GHz. Every instruction in a program takes exactly 4 clock cycles to complete on one core. Calculate how many million instructions this core can complete each second.",
+   "answer": "800 million instructions per second",
+   "working": [
+    "3.2 GHz = 3 200 000 000 cycles per second",
+    "Instructions per second = 3 200 000 000 ÷ 4 = 800 000 000",
+    "= 800 million"
+   ],
+   "target": {
+    "value": 800.0,
+    "display": "800"
+   },
+   "unit": "million",
+   "id": "f20261230-4",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "practical-skills",
+   "marks": 2,
+   "prompt": "A measuring cylinder contains water up to the 34.0 cm³ mark. After 50 identical steel ball bearings are lowered into it, the water level rises to 47.5 cm³. Calculate the volume of one ball bearing.",
+   "answer": "0.27 cm³",
+   "working": [
+    "Total volume of the bearings = 47.5 − 34.0 = 13.5 cm³",
+    "Volume of one = 13.5 ÷ 50 = 0.27 cm³",
+    "Measuring many bearings together reduces the percentage uncertainty."
+   ],
+   "target": {
+    "value": 0.27,
+    "display": "0.27"
+   },
+   "unit": "cm³",
+   "id": "f20261230-5",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "electricity-chemistry",
+   "marks": 3,
+   "prompt": "Aqueous copper(II) sulfate is electrolysed using copper electrodes. During the electrolysis 0.250 mol of electrons pass through the circuit. Calculate the mass of copper deposited on the cathode. (Ar: Cu = 64)",
+   "answer": "8 g",
+   "working": [
+    "Cathode: Cu²⁺ + 2e⁻ → Cu",
+    "Moles of Cu = 0.250 ÷ 2 = 0.125 mol",
+    "Mass = 0.125 × 64 = 8 g"
+   ],
+   "target": {
+    "value": 8.0,
+    "display": "8"
+   },
+   "unit": "g",
+   "id": "f20261230-6",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "set-language",
+   "marks": 2,
+   "prompt": "In a group of 60 students, 34 study French, 29 study Arabic and 9 study neither language. Find the number of students who study both French and Arabic.",
+   "answer": "12",
+   "working": [
+    "⟦n(F ∪ A) = 60 − 9 = 51⟧",
+    "⟦n(F ∪ A) = n(F) + n(A) − n(F ∩ A)⟧",
+    "⟦51 = 34 + 29 − n(F ∩ A)⟧",
+    "⟦n(F ∩ A) = 63 − 51 = 12⟧"
+   ],
+   "target": {
+    "value": 12,
+    "display": "12"
+   },
+   "id": "f20261230-7",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "space-physics",
+   "marks": 2,
+   "prompt": "The average distance from the Sun to the Earth is 1.5 × 10¹¹ m and the speed of light is 3.0 × 10⁸ m/s. Calculate the time, in seconds, for light from the Sun to reach the Earth.",
+   "answer": "500 s (about 8.3 minutes)",
+   "working": [
+    "time = distance ÷ speed",
+    "= 1.5 × 10¹¹ ÷ 3.0 × 10⁸ = 500 s"
+   ],
+   "target": {
+    "value": 500.0,
+    "display": "500"
+   },
+   "unit": "s",
+   "id": "f20261230-8",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "algorithms",
+   "marks": 2,
+   "prompt": "State the value output by this pseudocode: Total ← 0; FOR I ← 1 TO 10: IF I MOD 3 = 0 THEN Total ← Total + I ENDIF; NEXT I; OUTPUT Total",
+   "answer": "18",
+   "working": [
+    "I MOD 3 = 0 when I = 3, 6, 9",
+    "Total = 3 + 6 + 9 = 18"
+   ],
+   "target": {
+    "value": 18,
+    "display": "18"
+   },
+   "id": "f20261230-9",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "subjectId": "urdu",
+   "topicId": "directed-writing",
+   "marks": 6,
+   "prompt": "آپ کے علاقے کے کمیونٹی ہال میں اگلے ہفتے تین روزہ کتب میلہ منعقد ہو رہا ہے۔ اس کے لیے تقریباً 60 الفاظ کا ایک اعلان لکھیں جس میں تاریخ، وقت، جگہ اور میلے کی دو خاص باتیں شامل ہوں۔",
+   "answer": "اچھے اعلان میں نمایاں عنوان (مثلاً ‘کتب میلہ — سب مدعو ہیں!’)، میلے کی تاریخیں اور اوقات، کمیونٹی ہال کا پتا، اور دو خصوصیات (مثلاً کتابوں پر رعایت اور بچوں کے لیے کہانی سنانے کی نشست) ہوتی ہیں۔ آخر میں شرکت کی دعوت اور منتظمین کا نام دیا جاتا ہے۔ زبان مختصر، واضح اور پُرکشش ہو۔",
+   "working": [
+    "عنوان: مختصر اور توجہ کھینچنے والا۔",
+    "لازمی معلومات: تاریخ، وقت، جگہ۔",
+    "دو خصوصیات واضح الفاظ میں۔",
+    "اختتام: دعوت اور منتظمین؛ الفاظ کی حد کا خیال رکھیں۔"
+   ],
+   "id": "f20261230-10",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "composition",
+   "marks": 10,
+   "prompt": "Write the opening paragraph (about 120 words) of an argumentative composition titled ‘Cars Should Be Banned from City Centres’. State a clear position and introduce the main reasons you will develop.",
+   "answer": "A strong opening states the writer’s stance in the first two sentences, then previews two or three reasons (for example cleaner air, safer streets for pedestrians, space for markets and greenery), and may briefly acknowledge the opposing view (shop deliveries, people with limited mobility) to show it will be answered. It uses a confident register, varied sentence lengths and a hook such as a striking image or question.",
+   "working": [
+    "Hook: a vivid image or rhetorical question about a congested street.",
+    "Thesis: one clear sentence giving the position.",
+    "Preview the reasons in a logical order.",
+    "Optional: name a counter-argument to rebut later.",
+    "Check paragraph length, accuracy and varied vocabulary."
+   ],
+   "id": "f20261230-11",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "summary",
+   "marks": 4,
+   "prompt": "Read the passage: ‘In several dry regions, families have begun cooking with simple solar cookers made of reflective panels. The cookers need no fuel, so households spend less on firewood and gas. Because no smoke is produced, indoor air stays cleaner, and children cough less. Fewer trees are cut down, which helps protect the soil from erosion.’ In no more than 35 words of your own, summarise the benefits of solar cookers.",
+   "answer": "Solar cookers use no fuel, so families save money; they create no smoke, keeping homes healthier; and because fewer trees are felled, the surrounding land is protected from erosion.",
+   "working": [
+    "Point 1: no fuel needed → lower household costs.",
+    "Point 2: no smoke → cleaner indoor air, better health.",
+    "Point 3: fewer trees felled → soil protected.",
+    "Use own words, one connected sentence, within 35 words."
+   ],
+   "id": "f20261230-12",
+   "addedAt": "2026-12-30"
   }
  ]
 }

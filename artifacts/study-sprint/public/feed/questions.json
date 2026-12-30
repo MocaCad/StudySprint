@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T23:38:53Z",
+ "updatedAt": "2026-12-30T23:39:24Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -3482,6 +3482,221 @@
    ],
    "id": "f20261230-12",
    "addedAt": "2026-12-30"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "chemical-reactions",
+   "marks": 2,
+   "prompt": "Magnesium ribbon reacts with excess dilute hydrochloric acid and 126 cm³ of hydrogen is collected in a gas syringe in 3 minutes 30 seconds. Calculate the average rate of reaction in cm³/s, giving your answer to 2 significant figures.",
+   "answer": "0.60 cm³/s",
+   "working": [
+    "Time = 3 × 60 + 30 = 210 s",
+    "Average rate = 126 ÷ 210 = 0.6000…",
+    "= 0.60 cm³/s (2 s.f.)"
+   ],
+   "target": {
+    "value": 0.6,
+    "display": "0.60",
+    "sf": 2
+   },
+   "unit": "cm³/s",
+   "id": "f20261231-1",
+   "addedAt": "2026-12-31"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "experimental-techniques",
+   "marks": 2,
+   "prompt": "In a paper chromatogram the solvent front has moved 7.5 cm from the baseline. A food colouring spot has moved 3.9 cm from the baseline. Calculate the Rf value of the spot, giving your answer to 2 decimal places.",
+   "answer": "0.52",
+   "working": [
+    "Rf = distance moved by spot ÷ distance moved by solvent front",
+    "= 3.9 ÷ 7.5 = 0.52"
+   ],
+   "target": {
+    "value": 0.52,
+    "display": "0.52"
+   },
+   "id": "f20261231-2",
+   "addedAt": "2026-12-31"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "air-water",
+   "marks": 2,
+   "prompt": "A 240.0 cm³ sample of air is passed repeatedly over heated copper until the volume stops changing. When cooled to the starting temperature and pressure, 190.8 cm³ of gas remains. Calculate the percentage by volume of oxygen in the sample, giving your answer to 3 significant figures.",
+   "answer": "20.5 %",
+   "working": [
+    "Oxygen removed = 240.0 − 190.8 = 49.2 cm³",
+    "Percentage = 49.2 ÷ 240.0 × 100 = 20.5 %"
+   ],
+   "target": {
+    "value": 20.5,
+    "display": "20.5",
+    "sf": 3
+   },
+   "unit": "%",
+   "id": "f20261231-3",
+   "addedAt": "2026-12-31"
+  },
+  {
+   "subjectId": "chemistry",
+   "topicId": "practical-skills",
+   "marks": 4,
+   "prompt": "25.0 cm³ of aqueous sodium hydroxide is titrated with 0.100 mol/dm³ hydrochloric acid. Three titres are recorded: 24.35 cm³ (rough), 24.10 cm³ and 24.15 cm³. Using the mean of the concordant titres, calculate the concentration of the sodium hydroxide in mol/dm³, giving your answer to 3 significant figures. (NaOH + HCl → NaCl + H₂O)",
+   "answer": "0.0965 mol/dm³",
+   "working": [
+    "Concordant titres: 24.10 and 24.15 → mean = 24.125 cm³",
+    "Moles HCl = 0.100 × 24.125 ÷ 1000 = 0.002413 mol",
+    "Ratio 1 : 1, so moles NaOH = same",
+    "Concentration = 0.002413 ÷ 0.0250 = 0.0965 mol/dm³"
+   ],
+   "target": {
+    "value": 0.0965,
+    "display": "0.0965",
+    "sf": 3
+   },
+   "unit": "mol/dm³",
+   "id": "f20261231-4",
+   "addedAt": "2026-12-31"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "databases",
+   "marks": 2,
+   "prompt": "A table LIBRARY has the fields BookID, Title, Year, Category and Copies. Its records are: BK01, Atlas, 1998, Geography, 3; BK02, Rivers, 2015, Geography, 0; BK03, Stars, 2009, Science, 5; BK04, Cells, 2021, Science, 2; BK05, Empires, 2004, History, 1; BK06, Volcanoes, 2018, Geography, 4; BK07, Magnets, 2012, Science, 0. State how many records are returned by: SELECT BookID FROM LIBRARY WHERE (Category = 'Geography' OR Category = 'Science') AND Year > 2010 AND Copies > 0;",
+   "answer": "2",
+   "working": [
+    "Geography or Science: BK01, BK02, BK03, BK04, BK06, BK07",
+    "Year > 2010: BK02, BK04, BK06, BK07",
+    "Copies > 0: BK04, BK06",
+    "Records returned = 2"
+   ],
+   "target": {
+    "value": 2,
+    "display": "2"
+   },
+   "id": "f20261231-5",
+   "addedAt": "2026-12-31"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "mensuration",
+   "marks": 3,
+   "prompt": "A solid cone has base radius 4.5 cm and vertical height 12 cm. Calculate its curved surface area, giving your answer to 3 significant figures. [Curved surface area of a cone ⟦= πrl⟧]",
+   "answer": "181 cm²",
+   "working": [
+    "⟦l = √(4.5^2 + 12^2) = √164.25 = 12.8160⟧",
+    "⟦CSA = π × 4.5 × 12.8160 = 181.18⟧",
+    "= 181 cm² (3 s.f.)"
+   ],
+   "target": {
+    "value": 181.0,
+    "display": "181",
+    "sf": 3
+   },
+   "unit": "cm²",
+   "id": "f20261231-6",
+   "addedAt": "2026-12-31"
+  },
+  {
+   "subjectId": "maths",
+   "topicId": "probability",
+   "marks": 3,
+   "prompt": "A bag contains 4 red counters and 6 blue counters. Two counters are taken at random without replacement. Find the probability that the two counters are different colours. Give your answer as a fraction in its simplest form.",
+   "answer": "⟦8/15⟧",
+   "working": [
+    "⟦P(R then B) = (4/10) × (6/9) = 24/90⟧",
+    "⟦P(B then R) = (6/10) × (4/9) = 24/90⟧",
+    "⟦Total = 48/90 = 8/15⟧"
+   ],
+   "target": {
+    "value": 0.5333333333333333,
+    "display": "8/15"
+   },
+   "id": "f20261231-7",
+   "addedAt": "2026-12-31"
+  },
+  {
+   "subjectId": "physics",
+   "topicId": "thermal",
+   "marks": 3,
+   "prompt": "A 1500 W immersion heater warms 0.75 kg of water from 18 °C to 62 °C. The specific heat capacity of water is 4200 J/(kg °C). Assuming no energy is lost to the surroundings, calculate the time taken, in seconds, to the nearest second.",
+   "answer": "92 s",
+   "working": [
+    "E = mcΔθ = 0.75 × 4200 × (62 − 18) = 138600 J",
+    "t = E ÷ P = 138600 ÷ 1500 = 92.4 s",
+    "≈ 92 s"
+   ],
+   "target": {
+    "value": 92,
+    "display": "92"
+   },
+   "unit": "s",
+   "id": "f20261231-8",
+   "addedAt": "2026-12-31"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "writers-effect",
+   "marks": 3,
+   "prompt": "Read the sentence: ‘The old ferry groaned against the jetty, its rusted ribs shuddering each time a wave slapped its side.’ Explain how the writer’s choice of language creates an impression of the ferry.",
+   "answer": "The ferry is personified as a tired, ageing creature: ‘groaned’ suggests pain and strain, ‘rusted ribs’ makes its frame sound like the skeleton of a weak, worn-out body, and ‘shuddering’ shows it trembling helplessly. ‘Slapped’ makes the sea seem aggressive, so the ferry appears fragile, neglected and close to giving way.",
+   "working": [
+    "Identify a technique: personification (groaned, ribs, shuddering).",
+    "Explain ‘groaned’: sound of pain/effort — the ferry is strained and old.",
+    "Explain ‘rusted ribs’: metaphor of a skeleton — decay, weakness, neglect.",
+    "Explain ‘slapped’: the waves seem hostile, emphasising the ferry’s vulnerability.",
+    "Link to overall impression: fragile, worn out, struggling to survive."
+   ],
+   "id": "f20261231-9",
+   "addedAt": "2026-12-31"
+  },
+  {
+   "subjectId": "english",
+   "topicId": "vocabulary-usage",
+   "marks": 3,
+   "prompt": "Give a word or short phrase of the same meaning for each underlined word as it is used here: ‘The committee’s response was (a) tentative at first, but its members soon became (b) resolute, and the plan was (c) implemented within a month.’",
+   "answer": "(a) tentative — hesitant / uncertain; (b) resolute — determined / firm; (c) implemented — put into action / carried out.",
+   "working": [
+    "(a) ‘at first’ and ‘but … soon became’ signal a contrast, so tentative = hesitant, not yet sure.",
+    "(b) the contrast shows the opposite: resolute = firmly determined.",
+    "(c) a plan that is implemented is put into effect / carried out.",
+    "Answers must fit the sentence in the same grammatical form."
+   ],
+   "id": "f20261231-10",
+   "addedAt": "2026-12-31"
+  },
+  {
+   "subjectId": "urdu",
+   "topicId": "grammar",
+   "marks": 4,
+   "prompt": "درج ذیل جملوں کو ہدایت کے مطابق تبدیل کریں: (الف) ’لڑکا کتاب پڑھتا ہے۔‘ — جمع میں بدلیں۔ (ب) ’وہ کل بازار جائے گی۔‘ — زمانۂ ماضی مطلق میں لکھیں۔ (ج) ’استاد نے سبق پڑھایا۔‘ — منفی جملہ بنائیں۔ (د) ’دروازہ بند کرو۔‘ — مؤدبانہ امر میں لکھیں۔",
+   "answer": "(الف) لڑکے کتابیں پڑھتے ہیں۔ (ب) وہ کل بازار گئی۔ (ج) استاد نے سبق نہیں پڑھایا۔ (د) براہِ کرم دروازہ بند کیجیے۔",
+   "working": [
+    "(الف) فاعل اور مفعول دونوں جمع: لڑکا → لڑکے، کتاب → کتابیں؛ فعل ’پڑھتے ہیں‘۔",
+    "(ب) ماضی مطلق: ’جائے گی‘ → ’گئی‘ (مؤنث واحد)۔",
+    "(ج) فعل سے پہلے ’نہیں‘ لگائیں۔",
+    "(د) مؤدبانہ امر: ’کرو‘ → ’کیجیے‘، ساتھ ’براہِ کرم‘۔"
+   ],
+   "id": "f20261231-11",
+   "addedAt": "2026-12-31"
+  },
+  {
+   "subjectId": "computer-science",
+   "topicId": "emerging-tech",
+   "marks": 4,
+   "prompt": "An automated greenhouse keeps the soil moist without human input. Describe how sensors, a microprocessor and actuators work together to control the soil moisture.",
+   "answer": "A moisture sensor continually measures the soil and sends readings, converted by an ADC to digital, to the microprocessor. The microprocessor compares each reading with a stored preset value. If the moisture is below the preset value it sends a signal to an actuator that opens a valve or switches on a pump to water the soil; when the reading reaches the preset value it signals the actuator to close the valve or stop the pump. The process repeats in a continuous loop.",
+   "working": [
+    "Moisture sensor takes readings continuously; ADC converts analogue to digital.",
+    "Microprocessor compares the reading with a stored preset/threshold value.",
+    "Below threshold → signal to actuator (pump/valve) to water.",
+    "At or above threshold → actuator switched off / valve closed.",
+    "Loop repeats continuously (feedback)."
+   ],
+   "id": "f20261231-12",
+   "addedAt": "2026-12-31"
   }
  ]
 }

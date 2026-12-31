@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-30T23:39:24Z",
+ "updatedAt": "2026-12-31T23:39:07Z",
  "questions": [
   {
    "id": "f1-m1",
@@ -3697,6 +3697,218 @@
    ],
    "id": "f20261231-12",
    "addedAt": "2026-12-31"
+  },
+  {
+   "id": "f20270101-1",
+   "subjectId": "maths",
+   "topicId": "number",
+   "marks": 3,
+   "prompt": "A machine is bought for $18 500. Its value falls by 12% each year. Calculate its value after 3 years, giving the answer to the nearest dollar.",
+   "answer": "$12 607",
+   "working": [
+    "Multiplier for a 12% decrease ⟦= 0.88⟧",
+    "⟦18500 × 0.88^3 = 12607.2320⟧",
+    "To the nearest dollar: $12607"
+   ],
+   "target": {
+    "value": 12607,
+    "display": "12607"
+   },
+   "lead": "$",
+   "addedAt": "2027-01-01"
+  },
+  {
+   "id": "f20270101-2",
+   "subjectId": "maths",
+   "topicId": "statistics",
+   "marks": 3,
+   "prompt": "The mean of 8 numbers is 14.5. Two of the numbers, 21 and 9, are removed. Find the mean of the remaining 6 numbers, giving the answer to 3 significant figures.",
+   "answer": "14.3",
+   "working": [
+    "Total of 8 numbers ⟦= 8 × 14.5 = 116⟧",
+    "Total of remaining 6 ⟦= 116 − 21 − 9 = 86⟧",
+    "Mean ⟦= 86 ÷ 6 = 14.3333…⟧",
+    "⟦≈ 14.3⟧ (3 s.f.)"
+   ],
+   "target": {
+    "value": 14.333333333333334,
+    "display": "14.3",
+    "sf": 3
+   },
+   "addedAt": "2027-01-01"
+  },
+  {
+   "id": "f20270101-3",
+   "subjectId": "maths",
+   "topicId": "geometry",
+   "marks": 3,
+   "prompt": "⟦ABCD⟧ is a cyclic quadrilateral. Angle ⟦ABC = (3x + 10)°⟧ and angle ⟦ADC = (2x − 5)°⟧. Find the size of angle ⟦ABC⟧.",
+   "answer": "⟦ABC = 115°⟧",
+   "working": [
+    "Opposite angles of a cyclic quadrilateral add up to ⟦180°⟧.",
+    "⟦(3x + 10) + (2x − 5) = 180⟧",
+    "⟦5x + 5 = 180⟧, so ⟦x = 35⟧",
+    "⟦ABC = 3 × 35 + 10 = 115°⟧"
+   ],
+   "target": {
+    "value": 115,
+    "display": "115"
+   },
+   "unit": "°",
+   "addedAt": "2027-01-01"
+  },
+  {
+   "id": "f20270101-4",
+   "subjectId": "physics",
+   "topicId": "motion",
+   "marks": 3,
+   "prompt": "A car accelerates uniformly from 4.0 m/s to 22 m/s in 7.5 s. Calculate the distance it travels during this time.",
+   "answer": "97.5 m",
+   "working": [
+    "Distance = area under the speed–time graph = average speed × time",
+    "Average speed ⟦= (4.0 + 22) ÷ 2 = 13⟧ m/s",
+    "Distance ⟦= 13 × 7.5 = 97.5⟧ m"
+   ],
+   "target": {
+    "value": 97.5,
+    "display": "97.5"
+   },
+   "unit": "m",
+   "addedAt": "2027-01-01"
+  },
+  {
+   "id": "f20270101-5",
+   "subjectId": "physics",
+   "topicId": "electrical-quantities",
+   "marks": 2,
+   "prompt": "An electric kettle rated at 2.4 kW is switched on for 3.5 minutes. Calculate the electrical energy it transfers, in kJ.",
+   "answer": "504 kJ",
+   "working": [
+    "⟦E = P × t⟧",
+    "⟦t = 3.5 × 60 = 210⟧ s",
+    "⟦E = 2400 × 210 = 504000⟧ J",
+    "⟦= 504⟧ kJ"
+   ],
+   "target": {
+    "value": 504.0,
+    "display": "504"
+   },
+   "unit": "kJ",
+   "addedAt": "2027-01-01"
+  },
+  {
+   "id": "f20270101-6",
+   "subjectId": "chemistry",
+   "topicId": "stoichiometry",
+   "marks": 4,
+   "prompt": "A compound contains 40.0% carbon, 6.7% hydrogen and 53.3% oxygen by mass. Its relative molecular mass is 180. How many carbon atoms are in one molecule of the compound? (Aᵣ: C = 12, H = 1, O = 16)",
+   "answer": "6 (molecular formula C₆H₁₂O₆)",
+   "working": [
+    "Moles in 100 g: C ⟦40.0 ÷ 12 = 3.333⟧, H ⟦6.7 ÷ 1 = 6.7⟧, O ⟦53.3 ÷ 16 = 3.331⟧",
+    "Divide by the smallest (3.331): C : H : O = 1 : 2 : 1, so the empirical formula is CH₂O",
+    "Mᵣ of CH₂O ⟦= 12 + 2 + 16 = 30⟧; ⟦180 ÷ 30 = 6⟧",
+    "Molecular formula C₆H₁₂O₆, so 6 carbon atoms"
+   ],
+   "target": {
+    "value": 6,
+    "display": "6"
+   },
+   "addedAt": "2027-01-01"
+  },
+  {
+   "id": "f20270101-7",
+   "subjectId": "chemistry",
+   "topicId": "metals",
+   "marks": 3,
+   "prompt": "In a blast furnace, iron(III) oxide is reduced: Fe₂O₃ + 3CO → 2Fe + 3CO₂. Calculate the maximum mass of iron, in tonnes, that can be obtained from 40.0 tonnes of iron(III) oxide. (Aᵣ: Fe = 56, O = 16)",
+   "answer": "28.0 tonnes",
+   "working": [
+    "Mᵣ of Fe₂O₃ ⟦= 2 × 56 + 3 × 16 = 160⟧",
+    "1 mol Fe₂O₃ gives 2 mol Fe, so 160 t of oxide gives ⟦2 × 56 = 112⟧ t of iron",
+    "Mass of iron ⟦= 40.0 × (112/160) = 28.0⟧ t"
+   ],
+   "target": {
+    "value": 28.0,
+    "display": "28.0"
+   },
+   "unit": "tonnes",
+   "addedAt": "2027-01-01"
+  },
+  {
+   "id": "f20270101-8",
+   "subjectId": "computer-science",
+   "topicId": "data-representation",
+   "marks": 2,
+   "prompt": "The 8-bit binary number 11010110 is stored using two's complement. Convert it to denary.",
+   "answer": "-42",
+   "working": [
+    "Place values: −128, 64, 32, 16, 8, 4, 2, 1",
+    "Bits set: −128 + 64 + 16 + 4 + 2",
+    "⟦= -42⟧"
+   ],
+   "target": {
+    "value": -42,
+    "display": "-42"
+   },
+   "addedAt": "2027-01-01"
+  },
+  {
+   "id": "f20270101-9",
+   "subjectId": "chemistry",
+   "topicId": "periodic-table",
+   "marks": 3,
+   "prompt": "Aqueous chlorine is added to colourless aqueous potassium iodide. State what is observed and explain the observation in terms of the reactivity of the halogens. Write the ionic equation.",
+   "answer": "The colourless solution turns brown (orange-brown). Chlorine is more reactive than iodine (higher in Group VII), so it displaces iodine from the iodide: ⟦Cl_2 + 2I^− → 2Cl^− + I_2⟧.",
+   "working": [
+    "Observation: colourless → brown, because iodine is formed.",
+    "Reactivity of the halogens decreases down Group VII, so chlorine is more reactive than iodine.",
+    "The more reactive halogen displaces the less reactive one from its halide.",
+    "⟦Cl_2 + 2I^− → 2Cl^− + I_2⟧"
+   ],
+   "addedAt": "2027-01-01"
+  },
+  {
+   "id": "f20270101-10",
+   "subjectId": "computer-science",
+   "topicId": "software",
+   "marks": 4,
+   "prompt": "Describe two tasks the operating system carries out to manage memory and files in a computer.",
+   "answer": "Memory management: the operating system allocates parts of main memory (RAM) to each program that is running, keeps track of which locations are in use, stops one program from using another's memory, and frees the memory when a program closes. File management: it lets files be created, named, opened, saved, copied, moved and deleted, organises them into folders/directories, keeps track of where each file is stored on secondary storage, and controls access permissions.",
+   "working": [
+    "Memory: allocates RAM to running programs and tracks what is in use.",
+    "Memory: prevents programs overwriting each other's memory; releases memory when a program ends.",
+    "Files: create, name, save, copy, move, delete files; folder/directory structure.",
+    "Files: records where files are stored on secondary storage; sets access rights."
+   ],
+   "addedAt": "2027-01-01"
+  },
+  {
+   "id": "f20270101-11",
+   "subjectId": "english",
+   "topicId": "grammar-usage",
+   "marks": 3,
+   "prompt": "Each sentence contains one grammatical error. Rewrite each sentence correctly. (a) If the rain had stopped earlier, the match would start on time. (b) Between you and I, the plan has a serious weakness. (c) The number of visitors have doubled since the bridge opened.",
+   "answer": "(a) If the rain had stopped earlier, the match would have started on time. (b) Between you and me, the plan has a serious weakness. (c) The number of visitors has doubled since the bridge opened.",
+   "working": [
+    "(a) A past unreal condition (‘had stopped’) needs ‘would have’ + past participle in the main clause.",
+    "(b) ‘Between’ is a preposition, so it takes the object pronoun ‘me’, not ‘I’.",
+    "(c) The subject is ‘the number’ (singular), so the verb is ‘has’, not ‘have’."
+   ],
+   "addedAt": "2027-01-01"
+  },
+  {
+   "id": "f20270101-12",
+   "subjectId": "urdu",
+   "topicId": "translation",
+   "marks": 3,
+   "prompt": "درج ذیل جملوں کا اردو میں ترجمہ کریں: (a) The farmers are anxiously waiting for the monsoon rains. (b) Water should be used carefully because it is precious. (c) She finished her homework before dinner.",
+   "answer": "(a) کسان بے چینی سے مون سون کی بارشوں کا انتظار کر رہے ہیں۔ (b) پانی احتیاط سے استعمال کرنا چاہیے کیونکہ یہ قیمتی ہے۔ (c) اس نے رات کے کھانے سے پہلے اپنا گھر کا کام ختم کر لیا۔",
+   "working": [
+    "(a) ‘are waiting’ = انتظار کر رہے ہیں (حال جاری)؛ ‘anxiously’ = بے چینی سے",
+    "(b) ‘should be used’ = استعمال کرنا چاہیے؛ ‘precious’ = قیمتی",
+    "(c) ‘finished’ = ختم کر لیا (ماضی)؛ ‘before dinner’ = رات کے کھانے سے پہلے"
+   ],
+   "addedAt": "2027-01-01"
   }
  ]
 }
